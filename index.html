@@ -122,14 +122,14 @@ $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)retur
   if(!pay){$('cm').textContent='Please choose a payment method.';return}
   const o={name:D.name,phone:D.phone,email:D.email,address:D.address,pay,packing:PACK,total:total().t+PACK,items:L.map(p=>({id:p.id,name:p.name,unit:p.unit,qty:cart[p.id],price:p.price}))};
   const b=$('send');b.disabled=true;b.textContent='Placing your order…';
-  try{if(!API.startsWith('http'))throw 0;const r=await fetch(API,{method:'POST',body:JSON.stringify(o)}),j=await r.json();if(!j.ok)throw 0;
+  try{if(!API.startsWith('http'))throw new Error('The website is not connected to your Google Sheet yet (web app link missing in index.html).');let j;try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o)});j=await r.json()}catch(z){throw new Error('Could not reach the Google script. Deploy it as a Web app with access set to Anyone, and use the latest /exec link.')}if(!j.ok)throw new Error(j.error||'The Google script returned an error.');
    Object.keys(cart).forEach(k=>delete cart[k]);bar();pg();
    const amt=o.total,upi=/^[\w.\-]{2,}@[\w]{2,}$/.test(UPI_ID)&&amt>0?`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(S.settings.name)}&am=${amt}&cu=INR&tn=${encodeURIComponent(j.id)}`:'';
    const note={UPI:upi?`<a class="btn wa" style="width:100%;margin-top:10px" href="${esc(upi)}">Pay ₹${esc(amt)} with UPI</a><p class="mu">After paying, send the payment screenshot to us on WhatsApp with your order number.</p>`:'<p>We will send our UPI payment details on WhatsApp shortly.</p>',
     Card:'<p>We will send you a secure card payment link on WhatsApp and email shortly.</p>',NetBanking:'<p>We will send you a secure net banking payment link on WhatsApp and email shortly.</p>',COD:'<p>Please keep cash ready. You pay when the order is delivered.</p>'}[pay];
    $('cb').innerHTML=`<h2 style="margin-top:0">✅ Order placed!</h2><p>Thank you, ${esc(D.name)}. Your order number is <b>${esc(j.id)}</b>. A confirmation email was sent to ${esc(D.email)}.</p><p><b>Payment: ${esc(PN[pay])}</b></p>${note}<div class="acts"><button class="g" id="cl2" style="width:100%">Close</button></div>`;$('cl2').onclick=close}
   catch(x){b.disabled=false;b.textContent='Place order';const n=(S.settings.whatsapp||'').replace(/\D/g,''),w='https://wa.me/'+n+'?text='+encodeURIComponent(orderMsg(o));
-   $('cm').innerHTML=`Could not place the order online. Send it on WhatsApp instead:<div class="acts"><a class="btn wa" style="width:100%" href="${w}" target="_blank" rel="noopener">Open WhatsApp</a></div>`}}
+   $('cm').innerHTML=`Could not place the order online (${esc(x.message||'unknown error')}). Send it on WhatsApp instead:<div class="acts"><a class="btn wa" style="width:100%" href="${w}" target="_blank" rel="noopener">Open WhatsApp</a></div>`}}
  step1()};
 
 /* ---------- ADMIN PORTAL (open the site with #admin at the end) ---------- */
@@ -141,7 +141,7 @@ const readF=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res
 function shrink(u){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{let m=480;for(;;){const k=Math.min(1,m/Math.max(i.width,i.height)),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);for(let q=.8;q>=.4;q-=.1){const o=c.toDataURL('image/jpeg',q);if(o.length<=45000){res(o);return}}m=Math.round(m*.8);if(m<120){rej(new Error('Photo is too large. Try another one.'));return}}};i.onerror=()=>rej(new Error('Photo could not be read.'));i.src=u})}
 function admin(){isAdm=true;clearInterval(tm);$('bar').style.display='none';$('co').style.display='none';scrollTo(0,0);tok?panel():login()}
 function login(msg){$('co').style.display='none';
- app.innerHTML=`<h2 class="sec">Admin login</h2><p class="sub">Manage your products</p><div class="card" style="max-width:380px;margin:0 auto"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><div class="acts"><button id="alg" style="width:100%">Login</button></div><p class="out" id="am">${esc(msg||'')}</p></div>`;
+ app.innerHTML=`<h2 class="sec">Admin login</h2><p class="sub">Manage your products</p>${API.startsWith('http')?'':'<p class="out" style="text-align:center">Setup needed: the Google web app link is not added in index.html yet (const API). Login will not work until it is.</p>'}<div class="card" style="max-width:380px;margin:0 auto"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><div class="acts"><button id="alg" style="width:100%">Login</button></div><p class="out" id="am">${esc(msg||'')}</p></div>`;
  const go=async()=>{const b=$('alg');b.disabled=true;b.textContent='Checking…';try{const j=await post({action:'login',password:$('ap').value});if(j.ok){setTok(j.token);panel()}else{b.disabled=false;b.textContent='Login';$('am').textContent=j.error||'Wrong password'}}catch(e){b.disabled=false;b.textContent='Login';$('am').textContent=e.message||'Could not connect'}};
  $('alg').onclick=go;$('ap').onkeydown=e=>{if(e.key==='Enter')go()};$('ap').focus()}
 async function panel(){
@@ -190,7 +190,7 @@ function ordView(note){
  <p class="mu" style="text-align:center;min-height:22px">${esc(note||'')}</p>
  <div id="ol">${list.map(o=>{const d=o.phone.replace(/[^\d]/g,''),wa=d.length===10?'91'+d:d;return `<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(o.id)}</b><span class="mu">${esc(fmt(o.date))}</span></div>
  <div style="margin-top:4px"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone.replace(/[^\d+]/g,''))}">${esc(o.phone)}</a>${wa?` · <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>
- <div class="mu">${esc(o.email)}</div><div class="mu">${esc(o.address)}</div>
+ <div class="mu">${esc(o.email)}</div><div class="mu">${esc(o.address)}</div>${/^Failed/.test(o.mail)?`<div class="out">✉ Email not sent: ${esc(o.mail)}</div>`:''}
  <div style="white-space:pre-line;margin:8px 0;font-size:14px">${esc(o.items)}</div>
  <div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:18px">₹${esc(o.total)}</b><span>${esc(PN[o.pay]||o.pay||'Not recorded')}</span></div>
  <div class="row"><div><label>Order status</label><select data-os="${esc(o.id)}">${opt(OST,o.status)}</select></div><div><label>Payment</label><select data-ps="${esc(o.id)}">${opt(PST,o.payStatus)}</select></div></div></div>`}).join('')||'<p class="mu" style="text-align:center">No orders here yet.</p>'}</div>`;
@@ -216,11 +216,11 @@ function form(p){const n=!p;p=p||{id:'p'+Date.now(),name:'',cat:'',unit:'',price
   const ok=await run({action:'save',product:{id:p.id,name,cat,unit,price,stock,desc:$('fd').value.trim(),img,visible:$('fo').checked}},n?'Product added ✓':'Product updated ✓');
   if(ok)$('co').style.display='none';else{b.disabled=false;b.textContent='Save product'}};
  $('co').style.display='flex'}
-function route(){if(location.hash==='#admin')admin();else if(isAdm){isAdm=false;$('co').style.display='none';shop()}}
+function route(){if(location.hash==='#admin'||/[?&]admin\b/.test(location.search))admin();else if(isAdm){isAdm=false;$('co').style.display='none';shop()}}
 addEventListener('hashchange',route);
 
 $('home').onclick=()=>{location.hash=''};
-if(location.hash==='#admin')admin();else shop();
+if(location.hash==='#admin'||/[?&]admin\b/.test(location.search))admin();else shop();
 if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;
  if(j.seeded){S.products=j.products.map(p=>Object.assign({desc:'',img:''},p))}
  else{j.products.forEach(n=>{const p=S.products.find(x=>x.id===n.id);if(p)Object.assign(p,n);else S.products.push(Object.assign({desc:'',img:''},n))})}
