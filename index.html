@@ -130,22 +130,22 @@ body.adm #app{max-width:none;padding:0}
 .acw{max-width:920px;margin:0 auto;padding:6px 0}.ach{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 16px}.ach h2{margin:0;font-size:24px}
 @media(max-width:900px){.ad{grid-template-columns:minmax(0,1fr)}.sb{position:static;height:auto;flex-direction:row;align-items:center;padding:8px;overflow-x:auto;gap:4px}.sbl{display:none}.sb nav{flex-direction:row;flex:none}.sbf{flex-direction:row;flex:none;border:0;padding:0;margin:0}.sbi{width:auto;padding:9px 12px;white-space:nowrap}.at{padding:12px 16px;position:static}.ab{padding:16px 14px 70px}.g2c,.g2c.eq{grid-template-columns:1fr}.un{display:none}.chipu{padding:4px}}
 @media(max-width:760px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border:1px solid #e3e8e5;border-radius:12px;margin-bottom:10px;padding:4px 2px;background:#fff}.tbl td{border:0;padding:6px 12px}.tbl td[data-l]::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--mu);letter-spacing:.04em}.its{max-width:none}.tw{padding:0;border:0;background:none;box-shadow:none}}
-#cn{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 38%,#2a7a47,#0b2e18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;animation:cnIn .25s both;cursor:pointer}
-#cn.out{animation:cnOut .25s both}@keyframes cnIn{from{opacity:0}to{opacity:1}}@keyframes cnOut{to{opacity:0}}
-#cn svg{width:min(72vw,300px);height:auto;overflow:visible}
-#cn .cnsh{transform-origin:150px 255px;animation:cnShake .75s ease-in-out .2s both}
+#coco{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 38%,#2a7a47,#0b2e18 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;animation:cnIn .25s both;cursor:pointer}
+#coco.out{animation:cnOut .25s both}@keyframes cnIn{from{opacity:0}to{opacity:1}}@keyframes cnOut{to{opacity:0}}
+#coco svg{width:min(72vw,300px);height:auto;overflow:visible}
+#coco .cnsh{transform-origin:150px 255px;animation:cnShake .75s ease-in-out .2s both}
 @keyframes cnShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-8deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
-#cn .cnck{animation:cnCk .3s ease-out .8s forwards,cnHide .1s linear 1.15s forwards}@keyframes cnCk{to{stroke-dashoffset:0}}@keyframes cnHide{to{opacity:0}}
-#cn .cnl,#cn .cnr{transform-origin:150px 165px}
-#cn .cnl{animation:cnL .75s cubic-bezier(.2,.9,.3,1.1) 1.15s forwards}#cn .cnr{animation:cnR .75s cubic-bezier(.2,.9,.3,1.1) 1.15s forwards}
+#coco .cnck{animation:cnCk .3s ease-out .8s forwards,cnHide .1s linear 1.15s forwards}@keyframes cnCk{to{stroke-dashoffset:0}}@keyframes cnHide{to{opacity:0}}
+#coco .cnl,#coco .cnr{transform-origin:150px 165px}
+#coco .cnl{animation:cnL .75s cubic-bezier(.2,.9,.3,1.1) 1.15s forwards}#coco .cnr{animation:cnR .75s cubic-bezier(.2,.9,.3,1.1) 1.15s forwards}
 @keyframes cnL{to{transform:translate(-62px,16px) rotate(-24deg)}}@keyframes cnR{to{transform:translate(62px,16px) rotate(24deg)}}
-#cn .cnw{animation:cnW .5s ease-out 1.4s forwards}@keyframes cnW{to{opacity:1}}
-#cn .cndr circle{opacity:0;animation:cnDr 1s ease-out 1.25s both}
+#coco .cnw{animation:cnW .5s ease-out 1.4s forwards}@keyframes cnW{to{opacity:1}}
+#coco .cndr circle{opacity:0;animation:cnDr 1s ease-out 1.25s both}
 @keyframes cnDr{0%{opacity:1;transform:translate(0,0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-#cn h2{margin:18px 0 4px;font-size:26px;opacity:0;animation:cnT .5s ease-out 1.6s forwards}#cn p{margin:0;color:#cfe5d6;opacity:0;animation:cnT .5s ease-out 1.8s forwards}
+#coco h2{margin:18px 0 4px;font-size:26px;opacity:0;animation:cnT .5s ease-out 1.6s forwards}#coco p{margin:0;color:#cfe5d6;opacity:0;animation:cnT .5s ease-out 1.8s forwards}
 @keyframes cnT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#cn .skip{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;font-size:13px}
-@media(prefers-reduced-motion:reduce){#cn *{animation:none!important}#cn .cnw,#cn h2,#cn p{opacity:1!important}#cn .cnck{opacity:0}#cn .cnl{transform:translate(-62px,16px) rotate(-24deg)}#cn .cnr{transform:translate(62px,16px) rotate(24deg)}#cn .cndr{display:none}}
+#coco .skip{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;font-size:13px}
+@media(prefers-reduced-motion:reduce){#coco *{animation:none!important}#coco .cnw,#coco h2,#coco p{opacity:1!important}#coco .cnck{opacity:0}#coco .cnl{transform:translate(-62px,16px) rotate(-24deg)}#coco .cnr{transform:translate(62px,16px) rotate(24deg)}#coco .cndr{display:none}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -494,7 +494,7 @@ function cardModal(k){const y0=new Date().getFullYear();
  $('co').style.display='flex';$('kx').onclick=()=>$('co').style.display='none';
  $('ks').onclick=e=>act(e.currentTarget,async()=>{CU.cards=(await C({action:'c_card_save',id:k&&k.id,type:$('kt').value,brand:$('kb').value,holder:$('kh').value,last4:$('k4').value,nickname:$('kn').value,expMonth:+$('km').value,expYear:+$('ky').value})).cards;$('co').style.display='none';acPay()},'Card saved')}
 /* coconut-breaking login animation */
-function coconut(name,next){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,o=document.createElement('div');o.id='cn';
+function coconut(name,next){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,o=document.createElement('div');o.id='coco';
  const dr=[[-70,-130,'#bfe6f5'],[-30,-160,'#d9f1fa'],[10,-175,'#bfe6f5'],[55,-150,'#d9f1fa'],[85,-110,'#bfe6f5'],[-95,-80,'#d9f1fa']].map(d=>`<circle cx="150" cy="165" r="${5+Math.abs(d[0])%4}" fill="${d[2]}" style="--dx:${d[0]}px;--dy:${d[1]}px"/>`).join('');
  o.innerHTML=`<button class="skip" id="cns">Skip</button><svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="268" rx="78" ry="9" fill="#000" opacity=".25"/><g class="cnsh"><circle cx="150" cy="165" r="76" fill="#fffaf0"/><path class="cnw" d="M150 108C176 108 186 134 186 156C186 184 168 214 150 214C132 214 114 184 114 156C114 134 124 108 150 108Z" fill="#cfe9f3" opacity="0"/><g class="cnl"><path d="M150 75A90 90 0 0 0 150 255Z" fill="#6b4423"/><path d="M110 98q-14 40-2 78M86 128q-6 28 4 52M128 84q-18 52-6 110" stroke="#4a2c14" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="108" cy="150" r="7" fill="#3e2410"/></g><g class="cnr"><path d="M150 75A90 90 0 0 1 150 255Z" fill="#7a4e29"/><path d="M190 98q14 40 2 78M214 128q6 28-4 52M172 84q18 52 6 110" stroke="#4a2c14" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="192" cy="150" r="7" fill="#3e2410"/></g><path class="cnck" d="M150 75L139 104L162 128L141 152L162 178L142 204L158 230L150 255" stroke="#2b1a0b" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"/></g><g class="cndr">${dr}</g></svg><h2>Login successful!</h2><p>Welcome back, ${esc((name||'').split(' ')[0])} 🥥</p>`;
  document.body.appendChild(o);let done=false;const fin=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();next()},250)};o.onclick=fin;setTimeout(fin,reduce?900:3300)}
