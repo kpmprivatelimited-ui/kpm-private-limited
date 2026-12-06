@@ -146,6 +146,56 @@ body.adm #app{max-width:none;padding:0}
 @keyframes cnT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #coco .skip{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.16);color:#fff;padding:6px 14px;font-size:13px}
 @media(prefers-reduced-motion:reduce){#coco *{animation:none!important}#coco .cnw,#coco h2,#coco p{opacity:1!important}#coco .cnck{opacity:0}#coco .cnl{transform:translate(-62px,16px) rotate(-24deg)}#coco .cnr{transform:translate(62px,16px) rotate(24deg)}#coco .cndr{display:none}}
+.rt{color:#c58a00;font-weight:600;font-size:13px;margin:2px 0 0}.rt span{color:var(--mu);font-weight:400}
+body.adm #chb,body.adm #chd{display:none}
+.chb{position:fixed;right:16px;bottom:84px;width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:7;padding:0}
+.chb .bdg{position:absolute;top:-4px;right:-4px;background:#d93025;color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;line-height:20px;padding:0 5px;font-weight:700;text-align:center}
+.chd{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fbf7ec;z-index:120;transform:translateX(105%);transition:transform .28s ease;box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;visibility:hidden}
+.chd.open{transform:none;visibility:visible}
+.chh{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,#0f3d22,#1f6b3b);color:#fff}
+.chh img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover}.chh b{display:block;font-size:16px}.chh small{opacity:.8;font-size:12px}
+.chx{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:34px;height:34px;padding:0}
+.chm{flex:1;min-height:0;display:flex;flex-direction:column}
+.chb2{display:flex;flex-direction:column;height:100%;min-height:0;flex:1}
+.ch-msgs{flex:1;overflow-y:auto;padding:14px 12px;background:#f6f1e3;display:flex;flex-direction:column;gap:8px;min-height:0}
+.ch-day{align-self:center;background:#e6dfc9;color:#6b6450;font-size:11px;padding:3px 10px;border-radius:99px;margin:6px 0}
+.ch-empty{margin:auto;text-align:center;color:var(--mu);max-width:240px}.ch-empty img{width:64px;height:64px;border-radius:50%;background:#fff;margin-bottom:6px}
+.ch-m{display:flex;gap:8px;align-items:flex-end;max-width:88%}.ch-m.me{align-self:flex-end;flex-direction:row-reverse}.ch-m.ot{align-self:flex-start}
+.ch-av{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.ch-bw{min-width:0}.ch-n{font-size:11px;color:var(--mu);margin:0 6px 2px}.ch-m.me .ch-n{text-align:right}
+.ch-b{position:relative;padding:8px 12px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere;font-size:14.5px}
+.ch-m.ot .ch-b{background:#fff;border:1px solid #e8e1cb;border-bottom-left-radius:4px}
+.ch-m.me .ch-b{background:linear-gradient(135deg,#14532d,#1f6b3b);color:#fff;border-bottom-right-radius:4px;padding-right:30px}
+.ch-m.ot .ch-b:has(.ch-dots){padding-right:30px}
+.ch-b.del{font-style:italic;opacity:.7;padding-right:12px!important}
+.ch-t{white-space:pre-wrap}.ch-time{font-size:10.5px;opacity:.7;margin-top:3px;text-align:right}
+.ch-img{max-width:200px;max-height:200px;border-radius:10px;display:block;margin-bottom:4px;cursor:zoom-in;background:#0001;min-width:60px;min-height:40px;object-fit:cover}
+.ch-dots{position:absolute;top:2px;right:3px;background:none;color:inherit;opacity:.85;padding:2px 7px;font-size:18px;line-height:1;border-radius:8px}
+.ch-pop{position:absolute;top:28px;right:4px;background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;z-index:5;min-width:130px}
+.ch-pop button{display:block;width:100%;text-align:left;background:none;color:#222;padding:8px 10px;font-size:13.5px;border-radius:8px;font-weight:500}.ch-pop button:hover{background:#f1f5f2}
+.ch-edit textarea{width:100%;min-width:200px;color:#222}.ch-edit .acts{margin:6px 0 0}.ch-edit .acts button{padding:6px 12px;font-size:13px}
+.ch-comp{display:flex;align-items:flex-end;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid #e8e1cb}
+.ch-comp textarea{flex:1;resize:none;border-radius:18px;padding:9px 14px;max-height:110px;min-height:38px}
+.ch-clip,.ch-send{width:34px;height:34px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.ch-clip{background:#eef2ef;color:#4b5a50}.ch-send{background:var(--ac);color:#fff}
+.ch-att{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-top:1px solid #e8e1cb;font-size:12px}.ch-att[hidden]{display:none}.ch-att img{width:40px;height:40px;object-fit:cover;border-radius:8px}.ch-att button{background:none;color:#b3261e;padding:2px 8px;margin-left:auto}
+.ch-err{color:#b3261e;font-size:12px;margin:0;padding:4px 12px;background:#fff}.ch-err[hidden]{display:none}
+.rvb{margin-top:10px;border-top:1px dashed #d9d2bd;padding-top:8px}.rvb h4{margin:0 0 6px;font-size:14px}.rvr{padding:8px 0;border-bottom:1px solid #eee;font-size:14px}.rvr:last-child{border-bottom:0}
+.st{letter-spacing:1px}.st span{color:#d6d3c9;font-size:17px}.st span.on{color:#f0a800}
+.stp button{background:none;padding:0 3px;font-size:30px;line-height:1;color:#d6d3c9}.stp button.on{color:#f0a800}
+.rvf textarea{margin-top:6px}
+.nb{background:#d93025;color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;line-height:20px;padding:0 6px;font-weight:700;text-align:center;margin-left:auto;display:inline-block}.nb[hidden]{display:none}
+.achat{display:grid;grid-template-columns:330px minmax(0,1fr);height:calc(100vh - 150px);min-height:520px;background:#fff;border:1px solid #e3e8e5;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,61,34,.05)}
+.acl{border-right:1px solid #e3e8e5;display:flex;flex-direction:column;min-height:0}.acs{padding:12px}.acs input{width:100%}#acli{overflow-y:auto;flex:1}
+.aci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;color:var(--tx);padding:12px;border-radius:0;border-bottom:1px solid #eef2ef;font-weight:400}.aci:hover{background:#f6f9f7}.aci.on{background:#e8f3ec}
+.aco{flex:1;min-width:0}.aco b{display:block}.aco span{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aco small{color:var(--mu);font-size:11px}
+.acr{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fbf7ec}
+.ach-h{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e8e5}.ach-t small{display:block;color:var(--mu)}
+.ach-back{display:none;padding:6px 12px}
+.asg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}.asg select{min-width:150px;padding:7px 10px;border-radius:10px;color:var(--tx)}
+.acm{flex:1;min-height:0;display:flex;flex-direction:column}
+.ps{border:1px solid #dfe5e1;border-radius:12px;padding:8px 14px;margin:12px 0}.ps legend{font-size:12px;color:var(--mu);padding:0 6px}.pk{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--tx)}
+@media(max-width:900px){.achat{grid-template-columns:1fr;height:calc(100vh - 170px)}.achat .acr{display:none}.achat.show .acl{display:none}.achat.show .acr{display:flex}.ach-back{display:inline-block}.asg span{display:none}.asg select{min-width:110px}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -167,7 +217,7 @@ function slides(){clearInterval(tm);const im=app.querySelectorAll('.sl img');if(
 function reveal(){try{if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});app.querySelectorAll('.pc,.why>div,.steps>div,.strip>div,.bulk').forEach(x=>{x.classList.add('rv');io.observe(x)})}catch(e){app.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))}}
 function waLink(t){const s=S.settings,n=(s.whatsapp||'').replace(/\D/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(t):'https://instagram.com/'+esc(s.instagram)}
 function pg(){const ps=S.products.filter(p=>p.visible&&(cat==='All'||p.cat===cat));
- $('pg').innerHTML=ps.map(p=>`<div class="pc"><div class="im">${src(p.img)?`<img alt="${esc(p.name)}" src="${src(p.img)}" loading="lazy">`:'<div class="ph">🥥</div>'}<span class="tag">${esc(p.cat)}</span></div><div class="pb"><h3>${esc(p.name)}</h3><div class="mu">${esc(p.unit)}${p.desc?' · '+esc(p.desc):''}</div><div class="pr">${p.price>0?'₹'+esc(p.price):'Ask price'}</div>
+ $('pg').innerHTML=ps.map(p=>`<div class="pc"><div class="im">${src(p.img)?`<img alt="${esc(p.name)}" src="${src(p.img)}" loading="lazy">`:'<div class="ph">🥥</div>'}<span class="tag">${esc(p.cat)}</span></div><div class="pb"><h3>${esc(p.name)}</h3><div class="mu">${esc(p.unit)}${p.desc?' · '+esc(p.desc):''}</div>${RT[p.id]?`<div class="rt">★ ${RT[p.id].avg} <span>(${RT[p.id].n} review${RT[p.id].n>1?'s':''})</span></div>`:''}<div class="pr">${p.price>0?'₹'+esc(p.price):'Ask price'}</div>
  ${p.stock>0?`<div class="qty"><button class="g" data-q="${esc(p.id)}" data-d="-1">−</button><b id="q-${esc(p.id)}">${cart[p.id]||0}</b><button data-q="${esc(p.id)}" data-d="1">+</button></div>`:'<div class="out">Out of stock</div>'}</div></div>`).join('')||'<p class="mu">No products yet.</p>';
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);$('q-'+id).textContent=cart[id];bar()});
  app.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===cat));reveal()}
@@ -187,6 +237,7 @@ function shop(){page='home';const s=S.settings,cats=['All',...new Set(S.products
  <a id="fab" href="${waLink('Hi KPM, I have a question.')}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>`;
  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;pg()});pg();bar();slides();reveal()}
 $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)return;
+ if(!CU){loginNeeded();return}
  const D={name:CU?CU.name:'',phone:CU?(CU.phone||''):'',email:CU?CU.email:'',address:''};let pay='';
  const PM=[['UPI','📱','UPI','Google Pay, PhonePe, Paytm'],['Card','💳','Card','Debit or credit card'],['NetBanking','🏦','Net Banking','Pay from your bank account'],['COD','💵','Cash on delivery','Pay when you receive your order']];
  const PN={UPI:'UPI',Card:'Card',NetBanking:'Net Banking',COD:'Cash on delivery'};
@@ -195,7 +246,7 @@ $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)retur
  const close=()=>$('co').style.display='none';
  function orderMsg(o){return `*New Order – ${S.settings.name}*\nName: ${o.name}\nPhone: ${o.phone}\nEmail: ${o.email}\nAddress: ${o.address}\n\n`+o.items.map((p,i)=>`${i+1}. ${p.name} (${p.unit}) × ${p.qty}${p.price?' = ₹'+p.price*p.qty:''}`).join('\n')+`\n\nPacking charge: ₹${PACK}\n*Total: ₹${o.total}* (+ courier)\nPayment: ${PN[o.pay]||o.pay}`}
  function step1(msg){
-  $('cb').innerHTML=summary()+`<label for="cn">Your name</label><input id="cn" value="${esc(D.name)}"><label for="cp">Phone</label><input id="cp" type="tel" value="${esc(D.phone)}"><label for="ce">Email (for order confirmation)</label><input id="ce" type="email" value="${esc(D.email)}"><label for="ca">Delivery address</label><textarea id="ca" rows="3">${esc(D.address)}</textarea>
+  $('cb').innerHTML=summary()+`<label for="cn">Your name</label><input id="cn" value="${esc(D.name)}"><label for="cp">Phone</label><input id="cp" type="tel" value="${esc(D.phone)}"><label for="ce">Email (from your account — invoice is sent here)</label><input id="ce" type="email" value="${esc(D.email)}" readonly><label for="ca">Delivery address</label><textarea id="ca" rows="3">${esc(D.address)}</textarea>
   <div class="acts"><button id="nx" style="width:100%">Next</button><button class="g" id="cl" style="width:100%">Close</button></div><p class="out" id="cm">${esc(msg||'')}</p>`;
   $('co').style.display='flex';$('cl').onclick=close;
   $('nx').onclick=()=>{D.name=$('cn').value.trim();D.phone=$('cp').value.trim();D.email=$('ce').value.trim();D.address=$('ca').value.trim();
@@ -209,9 +260,9 @@ $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)retur
   $('send').onclick=place}
  async function place(){
   if(!pay){$('cm').textContent='Please choose a payment method.';return}
-  const o={name:D.name,phone:D.phone,email:D.email,address:D.address,pay,packing:PACK,total:total().t+PACK,items:L.map(p=>({id:p.id,name:p.name,unit:p.unit,qty:cart[p.id],price:p.price}))};
+  const o={token:ctok,name:D.name,phone:D.phone,email:D.email,address:D.address,pay,packing:PACK,total:total().t+PACK,items:L.map(p=>({id:p.id,name:p.name,unit:p.unit,qty:cart[p.id],price:p.price}))};
   const b=$('send');b.disabled=true;b.textContent='Placing your order…';
-  try{if(!API.startsWith('http'))throw new Error('The website is not connected to your Google Sheet yet (web app link missing in index.html).');let j;try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o)});j=await r.json()}catch(z){throw new Error('Could not reach the Google script. Deploy it as a Web app with access set to Anyone, and use the latest /exec link.')}if(!j.ok)throw new Error(j.error||'The Google script returned an error.');
+  try{if(!API.startsWith('http'))throw new Error('The website is not connected to your Google Sheet yet (web app link missing in index.html).');let j;try{const r=await fetch(API,{method:'POST',body:JSON.stringify(o)});j=await r.json()}catch(z){throw new Error('Could not reach the Google script. Deploy it as a Web app with access set to Anyone, and use the latest /exec link.')}if(j&&j.auth){setCT('');CU=null;renderNav();throw new Error('Your login expired. Please log in again, then place your order.')}if(!j.ok)throw new Error(j.error||'The Google script returned an error.');
    Object.keys(cart).forEach(k=>delete cart[k]);bar();pg();
    const amt=o.total,upi=/^[\w.\-]{2,}@[\w]{2,}$/.test(UPI_ID)&&amt>0?`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(S.settings.name)}&am=${amt}&cu=INR&tn=${encodeURIComponent(j.id)}`:'';
    const note={UPI:upi?`<a class="btn wa" style="width:100%;margin-top:10px" href="${esc(upi)}">Pay ₹${esc(amt)} with UPI</a><p class="mu">After paying, send the payment screenshot to us on WhatsApp with your order number.</p>`:'<p>We will send our UPI payment details on WhatsApp shortly.</p>',
@@ -247,41 +298,56 @@ async function loadOrders(){OR=(await A({action:'orders'})).orders}
 async function loadCustomers(){CUS=(await A({action:'customers'})).customers}
 async function loadProfile(){PROF=(await A({action:'admin_get'})).profile}
 
-function admin(){isAdm=true;page='admin';clearInterval(tm);clearInterval(otm);document.body.classList.add('adm');$('bar').style.display='none';$('co').style.display='none';scrollTo(0,0);tok?adGo(cur||'dash'):login()}
-function login(msg){document.body.classList.add('adm');$('co').style.display='none';clearInterval(otm);
- app.innerHTML=`<div class="alg"><form class="algc" id="alf">${logoH()}<h1>Admin Portal</h1><p class="mu" style="margin:0 0 6px">Sign in to manage ${esc(S.settings.name)}</p>${API.startsWith('http')?'':'<p class="out">Setup needed: the Google web app link is not added in index.html yet (const API).</p>'}<label for="ap" style="text-align:left">Password</label><input id="ap" type="password" autocomplete="current-password" required><button id="alg" style="width:100%;margin-top:14px">Sign in</button><p class="out" id="am">${esc(msg||'')}</p><p class="mu" id="lps" style="font-size:12px;margin:10px 0 4px">Checking connection to Google…</p><a href="#" class="mu">← Back to website</a></form></div>`;
- $('alf').onsubmit=async e=>{e.preventDefault();const b=$('alg');b.disabled=true;b.textContent='Signing in… (the first time can take up to 20 seconds)';try{const j=await post({action:'login',password:$('ap').value});if(j.ok){setTok(j.token);PROF=null;adGo('dash')}else{b.disabled=false;b.textContent='Sign in';$('am').textContent=j.error||'Wrong password'}}catch(x){b.disabled=false;b.textContent='Sign in';$('am').textContent=emsg(x)}};
+function admin(){isAdm=true;page='admin';if($('chd'))closeChat();clearInterval(tm);clearInterval(otm);document.body.classList.add('adm');$('bar').style.display='none';$('co').style.display='none';scrollTo(0,0);tok?adGo(cur||'dash'):login()}
+function login(msg,good){document.body.classList.add('adm');$('co').style.display='none';clearInterval(otm);clearInterval(chpoll);
+ app.innerHTML=`<div class="alg"><form class="algc" id="alf">${logoH()}<h1>Admin Portal</h1><p class="mu" style="margin:0 0 6px">Sign in to manage ${esc(S.settings.name)}</p>${API.startsWith('http')?'':'<p class="out">Setup needed: the Google web app link is not added in index.html yet (const API).</p>'}<label for="ae" style="text-align:left">Email</label><input id="ae" type="email" autocomplete="username" placeholder="Leave empty to use the master password"><label for="ap" style="text-align:left">Password</label><input id="ap" type="password" autocomplete="current-password" required><button id="alg" style="width:100%;margin-top:14px">Sign in</button><p class="${good?'mu':'out'}" id="am">${esc(msg||'')}</p><p style="margin:6px 0"><a href="#" id="afg">Forgot password?</a></p><p class="mu" id="lps" style="font-size:12px;margin:8px 0 4px">Checking connection to Google…</p><a href="#" class="mu">← Back to website</a></form></div>`;
+ $('afg').onclick=e=>{e.preventDefault();adminForgot()};
+ $('alf').onsubmit=async e=>{e.preventDefault();const b=$('alg');b.disabled=true;b.textContent='Signing in… (the first time can take up to 20 seconds)';try{const j=await post({action:'login',email:$('ae').value.trim(),password:$('ap').value});if(j.ok){setTok(j.token);PROF=null;cur='dash';adGo('dash')}else{b.disabled=false;b.textContent='Sign in';$('am').className='out';$('am').textContent=j.error||'Wrong email or password'}}catch(x){b.disabled=false;b.textContent='Sign in';$('am').className='out';$('am').textContent=emsg(x)}};
  $('ap').focus();pingServer()}
+function adminForgot(){clearInterval(otm);
+ app.innerHTML=`<div class="alg"><div class="algc">${logoH()}<h1>Reset password</h1><div id="af1"><p class="mu" style="margin:0 0 6px">Enter your admin email. We will send a 6-digit OTP to it.</p><label for="fe1" style="text-align:left">Admin email</label><input id="fe1" type="email" autocomplete="username"><button id="fs1" style="width:100%;margin-top:14px">Send OTP</button></div><div id="af2" hidden><p class="mu" id="fm0" style="margin:0 0 6px"></p><label for="fo1" style="text-align:left">6-digit OTP</label><input id="fo1" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><label for="fp1" style="text-align:left">New password (at least 8 characters)</label><input id="fp1" type="password" autocomplete="new-password"><label for="fp2" style="text-align:left">Confirm new password</label><input id="fp2" type="password" autocomplete="new-password"><button id="fs2" style="width:100%;margin-top:14px">Change password</button></div><p class="out" id="fm1"></p><a href="#" id="fbk" class="mu">← Back to sign in</a></div></div>`;
+ $('fbk').onclick=e=>{e.preventDefault();login()};
+ $('fs1').onclick=async e=>{const b=e.currentTarget,em=$('fe1').value.trim();b.disabled=true;$('fm1').textContent='';try{const j=await post({action:'admin_forgot',email:em});if(!j.ok)throw new Error(j.error||'Could not send');$('af1').hidden=true;$('af2').hidden=false;$('fm0').textContent='If an admin account exists for '+em+', a 6-digit OTP has been sent. It is valid for 15 minutes.'}catch(x){$('fm1').textContent=emsg(x)}b.disabled=false};
+ $('fs2').onclick=async e=>{const b=e.currentTarget;if($('fp1').value!==$('fp2').value){$('fm1').textContent='Passwords do not match.';return}b.disabled=true;$('fm1').textContent='';try{const j=await post({action:'admin_reset',email:$('fe1').value.trim(),code:$('fo1').value.trim(),password:$('fp1').value});if(!j.ok)throw new Error(j.error||'Could not reset');login('Password changed ✓ Please sign in with your new password.',true)}catch(x){$('fm1').textContent=emsg(x);b.disabled=false}}}
 async function pingServer(){const el=$('lps');if(!el)return;if(!API.startsWith('http')){el.className='out';el.textContent='⚠ The Google web app link is missing in index.html (const API).';return}
  const ac=new AbortController(),t3=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'ping=1&t='+Date.now(),{signal:ac.signal}),j=await r.json();if(!$('lps'))return;
-  if(j&&j.v>=7){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
+  if(j&&j.v>=8){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
   else{el.className='out';el.textContent='⚠ Your Google script is an old version. In Apps Script paste the newest Code.gs, then Deploy → Manage deployments → Edit → New version → Deploy.'}}
  catch(e){const el2=$('lps');if(el2){el2.className='out';el2.textContent='⚠ Cannot reach your Google script. Check the link in index.html, set access to “Anyone”, and re-deploy as a new version.'}}finally{clearTimeout(t3)}}
-function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);login()}
+function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);clearInterval(chpoll);if(achCtl){achCtl.stop();achCtl=null}login()}
 
-const NAV=[['dash','📊','Dashboard'],['orders','🧾','Orders'],['products','📦','Products'],['customers','👥','Customers'],['settings','⚙️','Settings'],['profile','👤','My profile']];
+const NAV=[['dash','📊','Dashboard',''],['orders','🧾','Orders','orders'],['products','📦','Products','products'],['customers','👥','Customers','customers'],['reviews','⭐','Reviews','reviews'],['chat','💬','Chat','chat'],['settings','⚙️','Settings','settings'],['admins','🛡️','Admin users','super'],['profile','👤','My profile','']];
+const can=p=>!p||!!(PROF&&(PROF.role==='super'||(p!=='super'&&PROF.perms.includes(p))));
+let UNR=0,CHL=null,chpoll=null,achCtl=null,achConv='',acq='';
+function setBadge(n){UNR=n;const e=$('nbc');if(e){e.textContent=n>9?'9+':n;e.hidden=!n}}
+function startChatBadge(){clearInterval(chpoll);if(!can('chat'))return;const f=async()=>{if(!isAdm||!tok||document.hidden||cur==='chat')return;try{const j=await A({action:'chat_list'});CHL=j;setBadge(j.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}};f();chpoll=setInterval(f,30000)}
 function shell(active,title,body,actions){document.body.classList.add('adm');
- app.innerHTML=`<div class="ad"><aside class="sb"><div class="sbl">${src(S.settings.logo)?`<img alt="" src="${src(S.settings.logo)}">`:''}<div><b>${esc(S.settings.name)}</b><small>Admin Portal</small></div></div><nav>${NAV.map(n=>`<button class="sbi${active===n[0]?' on':''}" data-go="${n[0]}"><i>${n[1]}</i><span>${n[2]}</span></button>`).join('')}</nav><div class="sbf"><a class="sbi" href="#"><i>↩</i><span>Website</span></a><button class="sbi" id="adlo"><i>⏻</i><span>Logout</span></button></div></aside><section class="am"><div class="at"><h1>${title}</h1><div class="atr">${actions||''}<button class="chipu" data-go="profile">${avatar(PROF&&PROF.photo,PROF&&PROF.name)}<span class="un">${esc(PROF?PROF.name:'Admin')}</span></button></div></div><main class="ab" id="abody">${body}</main></section></div>`;
+ app.innerHTML=`<div class="ad"><aside class="sb"><div class="sbl">${src(S.settings.logo)?`<img alt="" src="${src(S.settings.logo)}">`:''}<div><b>${esc(S.settings.name)}</b><small>${PROF&&PROF.role==='super'?'Super Admin':'Admin Portal'}</small></div></div><nav>${NAV.filter(n=>can(n[3])).map(n=>`<button class="sbi${active===n[0]?' on':''}" data-go="${n[0]}"><i>${n[1]}</i><span>${n[2]}</span>${n[0]==='chat'?`<b class="nb" id="nbc"${UNR?'':' hidden'}>${UNR>9?'9+':UNR}</b>`:''}</button>`).join('')}</nav><div class="sbf"><a class="sbi" href="#"><i>↩</i><span>Website</span></a><button class="sbi" id="adlo"><i>⏻</i><span>Logout</span></button></div></aside><section class="am"><div class="at"><h1>${title}</h1><div class="atr">${actions||''}<button class="chipu" data-go="profile">${avatar(PROF&&PROF.photo,PROF&&PROF.name)}<span class="un">${esc(PROF?PROF.name:'Admin')}</span></button></div></div><main class="ab" id="abody">${body}</main></section></div>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>adGo(b.dataset.go));$('adlo').onclick=logout;scrollTo(0,0)}
-async function adGo(p){cur=p;clearInterval(otm);document.body.classList.add('adm');
- if(!PROF){try{await loadProfile()}catch(e){if(!quiet(e))return}}
- ({dash:dashView,orders:ordersView,products:productsView,customers:customersView,settings:settingsView,profile:profileView}[p]||dashView)()}
+async function adGo(p){cur=p;clearInterval(otm);if(achCtl){achCtl.stop();achCtl=null}document.body.classList.add('adm');
+ if(!PROF){try{await loadProfile();startChatBadge()}catch(e){if(!quiet(e))return}}
+ const nv=NAV.find(n=>n[0]===p);if(nv&&!can(nv[3])){p='dash';cur='dash'}
+ ({dash:dashView,orders:ordersView,products:productsView,customers:customersView,reviews:reviewsView,chat:chatPage,settings:settingsView,admins:adminsView,profile:profileView}[p]||dashView)()}
 
 /* ----- dashboard ----- */
 const kpi=(ic,l,v,sub,cl)=>`<div class="kp"><div class="ki ${cl}">${ic}</div><div><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${sub}</div></div></div>`;
 async function dashView(){shell('dash','Dashboard',skel());
- try{await Promise.all([loadOrders(),loadProducts(),loadCustomers()])}catch(e){if(quiet(e))setBody(errH(e));return}
+ const hO=can('orders'),hP=can('products'),hC=can('customers'),jobs=[];
+ if(hO)jobs.push(loadOrders());if(hP)jobs.push(loadProducts());if(hC)jobs.push(loadCustomers());
+ try{await Promise.all(jobs)}catch(e){if(quiet(e))setBody(errH(e));return}
  const live=OR.filter(o=>o.status!=='Cancelled'),rev=live.reduce((a,o)=>a+o.total,0),nowD=new Date().toDateString(),td=OR.filter(o=>new Date(o.date).toDateString()===nowD),tdRev=td.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+o.total,0),pend=live.filter(o=>o.payStatus==='Awaiting payment'),low=AP.filter(p=>p.stock<=5).sort((a,b)=>a.stock-b.stock).slice(0,6),
  days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d}),
  sums=days.map(d=>live.filter(o=>new Date(o.date).toDateString()===d.toDateString()).reduce((a,o)=>a+o.total,0)),mx=Math.max(...sums,1),bw=34,gap=(420-7*bw)/8,
  bars=sums.map((v,i)=>{const h=v?Math.max(8,Math.round(v/mx*105)):4,x=Math.round(gap+i*(bw+gap)),y=130-h;return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" fill="var(--ac)" opacity="${v?1:.18}"/><text x="${x+bw/2}" y="150" text-anchor="middle" font-size="11" fill="#6b7a70">${days[i].toLocaleDateString('en-IN',{weekday:'short'})}</text>${v?`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="10" font-weight="600" fill="#1d2a1b">${inr(v).replace('.00','')}</text>`:''}`}).join('');
- setBody(`<div class="kg">${kpi('💰','Revenue',inr(rev),inr(tdRev)+' today','g1')}${kpi('🧾','Orders',OR.length,td.length+' today','g2')}${kpi('⏳','Awaiting payment',pend.length,inr(pend.reduce((a,o)=>a+o.total,0))+' pending','g3')}${kpi('👥','Customers',CUS.length,CUS.filter(c=>!c.verified).length+' unverified','g4')}</div>
- <div class="g2c"><div class="pn"><h3>Revenue · last 7 days</h3><svg viewBox="0 0 420 160" class="chart" role="img" aria-label="Revenue for the last 7 days">${bars}</svg></div>
- <div class="pn"><h3>Orders by status</h3>${OST.map(s=>{const n=OR.filter(o=>o.status===s).length,p=OR.length?Math.round(n/OR.length*100):0;return `<div class="sr"><span>${s}</span><div class="bar"><i style="width:${p}%"></i></div><b>${n}</b></div>`}).join('')}</div></div>
- <div class="g2c"><div class="pn"><h3>Recent orders <button class="lnk" data-go="orders">View all →</button></h3>${OR.length?`<div class="tw"><table class="tbl mini"><tbody>${OR.slice(0,6).map(o=>`<tr><td data-l="Order"><b>${esc(o.id)}</b><div class="mu">${esc(dshort(o.date))}</div></td><td data-l="Customer">${esc(o.name)}</td><td data-l="Total"><b>${inr(o.total)}</b></td><td data-l="Status">${badge(o.status,stK[o.status]||'mute')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mu">No orders yet.</p>'}</div>
- <div class="pn"><h3>Low stock <button class="lnk" data-go="products">Manage →</button></h3>${low.length?low.map(p=>`<div class="sr"><span>${esc(p.name)} (${esc(p.unit)})</span><b class="${p.stock<=0?'out':''}">${p.stock<=0?'Out':p.stock+' left'}</b></div>`).join(''):'<p class="mu">All products are well stocked ✓</p>'}</div></div>`);
- app.querySelectorAll('#abody [data-go]').forEach(b=>b.onclick=()=>adGo(b.dataset.go))}
+ const k=[];if(hO){k.push(kpi('💰','Revenue',inr(rev),inr(tdRev)+' today','g1'),kpi('🧾','Orders',OR.length,td.length+' today','g2'),kpi('⏳','Awaiting payment',pend.length,inr(pend.reduce((a,o)=>a+o.total,0))+' pending','g3'))}
+ if(hC)k.push(kpi('👥','Customers',CUS.length,CUS.filter(c=>!c.verified).length+' unverified','g4'));
+ if(hP)k.push(kpi('📦','Products',AP.length,low.length+' low on stock','g2'));
+ let h=`<div class="pn" style="margin-bottom:16px"><b>Welcome${PROF?', '+esc(PROF.name):''} 👋</b><div class="mu">${PROF&&PROF.role==='super'?'Super Admin · full access':'Your access: '+(PROF&&PROF.perms.length?PROF.perms.map(x=>esc(x)).join(', '):'none yet. Ask the super admin.')}</div></div>`;
+ if(k.length)h+=`<div class="kg">${k.join('')}</div>`;
+ if(hO)h+=`<div class="g2c"><div class="pn"><h3>Revenue · last 7 days</h3><svg viewBox="0 0 420 160" class="chart" role="img" aria-label="Revenue for the last 7 days">${bars}</svg></div><div class="pn"><h3>Orders by status</h3>${OST.map(s=>{const n=OR.filter(o=>o.status===s).length,p=OR.length?Math.round(n/OR.length*100):0;return `<div class="sr"><span>${s}</span><div class="bar"><i style="width:${p}%"></i></div><b>${n}</b></div>`}).join('')}</div></div>`;
+ if(hO||hP)h+=`<div class="g2c">${hO?`<div class="pn"><h3>Recent orders <button class="lnk" data-go="orders">View all →</button></h3>${OR.length?`<div class="tw"><table class="tbl mini"><tbody>${OR.slice(0,6).map(o=>`<tr><td data-l="Order"><b>${esc(o.id)}</b><div class="mu">${esc(dshort(o.date))}</div></td><td data-l="Customer">${esc(o.name)}</td><td data-l="Total"><b>${inr(o.total)}</b></td><td data-l="Status">${badge(o.status,stK[o.status]||'mute')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mu">No orders yet.</p>'}</div>`:''}${hP?`<div class="pn"><h3>Low stock <button class="lnk" data-go="products">Manage →</button></h3>${low.length?low.map(p=>`<div class="sr"><span>${esc(p.name)} (${esc(p.unit)})</span><b class="${p.stock<=0?'out':''}">${p.stock<=0?'Out':p.stock+' left'}</b></div>`).join(''):'<p class="mu">All products are well stocked ✓</p>'}</div>`:''}</div>`;
+ setBody(h);app.querySelectorAll('#abody [data-go]').forEach(b=>b.onclick=()=>adGo(b.dataset.go))}
 
 /* ----- orders ----- */
 const opt=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
@@ -363,6 +429,75 @@ async function cusModal(email){$('cb').innerHTML='<p class="mu">Loading…</p>';
  $('cer').onclick=e=>act(e.currentTarget,async()=>{await A({action:'customer_reset',email})},'Reset link sent to '+email);
  $('ced').onclick=e=>{if(confirm('Delete '+c.name+' ('+email+')? Their account, saved UPI IDs and cards will be removed. Past orders stay in the Orders sheet.'))act(e.currentTarget,async()=>{const j=await A({action:'customer_delete',email});CUS=j.customers;fillCus();$('co').style.display='none'},'Customer deleted')}}
 
+/* ----- reviews monitor ----- */
+let RV=[],rfs='All',rfr='All',rvq='';
+async function reviewsView(){shell('reviews','Product reviews',skel());
+ try{RV=(await A({action:'reviews'})).reviews}catch(e){if(quiet(e))setBody(errH(e));return}
+ drawReviews()}
+function drawReviews(){const vis=RV.filter(r=>r.status!=='Hidden'),avg=vis.length?(vis.reduce((a,r)=>a+r.rating,0)/vis.length).toFixed(1):'–';
+ setBody(`<div class="kg">${kpi('⭐','Average rating',avg,vis.length+' visible reviews','g2')}${kpi('📝','Total reviews',RV.length,RV.filter(r=>r.rating<=2).length+' low (1–2 ★)','g3')}${kpi('🙈','Hidden',RV.filter(r=>r.status==='Hidden').length,'not counted in ratings','g4')}</div><div class="tb" style="margin-top:16px"><input type="search" id="rvs" placeholder="Search product, customer, text…"><select id="rvr" style="max-width:120px"><option value="All">All ratings</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><div class="fch">${['All','Visible','Hidden'].map(s=>`<button class="fc${rfs===s?' on':''}" data-f="${s}">${s}</button>`).join('')}</div></div><div class="pn tw" id="rvt"></div>`);
+ $('rvs').value=rvq;$('rvr').value=rfr;$('rvs').oninput=()=>{rvq=$('rvs').value;fillReviews()};$('rvr').onchange=()=>{rfr=$('rvr').value;fillReviews()};
+ app.querySelectorAll('#abody [data-f]').forEach(b=>b.onclick=()=>{rfs=b.dataset.f;drawReviews()});
+ $('rvt').onclick=onRevClick;fillReviews()}
+function fillReviews(){const q=rvq.trim().toLowerCase(),list=RV.filter(r=>(rfs==='All'||r.status===rfs)&&(rfr==='All'||r.rating===+rfr)&&(!q||[r.pname,r.name,r.text,r.order].join(' ').toLowerCase().includes(q)));
+ $('rvt').innerHTML=list.length?`<table class="tbl"><thead><tr><th>Product</th><th>Rating</th><th>Review</th><th>Customer</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td data-l="Product"><b>${esc(r.pname)}</b><div class="mu">${esc(r.order)}</div></td><td data-l="Rating">${stars(r.rating)}</td><td data-l="Review"><div class="its" style="max-width:340px;color:var(--tx)">${r.text?esc(r.text):'<span class="mu">No comment</span>'}</div></td><td data-l="Customer">${esc(r.name)}</td><td data-l="Date">${esc(dshort(r.updated||r.created))}</td><td data-l="Status">${r.status==='Hidden'?badge('Hidden','mute'):badge('Visible','ok')}</td><td><div class="acts" style="margin:0"><button class="g" data-rs="${esc(r.id)}" data-to="${r.status==='Hidden'?'Visible':'Hidden'}">${r.status==='Hidden'?'Show':'Hide'}</button><button class="d" data-rx="${esc(r.id)}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No reviews found.</div>'}
+function onRevClick(e){const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rs)act(b,async()=>{RV=(await A({action:'review_status',id:b.dataset.rs,status:b.dataset.to})).reviews;drawReviews()},b.dataset.to==='Hidden'?'Review hidden':'Review shown');
+ else if(b.dataset.rx&&confirm('Delete this review permanently?'))act(b,async()=>{RV=(await A({action:'review_delete',id:b.dataset.rx})).reviews;drawReviews()},'Review deleted')}
+
+/* ----- chat inbox (admin) ----- */
+async function chatPage(){shell('chat','Chat',skel());
+ try{CHL=await A({action:'chat_list'})}catch(e){if(quiet(e))setBody(errH(e));return}
+ setBody(`<div class="achat${achConv?' show':''}" id="ach"><div class="acl"><div class="acs"><input type="search" id="acq" placeholder="Search customers…"></div><div id="acli"></div></div><div class="acr" id="acr"><div class="empty">${CHL.convs.length?'Select a conversation':'No conversations yet. Customers can message you from the chat button on the website.'}</div></div></div>`);
+ $('acq').value=acq;$('acq').oninput=()=>{acq=$('acq').value;drawConvs()};
+ $('acli').onclick=e=>{const b=e.target.closest('[data-c]');if(b)openConv(b.dataset.c)};
+ drawConvs();setBadge(CHL.convs.reduce((a,c)=>a+c.unread,0));
+ otm=setInterval(async()=>{if(cur!=='chat'||!$('acli')){clearInterval(otm);return}if(document.hidden)return;try{CHL=await A({action:'chat_list'});if(achConv){const c=CHL.convs.find(x=>x.conv===achConv);if(c&&document.querySelector('#acr .ach-h'))c.unread=0}drawConvs();setBadge(CHL.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}},10000);
+ if(achConv&&CHL.convs.some(c=>c.conv===achConv))openConv(achConv)}
+function drawConvs(){const q=acq.trim().toLowerCase(),list=CHL.convs.filter(c=>!q||c.name.toLowerCase().includes(q));
+ $('acli').innerHTML=list.map(c=>`<button class="aci${c.conv===achConv?' on':''}" data-c="${esc(c.conv)}">${avatar('',c.name)}<div class="aco"><b>${esc(c.name)}</b><span>${c.lastSender==='a'?'You: ':''}${esc(c.lastText)}</span><small>${c.assignedName?'👤 '+esc(c.assignedName):'Unassigned'} · ${esc(dayL(c.lastAt)==='Today'?hm(c.lastAt):dayL(c.lastAt))}</small></div>${c.unread?`<b class="nb">${c.unread}</b>`:''}</button>`).join('')||'<div class="empty">No conversations.</div>'}
+function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
+ const c=CHL.convs.find(x=>x.conv===conv)||{name:'Customer',assigned:''};c.unread=0;drawConvs();setBadge(CHL.convs.reduce((a,x)=>a+x.unread,0));
+ $('ach').classList.add('show');
+ $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label></div><div id="acm" class="acm"></div>`;
+ $('acr').querySelector('.ach-back').onclick=()=>{achConv='';if(achCtl){achCtl.stop();achCtl=null}$('ach').classList.remove('show');drawConvs()};
+ $('asg').onchange=async e=>{const s=e.currentTarget;s.disabled=true;try{await A({action:'chat_assign',conv,adminId:s.value});const x=CHL.convs.find(y=>y.conv===conv);if(x){x.assigned=s.value;const ag=CHL.agents.find(a=>a.id===s.value);x.assignedName=ag?ag.name:''}drawConvs();toast(s.value?'Chat assigned':'Chat unassigned')}catch(x){if(quiet(x))toast(emsg(x),true)}s.disabled=false};
+ achCtl=chatUI($('acm'),{empty:'No messages yet.',av:m=>avatar('',m.name),
+  get:after=>A({action:'chat_get',conv,after,open:1}),
+  send:async(t,a)=>{const j=await A({action:'chat_send',conv,text:t,att:a});const s=$('asg');if(s&&j.assigned)s.value=j.assigned;return j.message},
+  edit:async(id,t)=>{await A({action:'chat_edit',id,text:t})},
+  del:async id=>{await A({action:'chat_delete',id})},
+  file:async a=>(await A({action:'chat_file',att:a})).data,
+  onData:r=>{const s=$('asg');if(s&&r.assigned!==undefined&&document.activeElement!==s)s.value=r.assigned||''}});
+ achCtl.start()}
+
+/* ----- admin users & access (super admin) ----- */
+let ADM=[];const PL={orders:'Orders & invoices',products:'Products',customers:'Customers',reviews:'Reviews',chat:'Chat',settings:'Settings'};
+async function adminsView(){shell('admins','Admin users',skel(),'<button id="adda">＋ Add admin</button>');
+ try{ADM=(await A({action:'admins'})).admins}catch(e){if(quiet(e))setBody(errH(e));return}
+ $('adda').onclick=()=>adminForm();drawAdmins()}
+function drawAdmins(){
+ setBody(`<div class="pn tw" id="adt"><table class="tbl"><thead><tr><th>Admin</th><th>Role</th><th>Access</th><th>Status</th><th></th></tr></thead><tbody>${ADM.map(a=>`<tr><td data-l="Admin"><div class="cu">${avatar('',a.name)}<div><b>${esc(a.name)}${PROF&&a.id===PROF.id?' <span class="mu">(you)</span>':''}</b><div class="mu">${esc(a.email)}</div>${a.phone?`<div class="mu">${esc(a.phone)}</div>`:''}</div></div></td><td data-l="Role">${a.role==='super'?badge('Super admin','ok'):badge('Admin','info')}</td><td data-l="Access">${a.role==='super'?'<span class="mu">Full access</span>':(a.perms.length?a.perms.map(p=>badge(PL[p]||p,'mute')).join(' '):'<span class="mu">No access yet</span>')}</td><td data-l="Status">${a.active?badge('Active','ok'):badge('Disabled','bad')}</td><td><div class="acts" style="margin:0"><button class="g" data-ae="${esc(a.id)}">Edit access</button><button class="g" data-ap="${esc(a.id)}">Set password</button>${a.id==='root'||(PROF&&a.id===PROF.id)?'':`<button class="d" data-ad="${esc(a.id)}">Delete</button>`}</div></td></tr>`).join('')}</tbody></table></div>`);
+ $('adt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=id=>ADM.find(a=>a.id===id);
+  if(b.dataset.ae)adminForm(f(b.dataset.ae));
+  else if(b.dataset.ap)pwModal(f(b.dataset.ap));
+  else if(b.dataset.ad){const a=f(b.dataset.ad);if(confirm('Delete admin '+a.name+'? They will no longer be able to sign in.'))act(b,async()=>{ADM=(await A({action:'admin_delete',id:a.id})).admins;drawAdmins()},'Admin deleted')}}}
+function adminForm(a){const n=!a,isRoot=!!a&&a.id==='root',self=!!a&&!!PROF&&a.id===PROF.id;a=a||{name:'',email:'',phone:'',role:'admin',perms:[],active:true};
+ $('cb').innerHTML=`<h2 style="margin-top:0">${n?'Add admin user':'Edit admin user'}</h2><label for="an">Full name</label><input id="an" value="${esc(a.name)}" maxlength="80"><div class="row"><div><label for="ae2">Email (used to sign in)</label><input id="ae2" type="email" value="${esc(a.email)}"${n?'':' readonly'}></div><div><label for="ap2">Phone</label><input id="ap2" type="tel" value="${esc(a.phone)}" maxlength="20"></div></div>${n?'<label for="apw">Initial password (at least 8 characters)</label><input id="apw" type="password" autocomplete="new-password"><p class="mu" style="font-size:12px;margin:4px 0 0">Share it with them securely. They can change it later from My profile, or use Forgot password.</p>':''}
+ <label for="arl">Role</label><select id="arl"${isRoot?' disabled':''}><option value="admin"${a.role==='admin'?' selected':''}>Admin (choose access below)</option><option value="super"${a.role==='super'?' selected':''}>Super admin (full access)</option></select>
+ <fieldset class="ps" id="aps"><legend>Access to</legend>${Object.keys(PL).map(k=>`<label class="pk"><input type="checkbox" style="width:auto" value="${k}"${a.perms.includes(k)||a.role==='super'?' checked':''}> ${PL[k]}</label>`).join('')}</fieldset>
+ ${!n&&!isRoot&&!self?`<label class="pk"><input type="checkbox" style="width:auto" id="aac"${a.active?' checked':''}> Account active (can sign in)</label>`:''}
+ <div class="acts"><button id="asv" style="width:100%">Save</button><button class="g" id="axx" style="width:100%">Cancel</button></div><p class="out" id="afm"></p>`;
+ const sync=()=>{const sup=$('arl').value==='super';$('aps').querySelectorAll('input').forEach(i=>{i.disabled=sup||isRoot;if(sup)i.checked=true})};$('arl').onchange=sync;sync();
+ $('axx').onclick=()=>$('co').style.display='none';
+ $('asv').onclick=async e=>{const b=e.currentTarget;b.disabled=true;$('afm').textContent='';
+  try{const perms=[...$('aps').querySelectorAll('input:checked')].map(i=>i.value),body={action:n?'admin_create':'admin_edit',id:a.id,name:$('an').value,email:$('ae2').value,phone:$('ap2').value,role:isRoot?'super':$('arl').value,perms,active:$('aac')?$('aac').checked:true};if(n)body.password=$('apw').value;
+   ADM=(await A(body)).admins;$('co').style.display='none';drawAdmins();toast(n?'Admin added':'Admin updated')}catch(x){if(quiet(x))$('afm').textContent=emsg(x)}b.disabled=false};
+ $('co').style.display='flex'}
+function pwModal(a){$('cb').innerHTML=`<h2 style="margin-top:0">Set password</h2><p class="mu" style="margin-top:0">New password for <b>${esc(a.name)}</b></p><label for="npw1">New password (at least 8 characters)</label><input id="npw1" type="password" autocomplete="new-password"><div class="acts"><button id="npsv" style="width:100%">Save password</button><button class="g" id="npx" style="width:100%">Cancel</button></div><p class="out" id="npm"></p>`;
+ $('co').style.display='flex';$('npx').onclick=()=>$('co').style.display='none';
+ $('npsv').onclick=e=>act(e.currentTarget,async()=>{await A({action:'admin_setpw',id:a.id,password:$('npw1').value});$('co').style.display='none'},'Password updated')}
+
 /* ----- settings ----- */
 async function settingsView(){shell('settings','Settings',skel());
  let s;try{await loadProducts();s=(await A({action:'seller_get'})).seller}catch(e){if(quiet(e))setBody(errH(e));return}
@@ -377,7 +512,7 @@ async function profileView(){shell('profile','My profile',skel());
  try{await loadProfile()}catch(e){if(quiet(e))setBody(errH(e));return}
  const p=PROF;
  shell('profile','My profile',`<div class="g2c eq">
- <div class="pn"><h3>Profile</h3><div class="phr">${avatar(p.photo,p.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${p.photo?'Change photo':'Add photo'}</button>${p.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
+ <div class="pn"><h3>Profile</h3><div style="margin-bottom:10px">${p.role==='super'?badge('Super Admin','ok')+' '+badge('Full access','ok'):badge('Admin','info')+' '+(p.perms.length?p.perms.map(x=>badge(PL[x]||x,'mute')).join(' '):'<span class="mu">No access yet</span>')}</div><div class="phr">${avatar(p.photo,p.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${p.photo?'Change photo':'Add photo'}</button>${p.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
   <label for="pn1">Full name</label><input id="pn1" value="${esc(p.name)}" maxlength="80"><label for="pp1">Phone number</label><input id="pp1" type="tel" value="${esc(p.phone)}" maxlength="20"><div class="acts"><button id="psv">Save changes</button></div></div>
  <div><div class="pn"><h3>Email address</h3><p class="mu" style="margin-top:0">Current: <b>${esc(p.email)}</b></p>
   <div id="em1"><label for="ne">New email</label><input id="ne" type="email" autocomplete="off"><label for="npw">Your current password</label><input id="npw" type="password" autocomplete="current-password"><div class="acts"><button id="eso">Send OTP to new email</button></div></div>
@@ -397,7 +532,9 @@ async function profileView(){shell('profile','My profile',skel());
  $('pch').onclick=e=>act(e.currentTarget,async()=>{if($('pa').value!==$('pb').value)throw new Error('Passwords do not match');await A({action:'admin_pw_change',code:$('po').value,password:$('pa').value});profileView()},'Password changed. Use the new password next time you sign in.')}
 
 /* ---------- CUSTOMER ACCOUNTS, PAGES, NAV, FOOTER ---------- */
-let CU=null,ctok='',page='',pendEmail='';
+let CU=null,ctok='',page='',pendEmail='',resume=false,RT={};
+function afterLogin(){if(resume){resume=false;go('#products');setTimeout(()=>{if(Object.keys(cart).length&&$('bo'))$('bo').click()},500)}else go('#account')}
+function loginNeeded(){$('cb').innerHTML=`<h2 style="margin-top:0">Please log in to order</h2><p class="mu">To place an order you need a KPM account. It only takes a minute — your cart is saved.</p><div class="acts"><a class="btn" href="#login" id="ln1" style="width:100%">Log in</a><a class="btn g" href="#signup" id="ln2" style="width:100%">Create an account</a><button class="g" id="ln3" style="width:100%">Not now</button></div>`;$('co').style.display='flex';['ln1','ln2'].forEach(i=>$(i).onclick=()=>{resume=true;$('co').style.display='none'});$('ln3').onclick=()=>$('co').style.display='none'}
 try{ctok=localStorage.getItem('kpmct')||''}catch(e){}
 function setCT(t){ctok=t;try{t?localStorage.setItem('kpmct',t):localStorage.removeItem('kpmct')}catch(e){}}
 const PAYN={UPI:'UPI',Card:'Card',NetBanking:'Net Banking',COD:'Cash on delivery'};
@@ -431,11 +568,11 @@ async function dlInv(b,payload){const t=b.textContent;b.disabled=true;b.textCont
 const aCard=(title,sub,body)=>`${logoH()}<h2 class="sec" style="margin-top:10px">${title}</h2><p class="sub">${sub}</p><div class="card" style="max-width:400px;margin:0 auto">${body}</div>`;
 function loginPage(msg,good){setPage('login',aCard('Welcome back','Log in to your KPM account',`<form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="email" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="acts"><button style="width:100%" id="lb">Log in</button></div><p class="${good?'mu':'out'}" id="lm">${esc(msg||'')}</p><p class="mu" style="text-align:center"><a href="#forgot">Forgot password?</a> · <a href="#signup">Create account</a></p></form>`));
  $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');busy(b,true,'Logging in…');try{const j=await post({action:'c_login',email:$('le').value,password:$('lp').value});
-  if(j.ok){setCT(j.token);CU=j.user;renderNav();coconut(CU.name,()=>go('#account'))}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
+  if(j.ok){setCT(j.token);CU=j.user;renderNav();coconut(CU.name,afterLogin)}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
 function signupPage(){setPage('signup',aCard('Create your account','Sign up to order faster and track your orders',`<form id="sf"><label for="sn2">Full name</label><input id="sn2" autocomplete="name" required maxlength="80"><label for="se2">Email</label><input id="se2" type="email" autocomplete="email" required><label for="sp2">Phone (optional)</label><input id="sp2" type="tel" autocomplete="tel" maxlength="20"><label for="spw">Password (at least 8 characters)</label><input id="spw" type="password" autocomplete="new-password" required minlength="8"><label for="spw2">Confirm password</label><input id="spw2" type="password" autocomplete="new-password" required><div class="acts"><button style="width:100%" id="sb">Sign up</button></div><p class="out" id="sm2"></p><p class="mu" style="text-align:center">Already have an account? <a href="#login">Log in</a></p></form>`));
  $('sf').onsubmit=async e=>{e.preventDefault();if($('spw').value!==$('spw2').value){$('sm2').textContent='Passwords do not match.';return}const b=$('sb');busy(b,true,'Creating account…');try{const em=$('se2').value.trim(),j=await post({action:'c_signup',name:$('sn2').value,email:em,phone:$('sp2').value,password:$('spw').value});if(!j.ok)throw new Error(j.error||'Could not sign up');verifyPage(j.email,'We sent a 6-digit code to '+j.email,true)}catch(x){busy(b,false,'Sign up');$('sm2').textContent=emsg(x)}}}
 function verifyPage(email,msg,good){pendEmail=email;setPage('verify',aCard('Verify your email',`Enter the 6-digit code sent to <b>${esc(email)}</b>`,`<form id="vf"><label for="vc">Verification code</label><input id="vc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="font-size:22px;letter-spacing:6px;text-align:center"><div class="acts"><button style="width:100%" id="vb">Verify</button><button type="button" class="g" style="width:100%" id="vr">Resend code</button></div><p class="${good?'mu':'out'}" id="vm">${esc(msg||'')}</p><p class="fine">The code is valid for 15 minutes. Please check your spam folder too.</p></form>`));
- $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();coconut(CU.name,()=>go('#account'))}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
+ $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();coconut(CU.name,afterLogin)}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
  $('vr').onclick=async()=>{const b=$('vr');busy(b,true);try{const j=await post({action:'c_resend',email});if(!j.ok)throw new Error(j.error||'Could not resend');$('vm').className='mu';$('vm').textContent='A new code was sent to '+email}catch(x){$('vm').className='out';$('vm').textContent=emsg(x)}busy(b,false)}}
 function forgotPage(){setPage('forgot',aCard('Forgot password?','Enter your email and we will send you a reset link',`<form id="ff2"><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" required><div class="acts"><button style="width:100%" id="fb">Send reset link</button></div><p class="out" id="fm2"></p><p class="mu" style="text-align:center"><a href="#login">Back to log in</a></p></form>`));
  $('ff2').onsubmit=async e=>{e.preventDefault();const b=$('fb');busy(b,true,'Sending…');try{const j=await post({action:'c_forgot',email:$('fe').value.trim()});if(!j.ok)throw new Error(j.error||'Could not send');$('fm2').className='mu';$('fm2').textContent='If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.';busy(b,false,'Send again')}catch(x){busy(b,false,'Send reset link');$('fm2').className='out';$('fm2').textContent=emsg(x)}}}
@@ -450,9 +587,12 @@ async function accountPage(){if(!CU&&ctok)await restore();if(!CU){loginPage('Ple
  $('actabs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{acTab=b.dataset.t;accountPage()});
  ({orders:acOrders,profile:acProfile,security:acSecurity,pay:acPay}[acTab]||acOrders)()}
 async function acOrders(){setAc('<div class="empty">Loading…</div>');
- try{const j=await C({action:'c_orders'});
-  setAc(j.orders.length?j.orders.map(o=>`<div class="card" style="margin-bottom:10px;text-align:left"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${esc(o.id)}</b><span class="mu">${esc(fmtD(o.date))}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${thumbs(o)}</div><div style="white-space:pre-line;margin:6px 0;font-size:14px;color:var(--tx)">${esc(o.items)}</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>₹${esc(o.total)}</b><span class="mu">${esc(o.status)} · ${esc(PAYN[o.pay]||o.pay||'')} (${esc(o.payStatus)})</span></div><div class="acts"><button class="g" data-inv="${esc(o.id)}">⬇ Invoice (PDF)</button></div></div>`).join(''):'<div class="empty">You have no orders yet.</div>');
-  $('ac').querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>dlInv(b,{action:'c_invoice',token:ctok,id:b.dataset.inv}))}catch(x){if(quiet(x))setAc(errH(x))}}
+ try{const j=await C({action:'c_orders'});MYORD=j.orders;MYREV=j.reviews||[];renderOrders()}catch(x){if(quiet(x))setAc(errH(x))}}
+function renderOrders(){
+ setAc(MYORD.length?MYORD.map(o=>`<div class="card" style="margin-bottom:10px;text-align:left"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${esc(o.id)}</b><span class="mu">${esc(fmtD(o.date))}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${thumbs(o)}</div><div style="white-space:pre-line;margin:6px 0;font-size:14px;color:var(--tx)">${esc(o.items)}</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>₹${esc(o.total)}</b><span class="mu">${esc(o.status)} · ${esc(PAYN[o.pay]||o.pay||'')} (${esc(o.payStatus)})</span></div><div class="acts"><button class="g" data-inv="${esc(o.id)}">⬇ Invoice (PDF)</button></div>${revBlock(o)}</div>`).join(''):'<div class="empty">You have no orders yet.</div>');
+ $('ac').querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>dlInv(b,{action:'c_invoice',token:ctok,id:b.dataset.inv}));
+ $('ac').onclick=e=>{const re=e.target.closest('[data-re]');if(re){revForm(re.closest('.rvr'),MYREV.find(x=>x.id===re.dataset.re));return}
+  const rd=e.target.closest('[data-rd]');if(rd&&confirm('Delete your review?'))act(rd,async()=>{MYREV=(await C({action:'c_review_delete',id:rd.dataset.rd})).reviews;renderOrders()},'Review deleted')}}
 function acProfile(){const u=CU;
  setAc(`<div class="g2c eq" style="margin-top:0"><div class="pn"><h3>Profile</h3><div class="phr">${avatar(u.photo,u.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${u.photo?'Change photo':'Add photo'}</button>${u.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
  <label for="pn1">Full name</label><input id="pn1" value="${esc(u.name)}" maxlength="80" autocomplete="name"><label for="pp1">Phone number</label><input id="pp1" type="tel" value="${esc(u.phone)}" maxlength="20" autocomplete="tel"><div class="acts"><button id="psv">Save changes</button></div></div>
@@ -498,13 +638,101 @@ function coconut(name,next){const reduce=matchMedia('(prefers-reduced-motion: re
  const dr=[[-70,-130,'#bfe6f5'],[-30,-160,'#d9f1fa'],[10,-175,'#bfe6f5'],[55,-150,'#d9f1fa'],[85,-110,'#bfe6f5'],[-95,-80,'#d9f1fa']].map(d=>`<circle cx="150" cy="165" r="${5+Math.abs(d[0])%4}" fill="${d[2]}" style="--dx:${d[0]}px;--dy:${d[1]}px"/>`).join('');
  o.innerHTML=`<button class="skip" id="cns">Skip</button><svg viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="150" cy="268" rx="78" ry="9" fill="#000" opacity=".25"/><g class="cnsh"><circle cx="150" cy="165" r="76" fill="#fffaf0"/><path class="cnw" d="M150 108C176 108 186 134 186 156C186 184 168 214 150 214C132 214 114 184 114 156C114 134 124 108 150 108Z" fill="#cfe9f3" opacity="0"/><g class="cnl"><path d="M150 75A90 90 0 0 0 150 255Z" fill="#6b4423"/><path d="M110 98q-14 40-2 78M86 128q-6 28 4 52M128 84q-18 52-6 110" stroke="#4a2c14" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="108" cy="150" r="7" fill="#3e2410"/></g><g class="cnr"><path d="M150 75A90 90 0 0 1 150 255Z" fill="#7a4e29"/><path d="M190 98q14 40 2 78M214 128q6 28-4 52M172 84q18 52 6 110" stroke="#4a2c14" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="192" cy="150" r="7" fill="#3e2410"/></g><path class="cnck" d="M150 75L139 104L162 128L141 152L162 178L142 204L158 230L150 255" stroke="#2b1a0b" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"/></g><g class="cndr">${dr}</g></svg><h2>Login successful!</h2><p>Welcome back, ${esc((name||'').split(' ')[0])} 🥥</p>`;
  document.body.appendChild(o);let done=false;const fin=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();next()},250)};o.onclick=fin;setTimeout(fin,reduce?900:3300)}
+/* ---------- CHAT (shared by customers and admins) ---------- */
+const fileCache={};
+const hm=ms=>new Date(Number(ms)).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+const dayL=ms=>{const d=new Date(Number(ms)),t=new Date(),y=new Date();y.setDate(t.getDate()-1);return d.toDateString()===t.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+function lightbox(u){$('cb').innerHTML=`<img alt="Attachment" src="${esc(u)}" style="max-width:100%;border-radius:12px;display:block;margin:0 auto"><div class="acts"><button class="g" id="lbx" style="width:100%">Close</button></div>`;$('co').style.display='flex';$('lbx').onclick=()=>$('co').style.display='none'}
+const ICO_CLIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
+const ICO_SEND='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2.5 20.5l19-8.5-19-8.5v6.6l13 1.9-13 1.9z"/></svg>';
+function chatUI(mount,cfg){
+ const st={msgs:[],after:0,att:'',edit:'',timer:null,busy:false};
+ mount.innerHTML=`<div class="chb2"><div class="ch-msgs" role="log" aria-live="polite"></div><div class="ch-att" hidden></div><p class="ch-err" hidden></p><div class="ch-comp"><button type="button" class="ch-clip" aria-label="Attach an image" title="Attach an image">${ICO_CLIP}</button><input type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Message"></textarea><button type="button" class="ch-send" aria-label="Send">${ICO_SEND}</button></div></div>`;
+ const q=s=>mount.querySelector(s),box=q('.ch-msgs'),ta=q('textarea'),fi=q('input[type=file]'),attb=q('.ch-att'),err=q('.ch-err'),sb=q('.ch-send'),clip=q('.ch-clip');
+ const showErr=m=>{err.textContent=m||'';err.hidden=!m};
+ const near=()=>box.scrollHeight-box.scrollTop-box.clientHeight<90;
+ const logoSrc=src(S.settings.logo);
+ function one(m){
+  if(m.deleted)return `<div class="ch-m ${m.mine?'me':'ot'}"><div class="ch-bw"><div class="ch-b del">🚫 This message was deleted</div></div></div>`;
+  const menu=(m.canEdit||m.canDelete)?`<button class="ch-dots" aria-label="Message options" aria-haspopup="true">⋮</button><div class="ch-pop" hidden>${m.canEdit?'<button data-a="edit">✏️ Edit</button>':''}${m.canDelete?'<button data-a="del">🗑️ Delete</button>':''}</div>`:'';
+  const body=st.edit===m.id?`<div class="ch-edit"><textarea rows="2" maxlength="1000">${esc(m.text)}</textarea><div class="acts"><button data-a="save">Save</button><button class="g" data-a="cancel">Cancel</button></div></div>`:`${m.att?`<img class="ch-img" data-att="${esc(m.att)}" alt="Attachment">`:''}${m.text?`<div class="ch-t">${esc(m.text)}</div>`:''}<div class="ch-time">${esc(hm(m.at))}${m.edited?' · edited':''}</div>`;
+  return `<div class="ch-m ${m.mine?'me':'ot'}" data-id="${esc(m.id)}">${!m.mine?(cfg.av?cfg.av(m):(logoSrc?`<img class="ch-av" alt="" src="${logoSrc}">`:'<span class="ch-av"></span>')):''}<div class="ch-bw"><div class="ch-n">${esc(m.name)}</div><div class="ch-b">${st.edit===m.id?'':menu}${body}</div></div></div>`}
+ function draw(stick){let h='',last='';
+  st.msgs.forEach(m=>{const d=dayL(m.at);if(d!==last){h+=`<div class="ch-day">${esc(d)}</div>`;last=d}h+=one(m)});
+  box.innerHTML=h||`<div class="ch-empty">${logoSrc?`<img alt="" src="${logoSrc}">`:''}<p>${esc(cfg.empty||'No messages yet.')}</p></div>`;
+  box.querySelectorAll('img[data-att]').forEach(im=>{const k=im.dataset.att;if(fileCache[k]){im.src=fileCache[k];return}cfg.file(k).then(d=>{fileCache[k]=d;im.src=d}).catch(()=>{im.alt='Image unavailable'})});
+  if(stick)box.scrollTop=box.scrollHeight}
+ function merge(list){let ch=false;list.forEach(m=>{const i=st.msgs.findIndex(x=>x.id===m.id);if(i<0){st.msgs.push(m);ch=true}else if(st.msgs[i].upd!==m.upd||st.msgs[i].deleted!==m.deleted){st.msgs[i]=m;ch=true}st.after=Math.max(st.after,m.upd||0)});st.msgs.sort((a,b)=>a.at-b.at);return ch}
+ async function poll(first){if(document.hidden&&!first)return;if(st.edit&&!first)return;try{const r=await cfg.get(st.after);if(cfg.onData)cfg.onData(r);const wasNear=near(),ch=merge(r.messages||[]);if(ch||first)draw(first||wasNear)}catch(e){if(first&&quiet(e))box.innerHTML=`<div class="empty out">${esc(emsg(e))}</div>`}}
+ function setAtt(d){st.att=d||'';attb.hidden=!d;attb.innerHTML=d?`<img alt="" src="${esc(d)}"><span>Image attached</span><button type="button" aria-label="Remove attachment">✕</button>`:'';if(d)attb.querySelector('button').onclick=()=>setAtt('')}
+ const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'};
+ async function send(){const text=ta.value.trim();if((!text&&!st.att)||st.busy)return;st.busy=true;sb.disabled=true;showErr('');
+  try{const m=await cfg.send(text,st.att);merge([m]);ta.value='';grow();setAtt('');draw(true)}catch(e){if(quiet(e))showErr(emsg(e))}st.busy=false;sb.disabled=false;ta.focus()}
+ sb.onclick=send;clip.onclick=()=>fi.click();ta.oninput=grow;
+ ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}};
+ fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;showErr('');try{setAtt(await shrink(await readF(f),800,45000))}catch(e){showErr(emsg(e))}};
+ box.onclick=async e=>{
+  const img=e.target.closest('.ch-img');if(img&&img.src){lightbox(img.src);return}
+  const dots=e.target.closest('.ch-dots');
+  if(dots){const p=dots.nextElementSibling,was=!p.hidden;box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);p.hidden=was;return}
+  const bt=e.target.closest('[data-a]');if(!bt)return;const id=bt.closest('.ch-m').dataset.id,m=st.msgs.find(x=>x.id===id);
+  if(bt.dataset.a==='edit'){st.edit=id;draw(false);const t=box.querySelector('.ch-edit textarea');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+  else if(bt.dataset.a==='cancel'){st.edit='';draw(false)}
+  else if(bt.dataset.a==='save'){const t=box.querySelector('.ch-edit textarea').value.trim();if(!t){showErr('A message cannot be empty. Use Delete instead.');return}bt.disabled=true;try{await cfg.edit(id,t);m.text=t;m.edited=true;m.upd=Date.now();st.edit='';showErr('');draw(false)}catch(x){if(quiet(x))showErr(emsg(x));bt.disabled=false}}
+  else if(bt.dataset.a==='del'){box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);if(!confirm('Delete this message?'))return;try{await cfg.del(id);m.deleted=true;m.text='';m.att='';m.upd=Date.now();draw(false)}catch(x){if(quiet(x))showErr(emsg(x))}}};
+ const outside=e=>{if(!e.target.closest('.ch-menu,.ch-dots,.ch-pop'))box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true)};
+ document.addEventListener('click',outside);
+ return{start(){poll(true);st.timer=setInterval(()=>poll(false),6000)},stop(){clearInterval(st.timer);document.removeEventListener('click',outside)},focus(){ta.focus()}}}
+
+/* ---------- customer chat window (right-hand side) ---------- */
+let chCtl=null;
+function chatInit(){if($('chb'))return;const b=document.createElement('button');b.id='chb';b.className='chb';b.setAttribute('aria-label','Chat with KPM support');b.innerHTML='💬<span class="bdg" hidden></span>';document.body.appendChild(b);
+ const d=document.createElement('aside');d.id='chd';d.className='chd';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
+ b.onclick=()=>d.classList.contains('open')?closeChat():openChat();setInterval(chatBadge,30000);setTimeout(chatBadge,1500)}
+function closeChat(){const d=$('chd');if(chCtl){chCtl.stop();chCtl=null}d.classList.remove('open');d.setAttribute('aria-hidden','true')}
+function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('aria-hidden','false');const bd=$('chb').querySelector('.bdg');bd.hidden=true;
+ d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="chx" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
+ d.querySelector('.chx').onclick=closeChat;
+ if(!CU){$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
+ if(chCtl)chCtl.stop();
+ chCtl=chatUI($('chm'),{empty:'👋 Hi! Ask us anything about your order or our products.',
+  get:after=>C({action:'c_chat_get',after,open:1}),
+  send:async(t,a)=>(await C({action:'c_chat_send',text:t,att:a})).message,
+  edit:async(id,t)=>{await C({action:'c_chat_edit',id,text:t})},
+  del:async id=>{await C({action:'c_chat_delete',id})},
+  file:async a=>(await C({action:'c_chat_file',att:a})).data,
+  onData:r=>{const e=$('chag');if(e&&r.agent)e.textContent=r.agent==='KPM Support'?'We usually reply within a few hours':'You are chatting with '+r.agent}});
+ chCtl.start()}
+async function chatBadge(){const d=$('chd');if(!CU||!ctok||document.hidden||isAdm||(d&&d.classList.contains('open')))return;
+ try{const j=await post({action:'c_chat_unread',token:ctok});if(j.auth){setCT('');CU=null;renderNav();return}const bd=$('chb').querySelector('.bdg');if(j.ok&&j.unread>0){bd.textContent=j.unread>9?'9+':j.unread;bd.hidden=false}else bd.hidden=true}catch(e){}}
+
+/* ---------- reviews (customer) ---------- */
+let MYORD=[],MYREV=[];
+const stars=n=>`<span class="st" aria-label="${n} out of 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
+function revBlock(o){const its=(o.data&&o.data.items)||[];
+ if(!its.length)return o.status==='Delivered'?'<p class="mu" style="font-size:12px;margin:8px 0 0">Reviews are available for orders placed after this feature was added.</p>':'';
+ const seen=new Set();
+ return `<div class="rvb"><h4>Review your products</h4>${its.filter(i=>!seen.has(i.id)&&seen.add(i.id)).map(i=>{const r=MYREV.find(x=>x.order===o.id&&x.pid===i.id);
+  if(o.status!=='Delivered')return `<div class="rvr"><b>${esc(i.name)}</b><div class="mu" style="font-size:12px">You can review this product after your order is delivered.</div></div>`;
+  return `<div class="rvr" data-o="${esc(o.id)}" data-p="${esc(i.id)}"><b>${esc(i.name)}</b>${r?`<div>${stars(r.rating)}${r.status==='Hidden'?' <span class="bd2 mute">Hidden by KPM</span>':''}</div>${r.text?`<div style="white-space:pre-line">${esc(r.text)}</div>`:''}<div class="acts" style="margin:6px 0 0"><button class="g" data-re="${esc(r.id)}">Edit</button><button class="g" data-rd="${esc(r.id)}">Delete</button></div>`:'<div class="acts" style="margin:6px 0 0"><button class="g" data-re="">★ Write a review</button></div>'}</div>`}).join('')}</div>`}
+function revForm(row,r){let rating=r?r.rating:0; const nm=row.querySelector('b').textContent;row.innerHTML=`<b>${esc(nm)}</b>`;
+ const f=document.createElement('div');f.className='rvf';
+ f.innerHTML=`<div class="stp" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" class="${i<=rating?'on':''}" aria-label="${i} star${i>1?'s':''}">★</button>`).join('')}</div><textarea rows="3" maxlength="600" placeholder="Tell others what you think (optional)">${esc(r?r.text:'')}</textarea><div class="acts"><button data-sv="1">Save review</button><button class="g" data-cx="1">Cancel</button></div><p class="out" data-er="1"></p>`;
+ row.appendChild(f);
+ f.onclick=async e=>{const s=e.target.closest('[data-s]');
+  if(s){rating=+s.dataset.s;f.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s<=rating));return}
+  if(e.target.closest('[data-cx]')){renderOrders();return}
+  const sv=e.target.closest('[data-sv]');if(!sv)return;
+  if(!rating){f.querySelector('[data-er]').textContent='Please tap the stars to rate.';return}
+  await act(sv,async()=>{MYREV=(await C({action:'c_review_save',orderId:row.dataset.o,productId:row.dataset.p,rating,text:f.querySelector('textarea').value})).reviews;renderOrders()},'Thank you for your review!')}}
+
 const info=(n,title,sub,html)=>setPage(n,`<h2 class="sec">${title}</h2><p class="sub">${sub}</p><div class="card prose">${html}</div>`);
 function aboutPage(){const s=S.settings;info('about','About '+esc(s.name),esc(s.tagline||''),`<p>${esc(s.name)} supplies fresh coconuts, premium copra and pure coconut oil from Uthangarai, Tamil Nadu — direct from the farm, with fresh stock and no middlemen.</p><p>We keep things simple: <b>honest prices</b>, <b>carefully selected and packed products</b>, and fair, sustainable dealing with the farmers we work with. Whether you are a family looking for pure coconut oil, or a hotel, temple or shop that needs bulk quantity, we are happy to help.</p><p><b>Visit us:</b> ${esc(s.address)}</p><div class="acts"><a class="btn" href="#products">See our products</a><button class="g" data-ct>Contact us</button></div>`)}
 function helpPage(){info('help','Help Center','We are here to help',`<h3>Talk to us</h3><p>Message us on WhatsApp for the quickest reply, or send a support query by email.</p><div class="acts"><button data-ct>Contact us</button></div><h3>Quick answers</h3><ul><li>How to order and pay: see the <a href="#faq">FAQs</a>.</li><li>Track your orders: <a href="#account">log in to My account</a>.</li><li>Forgot your password? Use <a href="#forgot">Forgot password</a>.</li><li>Need bulk quantity? Contact us for special rates.</li></ul>`)}
 function faqPage(){const q=[['How do I place an order?','Add products with + and −, tap “View order”, enter your delivery details, tap Next, choose a payment method and tap Place order. A PDF invoice is emailed to you.'],['Which payment methods do you accept?','UPI, card, net banking and cash on delivery. For UPI, card and net banking we share the payment details or a secure payment link after you place the order.'],['Are there packing or courier charges?',`A packing charge of ₹${PACK} is added to every order. Courier charges are extra and depend on your location.`],['Will I get an invoice?','Yes. An invoice (PDF) is emailed to the address you enter at checkout.'],['How can I track my order?','Create an account or log in, then open My account to see your orders and their status.'],['Do you supply in bulk?','Yes — hotels, temples, shops and traders can contact us for special rates.'],['I forgot my password.','Use “Forgot password?” on the log in page. We will email you a link to set a new password.']];
  info('faq','FAQs','Frequently asked questions',q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join(''))}
 function termsPage(){const s=S.settings;info('terms','Terms of Service','Please read before ordering',`<h3>1. Using this website</h3><p>By using this website and placing an order you agree to these terms. Please provide accurate details so we can deliver your order.</p><h3>2. Products and prices</h3><p>Prices are shown in Indian rupees and may change. Products are subject to availability; items shown as out of stock cannot be ordered.</p><h3>3. Orders</h3><p>Your order is received when you place it, and is confirmed when we contact you. We may contact you on the phone number or email you provide.</p><h3>4. Payment</h3><p>You can choose UPI, card, net banking or cash on delivery. For UPI, card and net banking we share payment details or a secure payment link after the order is placed. We do not collect card or bank details on this website.</p><h3>5. Packing and courier charges</h3><p>A packing charge of ₹${PACK} applies to every order. Courier charges are extra and depend on the delivery location.</p><h3>6. Delivery</h3><p>Delivery time depends on your location and the courier service, and cannot be guaranteed.</p><h3>7. Cancellations and issues</h3><p>If you need to cancel an order or have a problem with it, contact us as soon as possible and we will review it with you.</p><h3>8. Your account</h3><p>Keep your password safe. You are responsible for activity on your account.</p><h3>9. Contact</h3><p>${esc(s.name)}, ${esc(s.address)}. <button class="lk" data-ct>Contact us</button></p>`)}
-function privacyPage(){const s=S.settings;info('privacy','Privacy Policy','How we handle your information',`<h3>What we collect</h3><p>Your name, email, phone number, delivery address, order details and, if you create an account, your password (stored only in a protected, hashed form). If you choose to save payment methods, we store your UPI IDs and, for cards, only the last 4 digits, type, network and expiry date — never the full card number or CVV.</p><h3>How we use it</h3><p>To process and deliver your orders, send invoices and order updates, verify your email, reset your password, and answer your queries.</p><h3>Where it is stored</h3><p>Your information is kept in our Google Workspace tools (Google Sheets and Gmail) used to run the business.</p><h3>Sharing</h3><p>We do not sell your information. We share only what is needed with courier services to deliver your order and with payment services when you pay.</p><h3>Cookies and storage</h3><p>If you log in, a login session token is saved in your browser so you stay signed in. Log out to remove it.</p><h3>Your choices</h3><p>You can ask us to correct or delete your account details by contacting us.</p><h3>Contact</h3><p>${esc(s.name)}, ${esc(s.address)}. <button class="lk" data-ct>Contact us</button></p>`)}
+function privacyPage(){const s=S.settings;info('privacy','Privacy Policy','How we handle your information',`<h3>What we collect</h3><p>Your name, email, phone number, delivery address, order details and, if you create an account, your password (stored only in a protected, hashed form). If you choose to save payment methods, we store your UPI IDs and, for cards, only the last 4 digits, type, network and expiry date — never the full card number or CVV. Messages you send through our chat, and reviews you write, are stored so we can reply and improve our products; the chat does not show your email address to our team.</p><h3>How we use it</h3><p>To process and deliver your orders, send invoices and order updates, verify your email, reset your password, and answer your queries.</p><h3>Where it is stored</h3><p>Your information is kept in our Google Workspace tools (Google Sheets and Gmail) used to run the business.</p><h3>Sharing</h3><p>We do not sell your information. We share only what is needed with courier services to deliver your order and with payment services when you pay.</p><h3>Cookies and storage</h3><p>If you log in, a login session token is saved in your browser so you stay signed in. Log out to remove it.</p><h3>Your choices</h3><p>You can ask us to correct or delete your account details by contacting us.</p><h3>Contact</h3><p>${esc(s.name)}, ${esc(s.address)}. <button class="lk" data-ct>Contact us</button></p>`)}
 const PAGES={'#login':()=>loginPage(),'#signup':signupPage,'#forgot':forgotPage,'#account':accountPage,'#verify':()=>pendEmail?verifyPage(pendEmail):loginPage(),'#about':aboutPage,'#help':helpPage,'#faq':faqPage,'#terms':termsPage,'#privacy':privacyPage};
 function route(){const h=location.hash,q=location.search;
  if(h==='#admin'||/[?&]admin\b/.test(q)){admin();return}
@@ -516,8 +744,8 @@ function route(){const h=location.hash,q=location.search;
  if(h==='#products')setTimeout(()=>{const e=$('products');e&&e.scrollIntoView()},60)}
 addEventListener('hashchange',route);
 $('brand').textContent=S.settings.name;$('lg').src=src(S.settings.logo);renderNav();
-route();restore();
-if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;
+route();restore();chatInit();
+if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;RT=j.ratings||RT;
  if(j.seeded){S.products=j.products.map(p=>Object.assign({desc:'',img:''},p))}
  else{j.products.forEach(n=>{const p=S.products.find(x=>x.id===n.id);if(p)Object.assign(p,n);else S.products.push(Object.assign({desc:'',img:''},n))})}
  if(page==='home')shop()}).catch(()=>{});
