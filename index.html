@@ -38,7 +38,6 @@ button.g,.btn.g{background:var(--ac2);color:var(--ac)}button.d{background:#b3261
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
 .bulk{margin-top:34px;border-radius:22px;padding:26px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#0d3a20,#1f7a3f)}.bulk h2{font-size:26px}.bulk p{opacity:.9}
 footer{margin:34px 0 100px;padding:24px 0;border-top:1px solid var(--bd);color:var(--mu);text-align:center;font-size:14px}footer a{color:var(--ac)}
-#fab{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:7}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--ac);color:var(--on);padding:12px 84px calc(12px + env(safe-area-inset-bottom,0px)) 16px;display:none;justify-content:space-between;align-items:center;z-index:6;font-weight:600}
 #bar button{background:var(--on);color:var(--ac)}
 #co{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
@@ -77,7 +76,7 @@ details{background:var(--card);border:1px solid var(--bd);border-radius:12px;pad
 .fine{font-size:13px;color:var(--mu);text-align:center}
 .card a:not(.btn){color:var(--ac);font-weight:600}
 body.adm{background:#f1f4f2}
-body.adm header,body.adm #fab{display:none}
+body.adm header{display:none}
 body.adm h1,body.adm h2,body.adm h3,body.adm h4,body.adm .lnk{font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
 .tbl a,.pm2 a{color:var(--ac);font-weight:600}
 body.adm #app{max-width:none;padding:0}
@@ -148,24 +147,24 @@ body.adm #app{max-width:none;padding:0}
 @media(prefers-reduced-motion:reduce){#coco *{animation:none!important}#coco .cnw,#coco h2,#coco p{opacity:1!important}#coco .cnck{opacity:0}#coco .cnl{transform:translate(-62px,16px) rotate(-24deg)}#coco .cnr{transform:translate(62px,16px) rotate(24deg)}#coco .cndr{display:none}}
 .rt{color:#c58a00;font-weight:600;font-size:13px;margin:2px 0 0}.rt span{color:var(--mu);font-weight:400}
 body.adm #chb,body.adm #chd{display:none}
-.chb{position:fixed;right:16px;bottom:84px;width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:7;padding:0}
+.chb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--ac);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:7;padding:0}
 .chb .bdg{position:absolute;top:-4px;right:-4px;background:#d93025;color:#fff;border-radius:99px;font-size:11px;min-width:20px;height:20px;line-height:20px;padding:0 5px;font-weight:700;text-align:center}
-.chd{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:#fbf7ec;z-index:120;transform:translateX(105%);transition:transform .28s ease;box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;visibility:hidden}
+.chd{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:var(--cbg);z-index:120;transform:translateX(105%);transition:transform .28s ease;box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;visibility:hidden}
 .chd.open{transform:none;visibility:visible}
-.chh{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,#0f3d22,#1f6b3b);color:#fff}
+.chh{display:flex;align-items:center;gap:12px;padding:12px 14px;background:linear-gradient(135deg,var(--c0),var(--c2));color:#fff}
 .chh img{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover}.chh b{display:block;font-size:16px}.chh small{opacity:.8;font-size:12px}
 .chx{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:34px;height:34px;padding:0}
 .chm{flex:1;min-height:0;display:flex;flex-direction:column}
 .chb2{display:flex;flex-direction:column;height:100%;min-height:0;flex:1}
-.ch-msgs{flex:1;overflow-y:auto;padding:14px 12px;background:#f6f1e3;display:flex;flex-direction:column;gap:8px;min-height:0}
-.ch-day{align-self:center;background:#e6dfc9;color:#6b6450;font-size:11px;padding:3px 10px;border-radius:99px;margin:6px 0}
+.ch-msgs{flex:1;overflow-y:auto;padding:14px 12px;background:var(--cbg);display:flex;flex-direction:column;gap:8px;min-height:0}
+.ch-day{align-self:center;background:rgba(0,0,0,.07);color:var(--cmu);font-size:11px;padding:3px 10px;border-radius:99px;margin:6px 0}
 .ch-empty{margin:auto;text-align:center;color:var(--mu);max-width:240px}.ch-empty img{width:64px;height:64px;border-radius:50%;background:#fff;margin-bottom:6px}
 .ch-m{display:flex;gap:8px;align-items:flex-end;max-width:88%}.ch-m.me{align-self:flex-end;flex-direction:row-reverse}.ch-m.ot{align-self:flex-start}
 .ch-av{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
-.ch-bw{min-width:0}.ch-n{font-size:11px;color:var(--mu);margin:0 6px 2px}.ch-m.me .ch-n{text-align:right}
+.ch-bw{min-width:0}.ch-n{font-size:11px;color:var(--cmu);margin:0 6px 2px}.ch-m.me .ch-n{text-align:right}
 .ch-b{position:relative;padding:8px 12px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere;font-size:14.5px}
-.ch-m.ot .ch-b{background:#fff;border:1px solid #e8e1cb;border-bottom-left-radius:4px}
-.ch-m.me .ch-b{background:linear-gradient(135deg,#14532d,#1f6b3b);color:#fff;border-bottom-right-radius:4px;padding-right:30px}
+.ch-m.ot .ch-b{background:var(--cot);color:var(--cott);border:1px solid var(--cotb);border-bottom-left-radius:4px}
+.ch-m.me .ch-b{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-bottom-right-radius:4px;padding-right:30px}
 .ch-m.ot .ch-b:has(.ch-dots){padding-right:30px}
 .ch-b.del{font-style:italic;opacity:.7;padding-right:12px!important}
 .ch-t{white-space:pre-wrap}.ch-time{font-size:10.5px;opacity:.7;margin-top:3px;text-align:right}
@@ -174,12 +173,12 @@ body.adm #chb,body.adm #chd{display:none}
 .ch-pop{position:absolute;top:28px;right:4px;background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;z-index:5;min-width:130px}
 .ch-pop button{display:block;width:100%;text-align:left;background:none;color:#222;padding:8px 10px;font-size:13.5px;border-radius:8px;font-weight:500}.ch-pop button:hover{background:#f1f5f2}
 .ch-edit textarea{width:100%;min-width:200px;color:#222}.ch-edit .acts{margin:6px 0 0}.ch-edit .acts button{padding:6px 12px;font-size:13px}
-.ch-comp{display:flex;align-items:flex-end;gap:6px;padding:8px 10px;background:#fff;border-top:1px solid #e8e1cb}
-.ch-comp textarea{flex:1;resize:none;border-radius:18px;padding:9px 14px;max-height:110px;min-height:38px}
+.ch-comp{display:flex;align-items:flex-end;gap:6px;padding:8px 10px;background:var(--ccomp);border-top:1px solid var(--cotb)}
+.ch-comp textarea{flex:1;resize:none;border-radius:18px;padding:9px 14px;max-height:110px;min-height:38px;background:var(--cin);color:var(--cintx)}
 .ch-clip,.ch-send{width:34px;height:34px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
-.ch-clip{background:#eef2ef;color:#4b5a50}.ch-send{background:var(--ac);color:#fff}
-.ch-att{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-top:1px solid #e8e1cb;font-size:12px}.ch-att[hidden]{display:none}.ch-att img{width:40px;height:40px;object-fit:cover;border-radius:8px}.ch-att button{background:none;color:#b3261e;padding:2px 8px;margin-left:auto}
-.ch-err{color:#b3261e;font-size:12px;margin:0;padding:4px 12px;background:#fff}.ch-err[hidden]{display:none}
+.ch-clip{background:var(--cclip);color:var(--cintx)}.ch-send{background:var(--c1);color:#fff}
+.ch-att{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--ccomp);color:var(--cintx);border-top:1px solid var(--cotb);font-size:12px}.ch-att[hidden]{display:none}.ch-att img{width:40px;height:40px;object-fit:cover;border-radius:8px}.ch-att button{background:none;color:#b3261e;padding:2px 8px;margin-left:auto}
+.ch-err{color:#b3261e;font-size:12px;margin:0;padding:4px 12px;background:var(--ccomp)}.ch-err[hidden]{display:none}
 .rvb{margin-top:10px;border-top:1px dashed #d9d2bd;padding-top:8px}.rvb h4{margin:0 0 6px;font-size:14px}.rvr{padding:8px 0;border-bottom:1px solid #eee;font-size:14px}.rvr:last-child{border-bottom:0}
 .st{letter-spacing:1px}.st span{color:#d6d3c9;font-size:17px}.st span.on{color:#f0a800}
 .stp button{background:none;padding:0 3px;font-size:30px;line-height:1;color:#d6d3c9}.stp button.on{color:#f0a800}
@@ -189,13 +188,42 @@ body.adm #chb,body.adm #chd{display:none}
 .acl{border-right:1px solid #e3e8e5;display:flex;flex-direction:column;min-height:0}.acs{padding:12px}.acs input{width:100%}#acli{overflow-y:auto;flex:1}
 .aci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;color:var(--tx);padding:12px;border-radius:0;border-bottom:1px solid #eef2ef;font-weight:400}.aci:hover{background:#f6f9f7}.aci.on{background:#e8f3ec}
 .aco{flex:1;min-width:0}.aco b{display:block}.aco span{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aco small{color:var(--mu);font-size:11px}
-.acr{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fbf7ec}
-.ach-h{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid #e3e8e5}.ach-t small{display:block;color:var(--mu)}
+.acr{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--cbg)}
+.ach-h{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--cch);color:var(--cchtx);border-bottom:1px solid var(--cotb)}.ach-t small{display:block;color:var(--cmu)}
 .ach-back{display:none;padding:6px 12px}
-.asg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu)}.asg select{min-width:150px;padding:7px 10px;border-radius:10px;color:var(--tx)}
+.asg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cmu)}.asg select{min-width:150px;padding:7px 10px;border-radius:10px;color:var(--tx)}
 .acm{flex:1;min-height:0;display:flex;flex-direction:column}
-.ps{border:1px solid #dfe5e1;border-radius:12px;padding:8px 14px;margin:12px 0}.ps legend{font-size:12px;color:var(--mu);padding:0 6px}.pk{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--tx)}
+.ps{border:1px solid #dfe5e1;border-radius:12px;padding:8px 14px;margin:12px 0}.ps legend{font-size:12px;color:var(--mu);padding:0 6px}.pk{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--tx)}.pgrid{margin-top:10px}.pgrid .pk{justify-content:space-between}.pgrid .pk select{width:150px;padding:7px 10px;border-radius:10px}
 @media(max-width:900px){.achat{grid-template-columns:1fr;height:calc(100vh - 170px)}.achat .acr{display:none}.achat.show .acl{display:none}.achat.show .acr{display:flex}.ach-back{display:inline-block}.asg span{display:none}.asg select{min-width:110px}}
+.trk{display:flex;align-items:flex-start;margin:12px 2px 6px}
+.trs{display:flex;flex-direction:column;align-items:center;text-align:center;flex:none;width:76px}
+.trs i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#e9eeea;color:#8a978f;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.trs b{font-size:12px;margin-top:5px;color:var(--mu);font-weight:600}.trs small{font-size:10.5px;color:var(--mu);margin-top:1px;min-height:13px}
+.trs.done i{background:var(--ac);color:#fff}.trs.done b{color:var(--tx)}
+.trs.cur i{background:var(--ac);color:#fff;box-shadow:0 0 0 5px rgba(20,83,45,.18);animation:trp 1.8s ease-in-out infinite}.trs.cur b{color:var(--ac)}
+.trs.bad i{background:#b3261e;color:#fff}.trs.bad b{color:#b3261e}
+.trl{flex:1;height:3px;background:#e0e6e2;margin-top:14px;border-radius:2px;min-width:12px}.trl.done{background:var(--ac)}
+@keyframes trp{50%{box-shadow:0 0 0 8px rgba(20,83,45,.06)}}
+@media(prefers-reduced-motion:reduce){.trs.cur i{animation:none}}
+.trm{font-size:13px;color:var(--tx);margin:2px 0 4px}.trn{font-size:13px;background:#f3f7f4;border:1px solid #dfe8e2;border-radius:10px;padding:7px 10px;margin:6px 0;overflow-wrap:anywhere}.trn a{color:var(--ac);font-weight:600}
+.ch-emo{width:34px;height:34px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:var(--cclip);font-size:18px;line-height:1}
+.chb2{position:relative}
+.ch-ep{position:absolute;left:8px;right:8px;bottom:56px;background:#fff;color:#222;border:1px solid #ddd;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:8;padding:6px}
+.ch-ep[hidden]{display:none}
+.ch-ept{display:flex;gap:2px;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:4px}.ch-ept button{background:none;padding:4px 8px;font-size:18px;border-radius:8px;flex:1}.ch-ept button.on{background:#e8f3ec}
+.ch-epg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:150px;overflow-y:auto}.ch-epg button{background:none;padding:4px 0;font-size:22px;line-height:1.2;border-radius:8px}.ch-epg button:hover{background:#f1f5f2}
+.cht{background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:34px;height:34px;padding:0;font-size:16px;flex:none}
+.ach-h .cht{background:var(--cclip);color:inherit}
+.thp{position:fixed;z-index:320;background:#fff;color:#222;border:1px solid #ddd;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px;width:210px}
+.thp b{display:block;font-size:12px;color:#666;margin-bottom:8px}.thp .sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thp button{background:none;padding:4px 2px;font-size:11px;color:#333;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600}.thp button i{width:30px;height:30px;border-radius:50%;display:block;border:2px solid transparent}.thp button.on i{border-color:#111}
+.chd,.achat{--c0:#0f3d22;--c1:#14532d;--c2:#1f6b3b;--cbg:#f6f1e3;--cot:#fff;--cotb:#e8e1cb;--cott:#222;--ccomp:#fff;--cmu:#6b6450;--cin:#fff;--cintx:#222;--cclip:#eef2ef;--cch:#fff;--cchtx:#222}
+.cth-ocean{--c0:#0a3d62;--c1:#0b5fa5;--c2:#1e88e5;--cbg:#eaf3fb;--cotb:#cfe1f2;--cmu:#51657a;--cclip:#e3eef8}
+.cth-sunset{--c0:#8a3b00;--c1:#d9660b;--c2:#f08a24;--cbg:#fdf1e4;--cotb:#f0d6bb;--cmu:#7a5a3a;--cclip:#fbe9d6}
+.cth-purple{--c0:#3b1f6b;--c1:#5b34a6;--c2:#7e57c2;--cbg:#f1ecfa;--cotb:#ddd2f0;--cmu:#5d5273;--cclip:#ebe3f7}
+.cth-rose{--c0:#8a1f45;--c1:#c2185b;--c2:#e0447f;--cbg:#fdeef3;--cotb:#f3cfdc;--cmu:#7a4c5c;--cclip:#fbe1ea}
+.cth-dark{--c0:#0e1512;--c1:#1f6b3b;--c2:#2a8f52;--cbg:#101614;--cot:#1e2824;--cotb:#2c3a34;--cott:#eaf2ee;--ccomp:#151d1a;--cmu:#9bb0a5;--cin:#1e2824;--cintx:#eaf2ee;--cclip:#26332d;--cch:#151d1a;--cchtx:#eaf2ee}
+.cth-dark .ch-day{background:#1e2824;color:#9bb0a5}.cth-dark .ch-empty{color:#9bb0a5}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -211,7 +239,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const src=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u||'')?u:'';
 const $=id=>document.getElementById(id);
 function total(){let n=0,t=0;S.products.forEach(p=>{const q=cart[p.id]||0;n+=q;t+=q*p.price});return{n,t}}
-function bar(){const{n,t}=total();$('bar').style.display=n?'flex':'none';const fb=$('fab');if(fb)fb.style.bottom=n?'76px':'16px';$('bt').textContent=n+' item'+(n>1?'s':'')+(t?' · ₹'+t:'')}
+function bar(){const{n,t}=total();$('bar').style.display=n?'flex':'none';const fb=$('chb');if(fb)fb.style.bottom=n?'76px':'';$('bt').textContent=n+' item'+(n>1?'s':'')+(t?' · ₹'+t:'')}
 let cat='All',tm=null,io=null;
 function slides(){clearInterval(tm);const im=app.querySelectorAll('.sl img');if(im.length<2)return;let i=0;tm=setInterval(()=>{if(!document.querySelector('.sl')){clearInterval(tm);return}im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},3500)}
 function reveal(){try{if(io)io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});app.querySelectorAll('.pc,.why>div,.steps>div,.strip>div,.bulk').forEach(x=>{x.classList.add('rv');io.observe(x)})}catch(e){app.querySelectorAll('.rv').forEach(x=>x.classList.add('in'))}}
@@ -234,7 +262,7 @@ function shop(){page='home';const s=S.settings,cats=['All',...new Set(S.products
  ${(s.gallery||[]).length?`<h2 class="sec">Fresh &amp; natural</h2><div class="gal">${s.gallery.map(g=>`<img alt="" loading="lazy" src="${src(g)}">`).join('')}</div>`:''}
  <section class="bulk"><h2>Need bulk quantity?</h2><p>Hotels, temples, shops and traders — message us for special rates.</p><a class="btn gold" href="${waLink('Hi KPM, I need bulk quantity. Please share rates.')}" target="_blank" rel="noopener">Ask for bulk rates</a></section>
  ${footerH()}
- <a id="fab" href="${waLink('Hi KPM, I have a question.')}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>`;
+ `;
  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;pg()});pg();bar();slides();reveal()}
 $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)return;
  if(!CU){loginNeeded();return}
@@ -312,13 +340,16 @@ function adminForgot(){clearInterval(otm);
 async function pingServer(){const el=$('lps');if(!el)return;if(!API.startsWith('http')){el.className='out';el.textContent='⚠ The Google web app link is missing in index.html (const API).';return}
  const ac=new AbortController(),t3=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'ping=1&t='+Date.now(),{signal:ac.signal}),j=await r.json();if(!$('lps'))return;
-  if(j&&j.v>=8){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
+  if(j&&j.v>=9){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
   else{el.className='out';el.textContent='⚠ Your Google script is an old version. In Apps Script paste the newest Code.gs, then Deploy → Manage deployments → Edit → New version → Deploy.'}}
  catch(e){const el2=$('lps');if(el2){el2.className='out';el2.textContent='⚠ Cannot reach your Google script. Check the link in index.html, set access to “Anyone”, and re-deploy as a new version.'}}finally{clearTimeout(t3)}}
 function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);clearInterval(chpoll);if(achCtl){achCtl.stop();achCtl=null}login()}
 
 const NAV=[['dash','📊','Dashboard',''],['orders','🧾','Orders','orders'],['products','📦','Products','products'],['customers','👥','Customers','customers'],['reviews','⭐','Reviews','reviews'],['chat','💬','Chat','chat'],['settings','⚙️','Settings','settings'],['admins','🛡️','Admin users','super'],['profile','👤','My profile','']];
-const can=p=>!p||!!(PROF&&(PROF.role==='super'||(p!=='super'&&PROF.perms.includes(p))));
+const can=(p,lv)=>{if(!p)return true;if(!PROF)return false;if(p==='super')return PROF.role==='super';if(PROF.role==='super')return true;const v=PROF.perms[p];return v==='full'||(lv!=='full'&&v==='view')};
+const roBadge=s=>can(s,'full')?'':'<span class="bd2 mute">👁 View only</span>';
+const lvTxt=v=>v==='full'?'Full access':v==='view'?'View only':'No access';
+const permBadges=m=>Object.keys(m||{}).length?Object.keys(PL).filter(k=>m[k]).map(k=>badge(PL[k]+': '+(m[k]==='full'?'Full':'View'),m[k]==='full'?'info':'mute')).join(' '):'<span class="mu">No access yet</span>';
 let UNR=0,CHL=null,chpoll=null,achCtl=null,achConv='',acq='';
 function setBadge(n){UNR=n;const e=$('nbc');if(e){e.textContent=n>9?'9+':n;e.hidden=!n}}
 function startChatBadge(){clearInterval(chpoll);if(!can('chat'))return;const f=async()=>{if(!isAdm||!tok||document.hidden||cur==='chat')return;try{const j=await A({action:'chat_list'});CHL=j;setBadge(j.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}};f();chpoll=setInterval(f,30000)}
@@ -343,7 +374,7 @@ async function dashView(){shell('dash','Dashboard',skel());
  const k=[];if(hO){k.push(kpi('💰','Revenue',inr(rev),inr(tdRev)+' today','g1'),kpi('🧾','Orders',OR.length,td.length+' today','g2'),kpi('⏳','Awaiting payment',pend.length,inr(pend.reduce((a,o)=>a+o.total,0))+' pending','g3'))}
  if(hC)k.push(kpi('👥','Customers',CUS.length,CUS.filter(c=>!c.verified).length+' unverified','g4'));
  if(hP)k.push(kpi('📦','Products',AP.length,low.length+' low on stock','g2'));
- let h=`<div class="pn" style="margin-bottom:16px"><b>Welcome${PROF?', '+esc(PROF.name):''} 👋</b><div class="mu">${PROF&&PROF.role==='super'?'Super Admin · full access':'Your access: '+(PROF&&PROF.perms.length?PROF.perms.map(x=>esc(x)).join(', '):'none yet. Ask the super admin.')}</div></div>`;
+ let h=`<div class="pn" style="margin-bottom:16px"><b>Welcome${PROF?', '+esc(PROF.name):''} 👋</b><div class="mu">${PROF&&PROF.role==='super'?'Super Admin · full access':'Your access: '+(PROF&&Object.keys(PROF.perms).length?Object.keys(PL).filter(k=>PROF.perms[k]).map(k=>esc(PL[k])+' ('+(PROF.perms[k]==='full'?'full':'view only')+')').join(', '):'none yet. Ask the super admin.')}</div></div>`;
  if(k.length)h+=`<div class="kg">${k.join('')}</div>`;
  if(hO)h+=`<div class="g2c"><div class="pn"><h3>Revenue · last 7 days</h3><svg viewBox="0 0 420 160" class="chart" role="img" aria-label="Revenue for the last 7 days">${bars}</svg></div><div class="pn"><h3>Orders by status</h3>${OST.map(s=>{const n=OR.filter(o=>o.status===s).length,p=OR.length?Math.round(n/OR.length*100):0;return `<div class="sr"><span>${s}</span><div class="bar"><i style="width:${p}%"></i></div><b>${n}</b></div>`}).join('')}</div></div>`;
  if(hO||hP)h+=`<div class="g2c">${hO?`<div class="pn"><h3>Recent orders <button class="lnk" data-go="orders">View all →</button></h3>${OR.length?`<div class="tw"><table class="tbl mini"><tbody>${OR.slice(0,6).map(o=>`<tr><td data-l="Order"><b>${esc(o.id)}</b><div class="mu">${esc(dshort(o.date))}</div></td><td data-l="Customer">${esc(o.name)}</td><td data-l="Total"><b>${inr(o.total)}</b></td><td data-l="Status">${badge(o.status,stK[o.status]||'mute')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mu">No orders yet.</p>'}</div>`:''}${hP?`<div class="pn"><h3>Low stock <button class="lnk" data-go="products">Manage →</button></h3>${low.length?low.map(p=>`<div class="sr"><span>${esc(p.name)} (${esc(p.unit)})</span><b class="${p.stock<=0?'out':''}">${p.stock<=0?'Out':p.stock+' left'}</b></div>`).join(''):'<p class="mu">All products are well stocked ✓</p>'}</div>`:''}</div>`;
@@ -351,7 +382,7 @@ async function dashView(){shell('dash','Dashboard',skel());
 
 /* ----- orders ----- */
 const opt=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
-async function ordersView(){shell('orders','Orders',skel(),'<button class="g" id="orf">↻ Refresh</button>');
+async function ordersView(){shell('orders','Orders',skel(),roBadge('orders')+'<button class="g" id="orf">↻ Refresh</button>');
  try{await loadOrders()}catch(e){if(quiet(e))setBody(errH(e));return}
  drawOrders();
  $('orf').onclick=e=>act(e.currentTarget,async()=>{await loadOrders();drawOrders()},'Orders refreshed');
@@ -360,18 +391,23 @@ function drawOrders(){const cnt=s=>s==='All'?OR.length:OR.filter(o=>o.status===s
  setBody(`<div class="tb"><input type="search" id="osr" placeholder="Search order, name, phone, email…"><div class="fch">${['All',...OST].map(s=>`<button class="fc${ofl===s?' on':''}" data-f="${s}">${s} <span>${cnt(s)}</span></button>`).join('')}</div></div><div class="pn tw" id="ot"></div>`);
  $('osr').value=oq;$('osr').oninput=()=>{oq=$('osr').value;fillOrders()};
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ofl=b.dataset.f;drawOrders()});
- $('ot').onchange=onOrdChange;$('ot').onclick=e=>{const b=e.target.closest('[data-inv]');if(b)dlInv(b,{action:'invoice',token:tok,id:b.dataset.inv})};
+ $('ot').onchange=onOrdChange;$('ot').onclick=e=>{const b=e.target.closest('[data-inv]');if(b){dlInv(b,{action:'invoice',token:tok,id:b.dataset.inv});return}const k=e.target.closest('[data-trk]');if(k)trackModal(k.dataset.trk)};
  fillOrders()}
 function fillOrders(){const q=oq.trim().toLowerCase(),list=OR.filter(o=>(ofl==='All'||o.status===ofl)&&(!q||[o.id,o.name,o.phone,o.email].join(' ').toLowerCase().includes(q)));
- $('ot').innerHTML=list.length?`<table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>${list.map(o=>`<tr data-id="${esc(o.id)}"><td data-l="Order"><b>${esc(o.id)}</b><div class="mu">${esc(fmtD(o.date))}</div></td><td data-l="Customer"><b>${esc(o.name)}</b><div class="mu"><a href="tel:${esc(o.phone.replace(/[^\d+]/g,''))}">${esc(o.phone)}</a></div><div class="mu">${esc(o.email)}</div>${/^Failed/.test(o.mail)?`<div class="out" style="font-size:12px">✉ ${esc(o.mail)}</div>`:''}</td><td data-l="Items"><div class="tt">${thumbs(o)}</div><div class="its">${esc(o.items)}</div></td><td data-l="Total"><b>${inr(o.total)}</b></td><td data-l="Payment"><div class="mu" style="margin-bottom:4px">${esc(PAYN[o.pay]||o.pay||'—')}</div><select data-ps="1">${opt(PST,o.payStatus)}</select></td><td data-l="Status"><select data-os="1">${opt(OST,o.status)}</select></td><td><button class="g" data-inv="${esc(o.id)}">⬇ Invoice</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No orders found.</div>'}
+ $('ot').innerHTML=list.length?`<table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>${list.map(o=>`<tr data-id="${esc(o.id)}"><td data-l="Order"><b>${esc(o.id)}</b><div class="mu">${esc(fmtD(o.date))}</div></td><td data-l="Customer"><b>${esc(o.name)}</b><div class="mu"><a href="tel:${esc(o.phone.replace(/[^\d+]/g,''))}">${esc(o.phone)}</a></div><div class="mu">${esc(o.email)}</div>${/^Failed/.test(o.mail)?`<div class="out" style="font-size:12px">✉ ${esc(o.mail)}</div>`:''}</td><td data-l="Items"><div class="tt">${thumbs(o)}</div><div class="its">${esc(o.items)}</div></td><td data-l="Total"><b>${inr(o.total)}</b></td><td data-l="Payment"><div class="mu" style="margin-bottom:4px">${esc(PAYN[o.pay]||o.pay||'—')}</div><select data-ps="1"${can('orders','full')?'':' disabled'}>${opt(PST,o.payStatus)}</select></td><td data-l="Status"><select data-os="1"${can('orders','full')?'':' disabled'}>${opt(OST,o.status)}</select>${o.tracking?`<div class="mu" style="font-size:12px;margin-top:4px">📦 ${esc(o.tracking)}</div>`:''}</td><td><div class="acts" style="margin:0"><button class="g" data-inv="${esc(o.id)}">⬇ Invoice</button>${can('orders','full')?`<button class="g" data-trk="${esc(o.id)}">🚚 Tracking</button>`:''}</div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No orders found.</div>'}
+function trackModal(id){const o=OR.find(x=>x.id===id);if(!o)return;
+ $('cb').innerHTML=`<h2 style="margin-top:0">Tracking for ${esc(o.id)}</h2><p class="mu" style="margin-top:0">The customer sees this note on their order tracker. Add the courier name, tracking number or a tracking link.</p><label for="trt">Tracking details</label><input id="trt" value="${esc(o.tracking||'')}" maxlength="150" placeholder="e.g. DTDC 7788990011 – https://…"><div class="acts"><button id="trs" style="width:100%">Save</button><button class="g" id="trx" style="width:100%">Cancel</button></div>`;
+ $('co').style.display='flex';$('trx').onclick=()=>$('co').style.display='none';$('trt').focus();
+ $('trs').onclick=e=>act(e.currentTarget,async()=>{OR=(await A({action:'order_track',id,tracking:$('trt').value})).orders;$('co').style.display='none';drawOrders()},'Tracking saved')}
 async function onOrdChange(e){const s=e.target;if(!(s.dataset.os||s.dataset.ps))return;const tr=s.closest('tr'),id=tr.dataset.id;s.disabled=true;
  try{const j=await A({action:'order_update',id,status:tr.querySelector('[data-os]').value,payStatus:tr.querySelector('[data-ps]').value});OR=j.orders;toast('Order '+id+' updated');drawOrders()}catch(x){if(quiet(x)){toast(emsg(x),true);drawOrders()}}}
 
 /* ----- products ----- */
 let pq='';
-async function productsView(){shell('products','Products',skel(),'<button id="addp">＋ Add product</button>');
+async function productsView(){shell('products','Products',skel(),roBadge('products')+(can('products','full')?'<button id="addp">＋ Add product</button>':''));
  try{await loadProducts()}catch(e){setBody(errH(e));return}
- $('addp').onclick=()=>form();
+ if($('addp'))$('addp').onclick=()=>form();
+ if(!seeded&&!can('products','full')){setBody('<div class="empty">No products have been added to the sheet yet.</div>');return}
  if(!seeded){setBody(`<div class="pn" style="max-width:520px"><h3>First-time setup</h3><p class="mu">Your Google Sheet has no products yet. Copy the ${S.products.length} products now on the website into the sheet. After that, the sheet and this portal control the website.</p><div class="acts"><button id="im">Copy products to Google Sheet</button></div></div>`);
   $('im').onclick=e=>act(e.currentTarget,async()=>{const L=[];for(const p of S.products)L.push(Object.assign({},p,{img:src(p.img)?await shrink(p.img):''}));const j=await A({action:'import',products:L});AP=j.products;seeded=true;drawProducts()},'Products copied to Google Sheet');return}
  drawProducts()}
@@ -380,7 +416,7 @@ function drawProducts(){
  $('psr').value=pq;$('psr').oninput=()=>{pq=$('psr').value;fillProducts()};
  $('pt').onclick=onProdClick;fillProducts()}
 function fillProducts(){const q=pq.trim().toLowerCase(),list=AP.filter(p=>!q||(p.name+' '+p.cat).toLowerCase().includes(q));
- $('pt').innerHTML=list.length?`<table class="tbl"><thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${src(p.img)?`<img class="th" style="width:52px;height:52px" alt="" src="${src(p.img)}">`:'<div class="th ph" style="width:52px;height:52px;font-size:24px">🥥</div>'}</td><td data-l="Product"><b>${esc(p.name)}</b><div class="mu">${esc(p.unit)}${p.desc?' · '+esc(p.desc):''}</div></td><td data-l="Category">${esc(p.cat)}</td><td data-l="Price">${p.price>0?'<b>'+inr(p.price)+'</b>':'<span class="mu">Ask price</span>'}</td><td data-l="Stock">${p.stock<=0?badge('Out of stock','bad'):p.stock<=5?badge(p.stock+' left','warn'):esc(p.stock)}</td><td data-l="Status">${p.visible?badge('Visible','ok'):badge('Hidden','mute')}</td><td><div class="acts" style="margin:0"><button class="g" data-e="${esc(p.id)}">Edit</button><button class="g" data-h="${esc(p.id)}">${p.visible?'Hide':'Show'}</button><button class="d" data-x="${esc(p.id)}">Remove</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No products found. Tap “Add product”.</div>'}
+ $('pt').innerHTML=list.length?`<table class="tbl"><thead><tr><th></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${src(p.img)?`<img class="th" style="width:52px;height:52px" alt="" src="${src(p.img)}">`:'<div class="th ph" style="width:52px;height:52px;font-size:24px">🥥</div>'}</td><td data-l="Product"><b>${esc(p.name)}</b><div class="mu">${esc(p.unit)}${p.desc?' · '+esc(p.desc):''}</div></td><td data-l="Category">${esc(p.cat)}</td><td data-l="Price">${p.price>0?'<b>'+inr(p.price)+'</b>':'<span class="mu">Ask price</span>'}</td><td data-l="Stock">${p.stock<=0?badge('Out of stock','bad'):p.stock<=5?badge(p.stock+' left','warn'):esc(p.stock)}</td><td data-l="Status">${p.visible?badge('Visible','ok'):badge('Hidden','mute')}</td><td>${can('products','full')?`<div class="acts" style="margin:0"><button class="g" data-e="${esc(p.id)}">Edit</button><button class="g" data-h="${esc(p.id)}">${p.visible?'Hide':'Show'}</button><button class="d" data-x="${esc(p.id)}">Remove</button></div>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No products found. Tap “Add product”.</div>'}
 async function prun(b,msg){try{const j=await A(b);AP=j.products;seeded=true;toast(msg);drawProducts();return true}catch(e){if(quiet(e))toast(emsg(e),true);return false}}
 function onProdClick(e){const t=e.target.closest('button');if(!t)return;const f=id=>AP.find(p=>p.id===id);
  if(t.dataset.e)form(f(t.dataset.e));
@@ -406,7 +442,7 @@ function form(p){const n=!p;p=p||{id:'p'+Date.now(),name:'',cat:'',unit:'',price
 
 /* ----- customers ----- */
 let cq='';
-async function customersView(){shell('customers','Customers',skel());
+async function customersView(){shell('customers','Customers',skel(),roBadge('customers'));
  try{await loadCustomers()}catch(e){if(quiet(e))setBody(errH(e));return}
  setBody(`<div class="tb"><input type="search" id="csr" placeholder="Search name, email, phone…"><span class="mu" id="ccn"></span></div><div class="pn tw" id="ct"></div>`);
  $('csr').value=cq;$('csr').oninput=()=>{cq=$('csr').value;fillCus()};
@@ -427,11 +463,12 @@ async function cusModal(email){$('cb').innerHTML='<p class="mu">Loading…</p>';
  $('cex').onclick=()=>$('co').style.display='none';
  $('ces').onclick=e=>act(e.currentTarget,async()=>{const j=await A({action:'customer_update',email,name:$('cen').value,phone:$('cep').value});CUS=j.customers;fillCus();$('co').style.display='none'},'Customer updated');
  $('cer').onclick=e=>act(e.currentTarget,async()=>{await A({action:'customer_reset',email})},'Reset link sent to '+email);
- $('ced').onclick=e=>{if(confirm('Delete '+c.name+' ('+email+')? Their account, saved UPI IDs and cards will be removed. Past orders stay in the Orders sheet.'))act(e.currentTarget,async()=>{const j=await A({action:'customer_delete',email});CUS=j.customers;fillCus();$('co').style.display='none'},'Customer deleted')}}
+ $('ced').onclick=e=>{if(confirm('Delete '+c.name+' ('+email+')? Their account, saved UPI IDs and cards will be removed. Past orders stay in the Orders sheet.'))act(e.currentTarget,async()=>{const j=await A({action:'customer_delete',email});CUS=j.customers;fillCus();$('co').style.display='none'},'Customer deleted')};
+ if(!can('customers','full')){['ces','cer','ced'].forEach(i=>{const x=$(i);if(x)x.remove()});$('cen').disabled=true;$('cep').disabled=true}}
 
 /* ----- reviews monitor ----- */
 let RV=[],rfs='All',rfr='All',rvq='';
-async function reviewsView(){shell('reviews','Product reviews',skel());
+async function reviewsView(){shell('reviews','Product reviews',skel(),roBadge('reviews'));
  try{RV=(await A({action:'reviews'})).reviews}catch(e){if(quiet(e))setBody(errH(e));return}
  drawReviews()}
 function drawReviews(){const vis=RV.filter(r=>r.status!=='Hidden'),avg=vis.length?(vis.reduce((a,r)=>a+r.rating,0)/vis.length).toFixed(1):'–';
@@ -440,13 +477,13 @@ function drawReviews(){const vis=RV.filter(r=>r.status!=='Hidden'),avg=vis.lengt
  app.querySelectorAll('#abody [data-f]').forEach(b=>b.onclick=()=>{rfs=b.dataset.f;drawReviews()});
  $('rvt').onclick=onRevClick;fillReviews()}
 function fillReviews(){const q=rvq.trim().toLowerCase(),list=RV.filter(r=>(rfs==='All'||r.status===rfs)&&(rfr==='All'||r.rating===+rfr)&&(!q||[r.pname,r.name,r.text,r.order].join(' ').toLowerCase().includes(q)));
- $('rvt').innerHTML=list.length?`<table class="tbl"><thead><tr><th>Product</th><th>Rating</th><th>Review</th><th>Customer</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td data-l="Product"><b>${esc(r.pname)}</b><div class="mu">${esc(r.order)}</div></td><td data-l="Rating">${stars(r.rating)}</td><td data-l="Review"><div class="its" style="max-width:340px;color:var(--tx)">${r.text?esc(r.text):'<span class="mu">No comment</span>'}</div></td><td data-l="Customer">${esc(r.name)}</td><td data-l="Date">${esc(dshort(r.updated||r.created))}</td><td data-l="Status">${r.status==='Hidden'?badge('Hidden','mute'):badge('Visible','ok')}</td><td><div class="acts" style="margin:0"><button class="g" data-rs="${esc(r.id)}" data-to="${r.status==='Hidden'?'Visible':'Hidden'}">${r.status==='Hidden'?'Show':'Hide'}</button><button class="d" data-rx="${esc(r.id)}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No reviews found.</div>'}
+ $('rvt').innerHTML=list.length?`<table class="tbl"><thead><tr><th>Product</th><th>Rating</th><th>Review</th><th>Customer</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${list.map(r=>`<tr><td data-l="Product"><b>${esc(r.pname)}</b><div class="mu">${esc(r.order)}</div></td><td data-l="Rating">${stars(r.rating)}</td><td data-l="Review"><div class="its" style="max-width:340px;color:var(--tx)">${r.text?esc(r.text):'<span class="mu">No comment</span>'}</div></td><td data-l="Customer">${esc(r.name)}</td><td data-l="Date">${esc(dshort(r.updated||r.created))}</td><td data-l="Status">${r.status==='Hidden'?badge('Hidden','mute'):badge('Visible','ok')}</td><td>${can('reviews','full')?`<div class="acts" style="margin:0"><button class="g" data-rs="${esc(r.id)}" data-to="${r.status==='Hidden'?'Visible':'Hidden'}">${r.status==='Hidden'?'Show':'Hide'}</button><button class="d" data-rx="${esc(r.id)}">Delete</button></div>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No reviews found.</div>'}
 function onRevClick(e){const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rs)act(b,async()=>{RV=(await A({action:'review_status',id:b.dataset.rs,status:b.dataset.to})).reviews;drawReviews()},b.dataset.to==='Hidden'?'Review hidden':'Review shown');
  else if(b.dataset.rx&&confirm('Delete this review permanently?'))act(b,async()=>{RV=(await A({action:'review_delete',id:b.dataset.rx})).reviews;drawReviews()},'Review deleted')}
 
 /* ----- chat inbox (admin) ----- */
-async function chatPage(){shell('chat','Chat',skel());
+async function chatPage(){shell('chat','Chat',skel(),roBadge('chat'));
  try{CHL=await A({action:'chat_list'})}catch(e){if(quiet(e))setBody(errH(e));return}
  setBody(`<div class="achat${achConv?' show':''}" id="ach"><div class="acl"><div class="acs"><input type="search" id="acq" placeholder="Search customers…"></div><div id="acli"></div></div><div class="acr" id="acr"><div class="empty">${CHL.convs.length?'Select a conversation':'No conversations yet. Customers can message you from the chat button on the website.'}</div></div></div>`);
  $('acq').value=acq;$('acq').oninput=()=>{acq=$('acq').value;drawConvs()};
@@ -459,10 +496,12 @@ function drawConvs(){const q=acq.trim().toLowerCase(),list=CHL.convs.filter(c=>!
 function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
  const c=CHL.convs.find(x=>x.conv===conv)||{name:'Customer',assigned:''};c.unread=0;drawConvs();setBadge(CHL.convs.reduce((a,x)=>a+x.unread,0));
  $('ach').classList.add('show');
- $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label></div><div id="acm" class="acm"></div>`;
+ $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" aria-label="Change chat theme" title="Chat theme">🎨</button></div><div id="acm" class="acm"></div>`;
+ applyTheme($('ach'),getTheme('kpm_cth_a'));themePicker($('acr').querySelector('.cht'),$('ach'),'kpm_cth_a');
+ if(!can('chat','full'))$('asg').disabled=true;
  $('acr').querySelector('.ach-back').onclick=()=>{achConv='';if(achCtl){achCtl.stop();achCtl=null}$('ach').classList.remove('show');drawConvs()};
  $('asg').onchange=async e=>{const s=e.currentTarget;s.disabled=true;try{await A({action:'chat_assign',conv,adminId:s.value});const x=CHL.convs.find(y=>y.conv===conv);if(x){x.assigned=s.value;const ag=CHL.agents.find(a=>a.id===s.value);x.assignedName=ag?ag.name:''}drawConvs();toast(s.value?'Chat assigned':'Chat unassigned')}catch(x){if(quiet(x))toast(emsg(x),true)}s.disabled=false};
- achCtl=chatUI($('acm'),{empty:'No messages yet.',av:m=>avatar('',m.name),
+ achCtl=chatUI($('acm'),{empty:'No messages yet.',readonly:!can('chat','full'),av:m=>avatar('',m.name),
   get:after=>A({action:'chat_get',conv,after,open:1}),
   send:async(t,a)=>{const j=await A({action:'chat_send',conv,text:t,att:a});const s=$('asg');if(s&&j.assigned)s.value=j.assigned;return j.message},
   edit:async(id,t)=>{await A({action:'chat_edit',id,text:t})},
@@ -477,21 +516,24 @@ async function adminsView(){shell('admins','Admin users',skel(),'<button id="add
  try{ADM=(await A({action:'admins'})).admins}catch(e){if(quiet(e))setBody(errH(e));return}
  $('adda').onclick=()=>adminForm();drawAdmins()}
 function drawAdmins(){
- setBody(`<div class="pn tw" id="adt"><table class="tbl"><thead><tr><th>Admin</th><th>Role</th><th>Access</th><th>Status</th><th></th></tr></thead><tbody>${ADM.map(a=>`<tr><td data-l="Admin"><div class="cu">${avatar('',a.name)}<div><b>${esc(a.name)}${PROF&&a.id===PROF.id?' <span class="mu">(you)</span>':''}</b><div class="mu">${esc(a.email)}</div>${a.phone?`<div class="mu">${esc(a.phone)}</div>`:''}</div></div></td><td data-l="Role">${a.role==='super'?badge('Super admin','ok'):badge('Admin','info')}</td><td data-l="Access">${a.role==='super'?'<span class="mu">Full access</span>':(a.perms.length?a.perms.map(p=>badge(PL[p]||p,'mute')).join(' '):'<span class="mu">No access yet</span>')}</td><td data-l="Status">${a.active?badge('Active','ok'):badge('Disabled','bad')}</td><td><div class="acts" style="margin:0"><button class="g" data-ae="${esc(a.id)}">Edit access</button><button class="g" data-ap="${esc(a.id)}">Set password</button>${a.id==='root'||(PROF&&a.id===PROF.id)?'':`<button class="d" data-ad="${esc(a.id)}">Delete</button>`}</div></td></tr>`).join('')}</tbody></table></div>`);
+ setBody(`<div class="pn tw" id="adt"><table class="tbl"><thead><tr><th>Admin</th><th>Role</th><th>Access</th><th>Status</th><th></th></tr></thead><tbody>${ADM.map(a=>`<tr><td data-l="Admin"><div class="cu">${avatar('',a.name)}<div><b>${esc(a.name)}${PROF&&a.id===PROF.id?' <span class="mu">(you)</span>':''}</b><div class="mu">${esc(a.email)}</div>${a.phone?`<div class="mu">${esc(a.phone)}</div>`:''}</div></div></td><td data-l="Role">${a.role==='super'?badge('Super admin','ok'):badge('Admin','info')}</td><td data-l="Access">${a.role==='super'?'<span class="mu">Full access to everything</span>':permBadges(a.perms)}</td><td data-l="Status">${a.active?badge('Active','ok'):badge('Disabled','bad')}</td><td><div class="acts" style="margin:0"><button class="g" data-ae="${esc(a.id)}">Edit access</button><button class="g" data-ap="${esc(a.id)}">Set password</button>${a.id==='root'||(PROF&&a.id===PROF.id)?'':`<button class="d" data-ad="${esc(a.id)}">Delete</button>`}</div></td></tr>`).join('')}</tbody></table></div>`);
  $('adt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=id=>ADM.find(a=>a.id===id);
   if(b.dataset.ae)adminForm(f(b.dataset.ae));
   else if(b.dataset.ap)pwModal(f(b.dataset.ap));
   else if(b.dataset.ad){const a=f(b.dataset.ad);if(confirm('Delete admin '+a.name+'? They will no longer be able to sign in.'))act(b,async()=>{ADM=(await A({action:'admin_delete',id:a.id})).admins;drawAdmins()},'Admin deleted')}}}
-function adminForm(a){const n=!a,isRoot=!!a&&a.id==='root',self=!!a&&!!PROF&&a.id===PROF.id;a=a||{name:'',email:'',phone:'',role:'admin',perms:[],active:true};
+const TPL={'Support agent':{chat:'full',orders:'view',customers:'view',reviews:'view'},'Order manager':{orders:'full',customers:'view',products:'view'},'Product manager':{products:'full',reviews:'full',orders:'view'},'Read-only':{orders:'view',products:'view',customers:'view',reviews:'view',chat:'view',settings:'view'}};
+function adminForm(a){const n=!a,isRoot=!!a&&a.id==='root',self=!!a&&!!PROF&&a.id===PROF.id;a=a||{name:'',email:'',phone:'',role:'admin',perms:{},active:true};
  $('cb').innerHTML=`<h2 style="margin-top:0">${n?'Add admin user':'Edit admin user'}</h2><label for="an">Full name</label><input id="an" value="${esc(a.name)}" maxlength="80"><div class="row"><div><label for="ae2">Email (used to sign in)</label><input id="ae2" type="email" value="${esc(a.email)}"${n?'':' readonly'}></div><div><label for="ap2">Phone</label><input id="ap2" type="tel" value="${esc(a.phone)}" maxlength="20"></div></div>${n?'<label for="apw">Initial password (at least 8 characters)</label><input id="apw" type="password" autocomplete="new-password"><p class="mu" style="font-size:12px;margin:4px 0 0">Share it with them securely. They can change it later from My profile, or use Forgot password.</p>':''}
- <label for="arl">Role</label><select id="arl"${isRoot?' disabled':''}><option value="admin"${a.role==='admin'?' selected':''}>Admin (choose access below)</option><option value="super"${a.role==='super'?' selected':''}>Super admin (full access)</option></select>
- <fieldset class="ps" id="aps"><legend>Access to</legend>${Object.keys(PL).map(k=>`<label class="pk"><input type="checkbox" style="width:auto" value="${k}"${a.perms.includes(k)||a.role==='super'?' checked':''}> ${PL[k]}</label>`).join('')}</fieldset>
+ <label for="arl">Role</label><select id="arl"${isRoot?' disabled':''}><option value="admin"${a.role==='admin'?' selected':''}>Admin (custom access)</option><option value="super"${a.role==='super'?' selected':''}>Super admin (full access to everything)</option></select>
+ <fieldset class="ps" id="aps"><legend>Custom access</legend><label for="atp" style="margin-top:0">Start from a template</label><select id="atp"><option value="">Custom (choose below)</option>${Object.keys(TPL).map(k=>`<option>${esc(k)}</option>`).join('')}</select><div class="pgrid">${Object.keys(PL).map(k=>`<label class="pk" for="pl_${k}"><span>${PL[k]}</span><select id="pl_${k}" data-k="${k}"><option value="">No access</option><option value="view">View only</option><option value="full">Full access</option></select></label>`).join('')}</div><p class="mu" style="font-size:12px;margin:6px 0 0"><b>View only</b>: can look but not change. <b>Full access</b>: can look and make changes.</p></fieldset>
  ${!n&&!isRoot&&!self?`<label class="pk"><input type="checkbox" style="width:auto" id="aac"${a.active?' checked':''}> Account active (can sign in)</label>`:''}
  <div class="acts"><button id="asv" style="width:100%">Save</button><button class="g" id="axx" style="width:100%">Cancel</button></div><p class="out" id="afm"></p>`;
- const sync=()=>{const sup=$('arl').value==='super';$('aps').querySelectorAll('input').forEach(i=>{i.disabled=sup||isRoot;if(sup)i.checked=true})};$('arl').onchange=sync;sync();
+ const sels=[...$('aps').querySelectorAll('select[data-k]')],setP=m=>sels.forEach(s=>s.value=m[s.dataset.k]||'');setP(a.perms||{});
+ const sync=()=>{const sup=$('arl').value==='super';sels.forEach(s=>{s.disabled=sup||isRoot;if(sup)s.value='full'});$('atp').disabled=sup||isRoot};$('arl').onchange=sync;sync();
+ $('atp').onchange=()=>{if($('atp').value)setP(TPL[$('atp').value])};sels.forEach(s=>s.addEventListener('change',()=>{$('atp').value=''}));
  $('axx').onclick=()=>$('co').style.display='none';
  $('asv').onclick=async e=>{const b=e.currentTarget;b.disabled=true;$('afm').textContent='';
-  try{const perms=[...$('aps').querySelectorAll('input:checked')].map(i=>i.value),body={action:n?'admin_create':'admin_edit',id:a.id,name:$('an').value,email:$('ae2').value,phone:$('ap2').value,role:isRoot?'super':$('arl').value,perms,active:$('aac')?$('aac').checked:true};if(n)body.password=$('apw').value;
+  try{const perms={};sels.forEach(s=>{if(s.value)perms[s.dataset.k]=s.value});const body={action:n?'admin_create':'admin_edit',id:a.id,name:$('an').value,email:$('ae2').value,phone:$('ap2').value,role:isRoot?'super':$('arl').value,perms,active:$('aac')?$('aac').checked:true};if(n)body.password=$('apw').value;
    ADM=(await A(body)).admins;$('co').style.display='none';drawAdmins();toast(n?'Admin added':'Admin updated')}catch(x){if(quiet(x))$('afm').textContent=emsg(x)}b.disabled=false};
  $('co').style.display='flex'}
 function pwModal(a){$('cb').innerHTML=`<h2 style="margin-top:0">Set password</h2><p class="mu" style="margin-top:0">New password for <b>${esc(a.name)}</b></p><label for="npw1">New password (at least 8 characters)</label><input id="npw1" type="password" autocomplete="new-password"><div class="acts"><button id="npsv" style="width:100%">Save password</button><button class="g" id="npx" style="width:100%">Cancel</button></div><p class="out" id="npm"></p>`;
@@ -499,20 +541,21 @@ function pwModal(a){$('cb').innerHTML=`<h2 style="margin-top:0">Set password</h2
  $('npsv').onclick=e=>act(e.currentTarget,async()=>{await A({action:'admin_setpw',id:a.id,password:$('npw1').value});$('co').style.display='none'},'Password updated')}
 
 /* ----- settings ----- */
-async function settingsView(){shell('settings','Settings',skel());
+async function settingsView(){shell('settings','Settings',skel(),roBadge('settings'));
  let s;try{await loadProducts();s=(await A({action:'seller_get'})).seller}catch(e){if(quiet(e))setBody(errH(e));return}
  const site=s.siteUrl||(/^https?:/.test(location.protocol)?location.origin+location.pathname:'');
  setBody(`<div class="g2c eq"><div class="pn"><h3>Packing charge</h3><label for="sp">Charge per order (₹)</label><input id="sp" type="number" min="0" step="any" inputmode="decimal" value="${esc(PACK)}"><p class="mu">Added to every order. Enter 0 for no packing charge.</p><div class="acts"><button id="ss">Save</button></div></div>
  <div class="pn"><h3>Business &amp; invoice details</h3><p class="mu" style="margin-top:0">Printed on invoice PDFs and emails, together with your website logo.</p><label for="sn">Business name</label><input id="sn" value="${esc(s.name)}" maxlength="100"><label for="sa">Address</label><input id="sa" value="${esc(s.address)}" maxlength="200"><div class="row"><div><label for="sph">Phone</label><input id="sph" value="${esc(s.phone)}" maxlength="40"></div><div><label for="se">Email</label><input id="se" type="email" value="${esc(s.email)}" maxlength="100"></div></div><label for="su">Website address (used in password reset emails)</label><input id="su" type="url" value="${esc(site)}" maxlength="300" placeholder="https://yourwebsite.com/"><label for="sg">GSTIN (optional)</label><input id="sg" value="${esc(s.gstin)}" maxlength="20"><p class="mu">Logo: ${s.hasLogo?'saved ✓':'not saved yet. Tap Save to add your website logo.'}</p><div class="acts"><button id="sv">Save invoice details</button></div></div></div>`);
  $('ss').onclick=e=>act(e.currentTarget,async()=>{const v=parseFloat($('sp').value);if(!(v>=0))throw new Error('Enter 0 or more');const j=await A({action:'settings_save',packing:v});PACK=j.packing},'Packing charge saved');
- $('sv').onclick=e=>act(e.currentTarget,async()=>{let logo='';try{if(src(S.settings.logo))logo=await shrink(S.settings.logo)}catch(z){}await A({action:'seller_save',name:$('sn').value,address:$('sa').value,phone:$('sph').value,email:$('se').value,gstin:$('sg').value,siteUrl:$('su').value,logo});settingsView()},'Invoice details saved')}
+ $('sv').onclick=e=>act(e.currentTarget,async()=>{let logo='';try{if(src(S.settings.logo))logo=await shrink(S.settings.logo)}catch(z){}await A({action:'seller_save',name:$('sn').value,address:$('sa').value,phone:$('sph').value,email:$('se').value,gstin:$('sg').value,siteUrl:$('su').value,logo});settingsView()},'Invoice details saved');
+ if(!can('settings','full')){app.querySelectorAll('#abody input').forEach(i=>i.disabled=true);['ss','sv'].forEach(i=>{const x=$(i);if(x)x.remove()})}}
 
 /* ----- my profile (admin) ----- */
 async function profileView(){shell('profile','My profile',skel());
  try{await loadProfile()}catch(e){if(quiet(e))setBody(errH(e));return}
  const p=PROF;
  shell('profile','My profile',`<div class="g2c eq">
- <div class="pn"><h3>Profile</h3><div style="margin-bottom:10px">${p.role==='super'?badge('Super Admin','ok')+' '+badge('Full access','ok'):badge('Admin','info')+' '+(p.perms.length?p.perms.map(x=>badge(PL[x]||x,'mute')).join(' '):'<span class="mu">No access yet</span>')}</div><div class="phr">${avatar(p.photo,p.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${p.photo?'Change photo':'Add photo'}</button>${p.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
+ <div class="pn"><h3>Profile</h3><div style="margin-bottom:10px">${p.role==='super'?badge('Super Admin','ok')+' '+badge('Full access','ok'):badge('Admin','info')+' '+permBadges(p.perms)}</div><div class="phr">${avatar(p.photo,p.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${p.photo?'Change photo':'Add photo'}</button>${p.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
   <label for="pn1">Full name</label><input id="pn1" value="${esc(p.name)}" maxlength="80"><label for="pp1">Phone number</label><input id="pp1" type="tel" value="${esc(p.phone)}" maxlength="20"><div class="acts"><button id="psv">Save changes</button></div></div>
  <div><div class="pn"><h3>Email address</h3><p class="mu" style="margin-top:0">Current: <b>${esc(p.email)}</b></p>
   <div id="em1"><label for="ne">New email</label><input id="ne" type="email" autocomplete="off"><label for="npw">Your current password</label><input id="npw" type="password" autocomplete="current-password"><div class="acts"><button id="eso">Send OTP to new email</button></div></div>
@@ -589,7 +632,7 @@ async function accountPage(){if(!CU&&ctok)await restore();if(!CU){loginPage('Ple
 async function acOrders(){setAc('<div class="empty">Loading…</div>');
  try{const j=await C({action:'c_orders'});MYORD=j.orders;MYREV=j.reviews||[];renderOrders()}catch(x){if(quiet(x))setAc(errH(x))}}
 function renderOrders(){
- setAc(MYORD.length?MYORD.map(o=>`<div class="card" style="margin-bottom:10px;text-align:left"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${esc(o.id)}</b><span class="mu">${esc(fmtD(o.date))}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${thumbs(o)}</div><div style="white-space:pre-line;margin:6px 0;font-size:14px;color:var(--tx)">${esc(o.items)}</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>₹${esc(o.total)}</b><span class="mu">${esc(o.status)} · ${esc(PAYN[o.pay]||o.pay||'')} (${esc(o.payStatus)})</span></div><div class="acts"><button class="g" data-inv="${esc(o.id)}">⬇ Invoice (PDF)</button></div>${revBlock(o)}</div>`).join(''):'<div class="empty">You have no orders yet.</div>');
+ setAc(MYORD.length?MYORD.map(o=>`<div class="card" style="margin-bottom:10px;text-align:left"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${esc(o.id)}</b><span class="mu">${esc(fmtD(o.date))}</span></div>${tracker(o)}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${thumbs(o)}</div><div style="white-space:pre-line;margin:6px 0;font-size:14px;color:var(--tx)">${esc(o.items)}</div><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b>₹${esc(o.total)}</b><span class="mu">${esc(PAYN[o.pay]||o.pay||'')} · ${esc(o.payStatus)}</span></div><div class="acts"><button class="g" data-inv="${esc(o.id)}">⬇ Invoice (PDF)</button></div>${revBlock(o)}</div>`).join(''):'<div class="empty">You have no orders yet.</div>');
  $('ac').querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>dlInv(b,{action:'c_invoice',token:ctok,id:b.dataset.inv}));
  $('ac').onclick=e=>{const re=e.target.closest('[data-re]');if(re){revForm(re.closest('.rvr'),MYREV.find(x=>x.id===re.dataset.re));return}
   const rd=e.target.closest('[data-rd]');if(rd&&confirm('Delete your review?'))act(rd,async()=>{MYREV=(await C({action:'c_review_delete',id:rd.dataset.rd})).reviews;renderOrders()},'Review deleted')}}
@@ -647,14 +690,15 @@ const ICO_CLIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stro
 const ICO_SEND='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2.5 20.5l19-8.5-19-8.5v6.6l13 1.9-13 1.9z"/></svg>';
 function chatUI(mount,cfg){
  const st={msgs:[],after:0,att:'',edit:'',timer:null,busy:false};
- mount.innerHTML=`<div class="chb2"><div class="ch-msgs" role="log" aria-live="polite"></div><div class="ch-att" hidden></div><p class="ch-err" hidden></p><div class="ch-comp"><button type="button" class="ch-clip" aria-label="Attach an image" title="Attach an image">${ICO_CLIP}</button><input type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Message"></textarea><button type="button" class="ch-send" aria-label="Send">${ICO_SEND}</button></div></div>`;
+ mount.innerHTML=`<div class="chb2"><div class="ch-msgs" role="log" aria-live="polite"></div><div class="ch-att" hidden></div><p class="ch-err" hidden></p><div class="ch-ep" hidden></div><div class="ch-comp"><button type="button" class="ch-emo" aria-label="Add emoji" title="Add emoji">😊</button><button type="button" class="ch-clip" aria-label="Attach an image" title="Attach an image">${ICO_CLIP}</button><input type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Message"></textarea><button type="button" class="ch-send" aria-label="Send">${ICO_SEND}</button></div></div>`;
  const q=s=>mount.querySelector(s),box=q('.ch-msgs'),ta=q('textarea'),fi=q('input[type=file]'),attb=q('.ch-att'),err=q('.ch-err'),sb=q('.ch-send'),clip=q('.ch-clip');
  const showErr=m=>{err.textContent=m||'';err.hidden=!m};
  const near=()=>box.scrollHeight-box.scrollTop-box.clientHeight<90;
  const logoSrc=src(S.settings.logo);
+ if(cfg.readonly){q('.ch-comp').hidden=true}
  function one(m){
   if(m.deleted)return `<div class="ch-m ${m.mine?'me':'ot'}"><div class="ch-bw"><div class="ch-b del">🚫 This message was deleted</div></div></div>`;
-  const menu=(m.canEdit||m.canDelete)?`<button class="ch-dots" aria-label="Message options" aria-haspopup="true">⋮</button><div class="ch-pop" hidden>${m.canEdit?'<button data-a="edit">✏️ Edit</button>':''}${m.canDelete?'<button data-a="del">🗑️ Delete</button>':''}</div>`:'';
+  const menu=(!cfg.readonly&&(m.canEdit||m.canDelete))?`<button class="ch-dots" aria-label="Message options" aria-haspopup="true">⋮</button><div class="ch-pop" hidden>${m.canEdit?'<button data-a="edit">✏️ Edit</button>':''}${m.canDelete?'<button data-a="del">🗑️ Delete</button>':''}</div>`:'';
   const body=st.edit===m.id?`<div class="ch-edit"><textarea rows="2" maxlength="1000">${esc(m.text)}</textarea><div class="acts"><button data-a="save">Save</button><button class="g" data-a="cancel">Cancel</button></div></div>`:`${m.att?`<img class="ch-img" data-att="${esc(m.att)}" alt="Attachment">`:''}${m.text?`<div class="ch-t">${esc(m.text)}</div>`:''}<div class="ch-time">${esc(hm(m.at))}${m.edited?' · edited':''}</div>`;
   return `<div class="ch-m ${m.mine?'me':'ot'}" data-id="${esc(m.id)}">${!m.mine?(cfg.av?cfg.av(m):(logoSrc?`<img class="ch-av" alt="" src="${logoSrc}">`:'<span class="ch-av"></span>')):''}<div class="ch-bw"><div class="ch-n">${esc(m.name)}</div><div class="ch-b">${st.edit===m.id?'':menu}${body}</div></div></div>`}
  function draw(stick){let h='',last='';
@@ -669,6 +713,10 @@ function chatUI(mount,cfg){
  async function send(){const text=ta.value.trim();if((!text&&!st.att)||st.busy)return;st.busy=true;sb.disabled=true;showErr('');
   try{const m=await cfg.send(text,st.att);merge([m]);ta.value='';grow();setAtt('');draw(true)}catch(e){if(quiet(e))showErr(emsg(e))}st.busy=false;sb.disabled=false;ta.focus()}
  sb.onclick=send;clip.onclick=()=>fi.click();ta.oninput=grow;
+ const ep=q('.ch-ep'),EMO={'😊':'😀 😃 😄 😁 😆 😅 😂 🤣 😊 🙂 😉 😍 🥰 😘 😋 😎 🤩 🥳 😇 🤗 🤔 😐 😴 😢 😭 😡 😱 🙄 😬 🤒','👍':'👍 👎 👏 🙌 🤝 👌 ✌️ 🤞 💪 👋 🙏 🫶 ☝️ 👉 👈 👇 ✋ 🤙 🙋 🤷','❤️':'❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💯 ✨ 🔥 ⭐ 🌟 🎉 🎊 💐 🌹 😻 💖 💝','🥥':'🥥 🌴 🌿 🌱 🌾 🥭 🍌 🍍 🍋 🥜 🍯 🧈 🥛 ☕ 🍵 🍽️ 🌞 🌧️ 🚜 🐄','📦':'📦 🚚 🛵 📍 📞 💬 📝 ✅ ❌ ⏰ 💰 🧾 🎁 🏠 🏪 🛒 📅 📷 ⚠️ ❓'};
+ function emoTab(k){ep.querySelectorAll('.ch-ept button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));ep.querySelector('.ch-epg').innerHTML=EMO[k].split(' ').map(e=>`<button type="button" data-e="${e}" aria-label="${e}">${e}</button>`).join('')}
+ q('.ch-emo').onclick=()=>{if(ep.hidden){ep.innerHTML=`<div class="ch-ept">${Object.keys(EMO).map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div><div class="ch-epg"></div>`;emoTab('😊');ep.hidden=false}else ep.hidden=true};
+ ep.onclick=e=>{const k=e.target.closest('[data-k]');if(k){emoTab(k.dataset.k);return}const b=e.target.closest('[data-e]');if(!b)return;ta.setRangeText(b.dataset.e,ta.selectionStart,ta.selectionEnd,'end');grow();ta.focus()};
  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/Mobi|Android/i.test(navigator.userAgent)){e.preventDefault();send()}};
  fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;showErr('');try{setAtt(await shrink(await readF(f),800,45000))}catch(e){showErr(emsg(e))}};
  box.onclick=async e=>{
@@ -680,19 +728,28 @@ function chatUI(mount,cfg){
   else if(bt.dataset.a==='cancel'){st.edit='';draw(false)}
   else if(bt.dataset.a==='save'){const t=box.querySelector('.ch-edit textarea').value.trim();if(!t){showErr('A message cannot be empty. Use Delete instead.');return}bt.disabled=true;try{await cfg.edit(id,t);m.text=t;m.edited=true;m.upd=Date.now();st.edit='';showErr('');draw(false)}catch(x){if(quiet(x))showErr(emsg(x));bt.disabled=false}}
   else if(bt.dataset.a==='del'){box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);if(!confirm('Delete this message?'))return;try{await cfg.del(id);m.deleted=true;m.text='';m.att='';m.upd=Date.now();draw(false)}catch(x){if(quiet(x))showErr(emsg(x))}}};
- const outside=e=>{if(!e.target.closest('.ch-menu,.ch-dots,.ch-pop'))box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true)};
+ const outside=e=>{if(!e.target.closest('.ch-menu,.ch-dots,.ch-pop'))box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);if(!e.target.closest('.ch-ep,.ch-emo'))ep.hidden=true};
  document.addEventListener('click',outside);
  return{start(){poll(true);st.timer=setInterval(()=>poll(false),6000)},stop(){clearInterval(st.timer);document.removeEventListener('click',outside)},focus(){ta.focus()}}}
 
 /* ---------- customer chat window (right-hand side) ---------- */
+const THEMES=[['green','KPM Green','linear-gradient(135deg,#14532d,#1f6b3b)'],['ocean','Ocean Blue','linear-gradient(135deg,#0b5fa5,#1e88e5)'],['sunset','Sunset','linear-gradient(135deg,#d9660b,#f08a24)'],['purple','Royal Purple','linear-gradient(135deg,#5b34a6,#7e57c2)'],['rose','Rose','linear-gradient(135deg,#c2185b,#e0447f)'],['dark','Dark','linear-gradient(135deg,#0e1512,#2a8f52)']];
+function getTheme(key){try{const v=localStorage.getItem(key);return THEMES.some(x=>x[0]===v)?v:'green'}catch(e){return'green'}}
+function applyTheme(el,name){if(!el)return;THEMES.forEach(x=>el.classList.remove('cth-'+x[0]));el.classList.add('cth-'+name)}
+function themePicker(btn,target,key){btn.onclick=e=>{e.stopPropagation();const old=document.querySelector('.thp');if(old){old.remove();return}
+  const cur=getTheme(key),r=btn.getBoundingClientRect(),p=document.createElement('div');p.className='thp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Chat theme');
+  p.style.top=Math.min(r.bottom+8,innerHeight-230)+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';
+  p.innerHTML=`<b>Chat theme</b><div class="sw">${THEMES.map(x=>`<button type="button" data-t="${x[0]}" class="${x[0]===cur?'on':''}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div>`;
+  p.onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;try{localStorage.setItem(key,b.dataset.t)}catch(z){}applyTheme(target,b.dataset.t);p.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+  document.body.appendChild(p);const off=ev=>{if(!p.contains(ev.target)&&ev.target!==btn){p.remove();document.removeEventListener('click',off)}};setTimeout(()=>document.addEventListener('click',off),0)}}
 let chCtl=null;
 function chatInit(){if($('chb'))return;const b=document.createElement('button');b.id='chb';b.className='chb';b.setAttribute('aria-label','Chat with KPM support');b.innerHTML='💬<span class="bdg" hidden></span>';document.body.appendChild(b);
  const d=document.createElement('aside');d.id='chd';d.className='chd';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
  b.onclick=()=>d.classList.contains('open')?closeChat():openChat();setInterval(chatBadge,30000);setTimeout(chatBadge,1500)}
 function closeChat(){const d=$('chd');if(chCtl){chCtl.stop();chCtl=null}d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('aria-hidden','false');const bd=$('chb').querySelector('.bdg');bd.hidden=true;
- d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="chx" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
- d.querySelector('.chx').onclick=closeChat;
+ d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" style="margin-left:auto" aria-label="Change chat theme" title="Chat theme">🎨</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
+ d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));themePicker(d.querySelector('.cht'),d,'kpm_cth');
  if(!CU){$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
  if(chCtl)chCtl.stop();
  chCtl=chatUI($('chm'),{empty:'👋 Hi! Ask us anything about your order or our products.',
@@ -708,6 +765,13 @@ async function chatBadge(){const d=$('chd');if(!CU||!ctok||document.hidden||isAd
 
 /* ---------- reviews (customer) ---------- */
 let MYORD=[],MYREV=[];
+const TSTAGES=[['New','Order placed','🛒'],['Confirmed','Confirmed','✅'],['Dispatched','Dispatched','🚚'],['Delivered','Delivered','🏠']];
+const TMSG={New:'We have received your order.',Confirmed:'Your order is confirmed and is being packed.',Dispatched:'Your order is on the way! 🚚',Delivered:'Delivered. Enjoy! You can rate your products below.',Cancelled:'This order was cancelled.'};
+const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+function tracker(o){const hist=o.history||[],when=s=>{const h=hist.find(x=>x.s===s);return h?fmtD(h.t):''};
+ if(o.status==='Cancelled'){const c=hist.find(x=>x.s==='Cancelled');return `<div class="trk" role="list" aria-label="Order tracking"><div class="trs done" role="listitem"><i>✓</i><b>Order placed</b><small>${esc(when('New')||fmtD(o.date))}</small></div><div class="trl done"></div><div class="trs bad" role="listitem"><i>✖</i><b>Cancelled</b><small>${esc(c?fmtD(c.t):'')}</small></div></div><div class="trm">${TMSG.Cancelled}</div>`}
+ const idx=Math.max(0,TSTAGES.findIndex(x=>x[0]===o.status));
+ return `<div class="trk" role="list" aria-label="Order tracking">${TSTAGES.map((s,i)=>`${i?`<div class="trl${i<=idx?' done':''}"></div>`:''}<div class="trs${i<idx?' done':i===idx?' cur':''}" role="listitem"><i>${i<=idx?'✓':s[2]}</i><b>${s[1]}</b><small>${esc(i===0?(when('New')||fmtD(o.date)):when(s[0]))}</small></div>`).join('')}</div><div class="trm">${esc(TMSG[o.status]||'')}</div>${o.tracking?`<div class="trn">📦 ${linkify(o.tracking)}</div>`:''}`}
 const stars=n=>`<span class="st" aria-label="${n} out of 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}">★</span>`).join('')}</span>`;
 function revBlock(o){const its=(o.data&&o.data.items)||[];
  if(!its.length)return o.status==='Delivered'?'<p class="mu" style="font-size:12px;margin:8px 0 0">Reviews are available for orders placed after this feature was added.</p>':'';
