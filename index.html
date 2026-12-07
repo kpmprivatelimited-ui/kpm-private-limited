@@ -329,8 +329,8 @@ function setTok(t){tok=t;try{t?sessionStorage.setItem('kpmt',t):sessionStorage.r
 async function post(b){if(!API.startsWith('http'))throw new Error('The Google web app link is not added to the website yet.');const ac=new AbortController(),tm2=setTimeout(()=>ac.abort(),45000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(b),signal:ac.signal});return await r.json()}catch(e){if(e&&e.name==='AbortError')throw new Error('The Google script is taking too long to answer. Please try again in a moment.');throw e}finally{clearTimeout(tm2)}}
 const readF=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 function shrink(u,start=480,limit=45000){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{let m=start;for(;;){const k=Math.min(1,m/Math.max(i.width,i.height)),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);for(let q=.8;q>=.4;q-=.1){const o=c.toDataURL('image/jpeg',q);if(o.length<=limit){res(o);return}}m=Math.round(m*.8);if(m<90){rej(new Error('Photo is too large. Try another one.'));return}}};i.onerror=()=>rej(new Error('Photo could not be read.'));i.src=u})}
-const OST=['New','Confirmed','Dispatched','Delivered','Cancelled'],PST=['Awaiting payment','Paid','Pay on delivery','Refunded'];
-const stK={New:'info',Confirmed:'warn',Dispatched:'info',Delivered:'ok',Cancelled:'bad'};
+const OST=['New','Packed','Shipped','Delivered','Cancelled'],PST=['Awaiting payment','Paid','Pay on delivery','Refunded'];
+const stK={New:'info',Packed:'warn',Shipped:'info',Delivered:'ok',Cancelled:'bad'};
 const inr=n=>'₹'+(Math.round(Number(n)*100)/100).toLocaleString('en-IN');
 const dshort=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 const initials=n=>(String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())||'?';
@@ -870,8 +870,8 @@ async function chatBadge(){const d=$('chd');if(!CU||!ctok||isAdm||(d&&d.classLis
 
 /* ---------- reviews (customer) ---------- */
 let MYORD=[],MYREV=[];
-const TSTAGES=[['New','Order placed','🛒'],['Confirmed','Confirmed','✅'],['Dispatched','Dispatched','🚚'],['Delivered','Delivered','🏠']];
-const TMSG={New:'We have received your order.',Confirmed:'Your order is confirmed and is being packed.',Dispatched:'Your order is on the way! 🚚',Delivered:'Delivered. Enjoy! You can rate your products below.',Cancelled:'This order was cancelled.'};
+const TSTAGES=[['New','Order placed','🛒'],['Packed','Packed','✅'],['Shipped','Shipped','🚚'],['Delivered','Delivered','🏠']];
+const TMSG={New:'We have received your order.',Packed:'Your order is confirmed and is being packed.',Shipped:'Your order is on the way! 🚚',Delivered:'Delivered. Enjoy! You can rate your products below.',Cancelled:'This order was cancelled.'};
 const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 function tracker(o){const hist=o.history||[],when=s=>{const h=hist.find(x=>x.s===s);return h?fmtD(h.t):''};
  if(o.status==='Cancelled'){const c=hist.find(x=>x.s==='Cancelled');return `<div class="trk" role="list" aria-label="Order tracking"><div class="trs done" role="listitem"><i>✓</i><b>Order placed</b><small>${esc(when('New')||fmtD(o.date))}</small></div><div class="trl done"></div><div class="trs bad" role="listitem"><i>✖</i><b>Cancelled</b><small>${esc(c?fmtD(c.t):'')}</small></div></div><div class="trm">${TMSG.Cancelled}</div>`}
