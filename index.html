@@ -656,8 +656,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ct]')){e.preven
 $('mb').onclick=()=>{const o=$('nv').classList.toggle('open');$('mb').setAttribute('aria-expanded',o)};
 $('nv').addEventListener('click',e=>{if(e.target.closest('a,button'))$('nv').classList.remove('open')});
 function renderNav(){$('na').innerHTML=CU?`<a class="lk" href="#account">👤 ${esc((CU.name||'Account').split(' ')[0])}</a><button class="g" id="lo2">Log out</button>`:`<a class="lk" href="#login">Log in</a><a class="btn" href="#signup">Sign up</a>`;if(CU)$('lo2').onclick=cLogout}
-async function cLogout(){post({action:'c_logout',token:ctok}).catch(()=>{});setCT('');CU=null;renderNav();go('')}
-async function restore(){if(!ctok||!API.startsWith('http'))return;try{const j=await post({action:'c_me',token:ctok});if(j.ok)CU=j.user;else if(j.auth)setCT('')}catch(e){}renderNav()}
+async function cLogout(){stopCustomerCallWatch();post({action:'c_logout',token:ctok}).catch(()=>{});setCT('');CU=null;renderNav();go('')}
+async function restore(){if(!ctok||!API.startsWith('http'))return;try{const j=await post({action:'c_me',token:ctok});if(j.ok)CU=j.user;else if(j.auth)setCT('')}catch(e){}renderNav();startCustomerCallWatch()}
 function setPage(n,html){page=n;clearInterval(tm);clearInterval(otm);$('co').style.display='none';app.innerHTML=html+footerH();bar();scrollTo(0,0)}
 const logoH=()=>src(S.settings.logo)?`<div style="text-align:center;margin-top:18px"><img alt="" src="${src(S.settings.logo)}" style="width:76px;height:76px;border-radius:50%;box-shadow:var(--sh)"></div>`:'';
 const thumbs=o=>((o.data&&o.data.items)||[]).map(i=>{const p=S.products.find(x=>x.id===i.id);return p&&src(p.img)?`<img alt="${esc(i.name)}" title="${esc(i.name)}" src="${src(p.img)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:''}).join('');
@@ -665,11 +665,11 @@ async function dlInv(b,payload){const t=b.textContent;b.disabled=true;b.textCont
 const aCard=(title,sub,body)=>`${logoH()}<h2 class="sec" style="margin-top:10px">${title}</h2><p class="sub">${sub}</p><div class="card" style="max-width:400px;margin:0 auto">${body}</div>`;
 function loginPage(msg,good){setPage('login',aCard('Welcome back','Log in to your KPM account',`<form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="email" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="acts"><button style="width:100%" id="lb">Log in</button></div><p class="${good?'mu':'out'}" id="lm">${esc(msg||'')}</p><p class="mu" style="text-align:center"><a href="#forgot">Forgot password?</a> · <a href="#signup">Create account</a></p></form>`));
  $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');busy(b,true,'Logging in…');try{const j=await post({action:'c_login',email:$('le').value,password:$('lp').value});
-  if(j.ok){setCT(j.token);CU=j.user;renderNav();coconut(CU.name,afterLogin)}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
+  if(j.ok){setCT(j.token);CU=j.user;renderNav();startCustomerCallWatch();coconut(CU.name,afterLogin)}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
 function signupPage(){setPage('signup',aCard('Create your account','Sign up to order faster and track your orders',`<form id="sf"><label for="sn2">Full name</label><input id="sn2" autocomplete="name" required maxlength="80"><label for="se2">Email</label><input id="se2" type="email" autocomplete="email" required><label for="sp2">Phone (optional)</label><input id="sp2" type="tel" autocomplete="tel" maxlength="20"><label for="spw">Password (at least 8 characters)</label><input id="spw" type="password" autocomplete="new-password" required minlength="8"><label for="spw2">Confirm password</label><input id="spw2" type="password" autocomplete="new-password" required><div class="acts"><button style="width:100%" id="sb">Sign up</button></div><p class="out" id="sm2"></p><p class="mu" style="text-align:center">Already have an account? <a href="#login">Log in</a></p></form>`));
  $('sf').onsubmit=async e=>{e.preventDefault();if($('spw').value!==$('spw2').value){$('sm2').textContent='Passwords do not match.';return}const b=$('sb');busy(b,true,'Creating account…');try{const em=$('se2').value.trim(),j=await post({action:'c_signup',name:$('sn2').value,email:em,phone:$('sp2').value,password:$('spw').value});if(!j.ok)throw new Error(j.error||'Could not sign up');verifyPage(j.email,'We sent a 6-digit code to '+j.email,true)}catch(x){busy(b,false,'Sign up');$('sm2').textContent=emsg(x)}}}
 function verifyPage(email,msg,good){pendEmail=email;setPage('verify',aCard('Verify your email',`Enter the 6-digit code sent to <b>${esc(email)}</b>`,`<form id="vf"><label for="vc">Verification code</label><input id="vc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="font-size:22px;letter-spacing:6px;text-align:center"><div class="acts"><button style="width:100%" id="vb">Verify</button><button type="button" class="g" style="width:100%" id="vr">Resend code</button></div><p class="${good?'mu':'out'}" id="vm">${esc(msg||'')}</p><p class="fine">The code is valid for 15 minutes. Please check your spam folder too.</p></form>`));
- $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();coconut(CU.name,afterLogin)}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
+ $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();startCustomerCallWatch();coconut(CU.name,afterLogin)}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
  $('vr').onclick=async()=>{const b=$('vr');busy(b,true);try{const j=await post({action:'c_resend',email});if(!j.ok)throw new Error(j.error||'Could not resend');$('vm').className='mu';$('vm').textContent='A new code was sent to '+email}catch(x){$('vm').className='out';$('vm').textContent=emsg(x)}busy(b,false)}}
 function forgotPage(){setPage('forgot',aCard('Forgot password?','Enter your email and we will send you a reset link',`<form id="ff2"><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" required><div class="acts"><button style="width:100%" id="fb">Send reset link</button></div><p class="out" id="fm2"></p><p class="mu" style="text-align:center"><a href="#login">Back to log in</a></p></form>`));
  $('ff2').onsubmit=async e=>{e.preventDefault();const b=$('fb');busy(b,true,'Sending…');try{const j=await post({action:'c_forgot',email:$('fe').value.trim()});if(!j.ok)throw new Error(j.error||'Could not send');$('fm2').className='mu';$('fm2').textContent='If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.';busy(b,false,'Send again')}catch(x){busy(b,false,'Send reset link');$('fm2').className='out';$('fm2').textContent=emsg(x)}}}
@@ -841,7 +841,7 @@ function detectNew(j){const now={};j.convs.forEach(c=>now[c.conv]=c.lastAt);
 
 /* ---------- Browser-to-browser voice calls using WebRTC + Apps Script signaling ---------- */
 let activeVoiceCall=null;
-async function startVoiceCall(side, conv){
+async function startVoiceCall(side, conv, incomingOffer=null, incomingAt=0, initialSignals=[]){
  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection){alert('Voice calling needs a supported browser and HTTPS.');return}
  if(side==='c' && !CU){alert('Please log in before calling KPM Support.');return}
  if(activeVoiceCall){alert('A call is already active.');return}
@@ -849,7 +849,7 @@ async function startVoiceCall(side, conv){
  Object.assign(box.style,{position:'fixed',zIndex:'99999',right:'20px',bottom:'100px',width:'min(320px,calc(100vw - 40px))',background:'#fff',color:'#17251b',padding:'18px',borderRadius:'16px',boxShadow:'0 8px 40px #0004',font:'14px Arial'});
  box.querySelector('.vc-title').style.cssText='font-weight:700;font-size:17px;margin-bottom:8px';box.querySelector('.vc-state').style.cssText='margin:10px 0 16px';box.querySelector('.vc-actions').style.cssText='display:flex;gap:8px';box.querySelectorAll('button').forEach(b=>b.style.cssText='border:0;border-radius:8px;padding:10px 14px;cursor:pointer');document.body.appendChild(box);
  const state=t=>{if(box.isConnected)box.querySelector('.vc-state').textContent=t};
- let stream,pc,stamp=Date.now(),poller,closed=false,muted=false,pendingIce=[];
+ let stream,pc,stamp=incomingAt||Date.now()-1000,poller,closed=false,muted=false,pendingIce=[];
  const send=async(type,payload={})=>{if(side==='a')await A({action:'call_signal',conv,kind:'send',type,payload});else await C({action:'c_call_signal',kind:'send',type,payload})};
  const poll=async()=>side==='a'?A({action:'call_signal',conv,kind:'poll',after:stamp}):C({action:'c_call_signal',kind:'poll',after:stamp});
  const finish=async(notify=true)=>{if(closed)return;closed=true;clearInterval(poller);try{if(notify)await send('hangup',{})}catch(e){}try{pc&&pc.close()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}box.remove();activeVoiceCall=null};
@@ -861,7 +861,8 @@ async function startVoiceCall(side, conv){
   pc.onicecandidate=e=>{if(e.candidate)send('ice',e.candidate.toJSON()).catch(()=>{})};
   pc.onconnectionstatechange=()=>{if(pc.connectionState==='connected')state('Voice connected');if(['failed','disconnected'].includes(pc.connectionState))state('Connection issue — checking network')};
   box.querySelector('.vc-end').onclick=()=>finish(true);box.querySelector('.vc-mute').onclick=()=>{muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);box.querySelector('.vc-mute').textContent=muted?'Unmute':'Mute'};
-  const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send('offer',offer);state(side==='a'?'Calling customer…':'Calling KPM Support…');
+  if(incomingOffer){await pc.setRemoteDescription(incomingOffer);for(const sig of initialSignals){if(sig.type==='ice'&&sig.payload){try{await pc.addIceCandidate(sig.payload)}catch(e){}}}const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await send('answer',ans);state(side==='c'?'Answering KPM Support…':'Answering customer…')}
+  else{const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send('offer',offer);state(side==='a'?'Calling customer…':'Calling KPM Support…')}
   poller=setInterval(async()=>{if(closed)return;try{const r=await poll();for(const sig of r.signals||[]){stamp=Math.max(stamp,sig.at||0);
     if(sig.type==='offer'&&!pc.currentRemoteDescription){if(!confirm((side==='c'?'KPM Support':'Customer')+' is calling. Answer the voice call?')){await send('reject',{});finish(false);return}await pc.setRemoteDescription(sig.payload);for(const ice of pendingIce.splice(0)){try{await pc.addIceCandidate(ice)}catch(e){}}const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await send('answer',ans);state('Answering…')}
     else if(sig.type==='answer'&&!pc.currentRemoteDescription){await pc.setRemoteDescription(sig.payload);for(const ice of pendingIce.splice(0)){try{await pc.addIceCandidate(ice)}catch(e){}}state('Call answered — connecting…')}
@@ -869,6 +870,28 @@ async function startVoiceCall(side, conv){
     else if(sig.type==='hangup'||sig.type==='reject'){state(sig.type==='reject'?'Call declined':'Call ended');setTimeout(()=>finish(false),900);return}
    }}catch(e){state('Signaling error: '+(e.message||'Please retry'))}},1800);
  }catch(e){await finish(false);alert('Could not start the voice call: '+(e.message||e)+' . Allow microphone access and use the website over HTTPS.');}
+}
+
+/* Customer-side incoming-call listener: must run before customer clicks the call button. */
+let customerCallWatch=null, customerCallWatchBusy=false;
+function stopCustomerCallWatch(){if(customerCallWatch){clearInterval(customerCallWatch);customerCallWatch=null}customerCallWatchBusy=false}
+function startCustomerCallWatch(){
+ stopCustomerCallWatch();
+ if(!CU||!ctok||isAdm)return;
+ let after=Date.now()-1000;
+ customerCallWatch=setInterval(async()=>{
+  if(customerCallWatchBusy||!CU||!ctok||activeVoiceCall)return;
+  customerCallWatchBusy=true;
+  try{
+   const r=await C({action:'c_call_signal',kind:'poll',after});
+   for(const sig of (r.signals||[])){after=Math.max(after,Number(sig.at)||after);if(sig.type==='offer'){
+    stopCustomerCallWatch();
+    if(confirm('KPM Support is calling. Answer the voice call?')) await startVoiceCall('c','',sig.payload,Math.max(...(r.signals||[]).map(x=>Number(x.at)||0)),r.signals||[]);
+    else {try{await C({action:'c_call_signal',kind:'send',type:'reject',payload:{}})}catch(e){} startCustomerCallWatch()}
+    break;
+   }}
+  }catch(e){}finally{customerCallWatchBusy=false}
+ },1800);
 }
 
 /* ---------- customer chat window (right-hand side) ---------- */
@@ -893,7 +916,7 @@ function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('ari
   del:async id=>{await C({action:'c_chat_delete',id})},
   file:async a=>(await C({action:'c_chat_file',att:a})).data,
   onData:r=>{const e=$('chag');if(e&&r.agent)e.textContent=r.agent==='KPM Support'?'We usually reply within a few hours':'You are chatting with '+r.agent}});
- chCtl.start()}
+ chCtl.start();startCustomerCallWatch()}
 let nAt=0,nInit=false;
 async function chatBadge(){const d=$('chd');if(!CU||!ctok||isAdm||(d&&d.classList.contains('open')))return;
  try{const j=await post({action:'c_chat_unread',token:ctok});if(j.auth){setCT('');CU=null;renderNav();return}if(!j.ok)return;
