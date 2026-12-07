@@ -878,19 +878,26 @@ function stopCustomerCallWatch(){if(customerCallWatch){clearInterval(customerCal
 function startCustomerCallWatch(){
  stopCustomerCallWatch();
  if(!CU||!ctok||isAdm)return;
- let after=Date.now()-1000;
+ let cursor=0, primed=false, seen=new Set();
  customerCallWatch=setInterval(async()=>{
-  if(customerCallWatchBusy||!CU||!ctok||activeVoiceCall)return;
+  if(customerCallWatchBusy||!CU||!ctok||isAdm||activeVoiceCall)return;
   customerCallWatchBusy=true;
   try{
-   const r=await C({action:'c_call_signal',kind:'poll',after});
-   for(const sig of (r.signals||[])){after=Math.max(after,Number(sig.at)||after);if(sig.type==='offer'){
-    stopCustomerCallWatch();
-    if(confirm('KPM Support is calling. Answer the voice call?')) await startVoiceCall('c','',sig.payload,Math.max(...(r.signals||[]).map(x=>Number(x.at)||0)),r.signals||[]);
-    else {try{await C({action:'c_call_signal',kind:'send',type:'reject',payload:{}})}catch(e){} startCustomerCallWatch()}
-    break;
-   }}
-  }catch(e){}finally{customerCallWatchBusy=false}
+   const r=await C({action:'c_call_signal',kind:'poll',afterRow:cursor});
+   if(!primed){cursor=Number(r.cursor)||cursor;primed=true;return}
+   cursor=Math.max(cursor,Number(r.cursor)||cursor);
+   for(const sig of (r.signals||[])){
+    const key=sig.id||String(sig.row||'')+':'+String(sig.at||'')+':'+sig.type;
+    if(seen.has(key))continue;seen.add(key);
+    if(sig.type==='offer'){
+     stopCustomerCallWatch();
+     if(confirm('KPM Support is calling. Answer the voice call?')) await startVoiceCall('c','',sig.payload,Number(sig.at)||0,r.signals||[]);
+     else {try{await C({action:'c_call_signal',kind:'send',type:'reject',payload:{}})}catch(e){console.warn('KPM call reject failed',e)} startCustomerCallWatch()}
+     break;
+    }
+   }
+  }catch(e){console.error('KPM incoming-call polling failed:',e);if(!window.kpmCallPollWarned){window.kpmCallPollWarned=true;console.warn('Incoming-call listener will retry automatically. Check the deployed Apps Script version and customer session if this repeats.')}}
+  finally{customerCallWatchBusy=false}
  },1800);
 }
 
