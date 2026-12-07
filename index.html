@@ -109,7 +109,7 @@ body.adm #app{max-width:none;padding:0}
 .sr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px}.sr span{flex:1;min-width:0}.sr .bar{flex:2;height:8px;background:#eef2ef;border-radius:99px;overflow:hidden}.sr .bar i{display:block;height:100%;background:var(--ac);border-radius:99px}.sr b{min-width:26px;text-align:right}
 .lnk{background:none;color:var(--ac);padding:0;font-size:13px;font-weight:600;border-radius:6px}
 .tb{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.tb input[type=search]{max-width:320px;padding:10px 14px;border-radius:12px}
-.fch{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 380px;min-width:0}.fc{background:#fff;color:var(--tx);border:1px solid #dfe5e1;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600}.fc span{opacity:.6;font-weight:500}.fc.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fch{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 380px;min-width:0}.flt{background:#fff;color:var(--tx);border:1px solid #dfe5e1;padding:7px 12px;border-radius:99px;font-size:13px;font-weight:600}.flt span{opacity:.6;font-weight:500}.flt.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .tw{overflow-x:auto;padding:6px 12px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);padding:12px 10px;border-bottom:1px solid #e3e8e5;white-space:nowrap}.tbl td{padding:12px 10px;border-bottom:1px solid #eef2ef;vertical-align:top}.tbl tbody tr:last-child td{border-bottom:0}.tbl tbody tr:hover td{background:#fafcfb}
 .tbl select{padding:6px 8px;border-radius:8px;min-width:130px}
@@ -210,6 +210,7 @@ body.adm #chb,body.adm #chd{display:none}
 .chb2{position:relative}
 .ch-ep{position:absolute;left:8px;right:8px;bottom:56px;background:#fff;color:#222;border:1px solid #ddd;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:8;padding:6px}
 .ch-ep[hidden]{display:none}
+.ch-comp[hidden]{display:none}
 .ch-ept{display:flex;gap:2px;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:4px}.ch-ept button{background:none;padding:4px 8px;font-size:18px;border-radius:8px;flex:1}.ch-ept button.on{background:#e8f3ec}
 .ch-epg{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:150px;overflow-y:auto}.ch-epg button{background:none;padding:4px 0;font-size:22px;line-height:1.2;border-radius:8px}.ch-epg button:hover{background:#f1f5f2}
 .cht{background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:34px;height:34px;padding:0;font-size:16px;flex:none}
@@ -224,6 +225,27 @@ body.adm #chb,body.adm #chd{display:none}
 .cth-rose{--c0:#8a1f45;--c1:#c2185b;--c2:#e0447f;--cbg:#fdeef3;--cotb:#f3cfdc;--cmu:#7a4c5c;--cclip:#fbe1ea}
 .cth-dark{--c0:#0e1512;--c1:#1f6b3b;--c2:#2a8f52;--cbg:#101614;--cot:#1e2824;--cotb:#2c3a34;--cott:#eaf2ee;--ccomp:#151d1a;--cmu:#9bb0a5;--cin:#1e2824;--cintx:#eaf2ee;--cclip:#26332d;--cch:#151d1a;--cchtx:#eaf2ee}
 .cth-dark .ch-day{background:#1e2824;color:#9bb0a5}.cth-dark .ch-empty{color:#9bb0a5}
+.npop{position:fixed;top:16px;right:16px;z-index:400;width:min(360px,92vw);background:#fff;color:#222;border:1px solid #dfe5e1;border-left:5px solid var(--ac);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.28);padding:11px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s}
+.npop.show{transform:none;opacity:1;pointer-events:auto}.npop img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.npb{min-width:0;flex:1}.npb b{display:block;font-size:14px}.npb span{display:block;font-size:13px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npop button{background:none;color:#888;padding:2px 6px;flex:none}
+@media(prefers-reduced-motion:reduce){.npop{transition:none}}
+.ofb{position:relative;border-radius:18px;overflow:hidden;margin:14px 0 0;box-shadow:var(--sh)}
+.oft{display:grid}
+.ofs{grid-area:1/1;display:flex;align-items:center;gap:16px;padding:16px 56px 22px 20px;color:#fff;min-height:88px;opacity:0;visibility:hidden;transition:opacity .5s}
+.ofs.on{opacity:1;visibility:visible}
+.of-green{background:linear-gradient(120deg,#0f3d22,#1f6b3b)}.of-gold{background:linear-gradient(120deg,#c27a00,#f5b400);color:#2b1a00}.of-red{background:linear-gradient(120deg,#8f1d14,#d9382b)}.of-blue{background:linear-gradient(120deg,#0a3d62,#1e88e5)}.of-purple{background:linear-gradient(120deg,#3b1f6b,#7e57c2)}
+.ofi{width:84px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:#fff3}
+.oftx{flex:1;min-width:0}.oftx b{display:block;font-size:18px;line-height:1.25}.oftx span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.ofc{background:#fff;color:#222;font-weight:700;padding:9px 16px;border-radius:99px;text-decoration:none;white-space:nowrap;flex:none}.of-gold .ofc{background:#2b1a00;color:#fff}
+.ofx{position:absolute;top:8px;right:10px;background:rgba(0,0,0,.2);color:#fff;border-radius:50%;width:28px;height:28px;padding:0;font-size:13px}
+.ofd{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}.ofd button{width:8px;height:8px;border-radius:99px;padding:0;background:rgba(255,255,255,.55);transition:width .2s}.ofd button.on{background:#fff;width:20px}
+.ofg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}.ofcard{padding:12px}.ofcard .ofc{pointer-events:none}.ofcard .ofs{opacity:1;visibility:visible}
+.ofm{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.osw{display:flex;gap:10px;margin:4px 0 10px}.osw button{width:36px;height:36px;border-radius:50%;padding:0;border:3px solid transparent}.osw button.on{border-color:#111}
+.thh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:12px 0 6px}.tg{display:flex;justify-content:space-between;align-items:center;padding:6px 0;color:#222}.tg.sub{padding-left:14px}
+@media(max-width:560px){.ofs{flex-wrap:wrap;padding:14px 44px 24px 14px;gap:10px}.ofi{width:64px;height:52px}.oftx b{font-size:16px}.ofg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ofs{transition:none}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -252,7 +274,7 @@ function pg(){const ps=S.products.filter(p=>p.visible&&(cat==='All'||p.cat===cat
 function shop(){page='home';const s=S.settings,cats=['All',...new Set(S.products.filter(p=>p.visible).map(p=>p.cat))],oil=S.products.filter(p=>p.visible&&p.cat==='Oil'&&p.price>0).map(p=>p.price),num=(s.whatsapp||'').replace(/\D/g,'');
  if(!cats.includes(cat))cat='All';
  $('brand').textContent=s.name;$('lg').src=src(s.logo);
- app.innerHTML=`<section class="hero"><span class="fc" style="left:6%">🥥</span><span class="fc" style="left:38%;animation-delay:3s">🌴</span><span class="fc" style="left:70%;animation-delay:6s">🥥</span><span class="fc" style="left:92%;animation-delay:1.5s">🌿</span><div><span class="pill">🌴 Farm fresh · Uthangarai, Tamil Nadu</span><h1>Pure coconut products,<br><em>honest prices.</em></h1><p>${esc(s.tagline)}</p><div class="cta"><a class="btn gold" href="#products">Shop now</a><a class="btn ghost" href="${waLink('Hi KPM, I would like to place an order.')}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div><div class="badges"><span>✔ 100% Natural</span><span>✔ No chemicals</span><span>✔ Farmer friendly</span></div></div><div class="hi"><div class="sl">${[s.hero,...(s.gallery||[]),...S.products.slice(4,8).map(p=>p.img)].filter(u=>src(u)).slice(0,6).map((u,i)=>`<img class="${i?'':'on'}" alt="" src="${src(u)}">`).join('')}</div>${oil.length?`<div class="fl">Coconut oil from <b>₹${Math.min(...oil)}</b></div>`:''}</div></section>
+ app.innerHTML=`${bannerH()}<section class="hero"><span class="fc" style="left:6%">🥥</span><span class="fc" style="left:38%;animation-delay:3s">🌴</span><span class="fc" style="left:70%;animation-delay:6s">🥥</span><span class="fc" style="left:92%;animation-delay:1.5s">🌿</span><div><span class="pill">🌴 Farm fresh · Uthangarai, Tamil Nadu</span><h1>Pure coconut products,<br><em>honest prices.</em></h1><p>${esc(s.tagline)}</p><div class="cta"><a class="btn gold" href="#products">Shop now</a><a class="btn ghost" href="${waLink('Hi KPM, I would like to place an order.')}" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div><div class="badges"><span>✔ 100% Natural</span><span>✔ No chemicals</span><span>✔ Farmer friendly</span></div></div><div class="hi"><div class="sl">${[s.hero,...(s.gallery||[]),...S.products.slice(4,8).map(p=>p.img)].filter(u=>src(u)).slice(0,6).map((u,i)=>`<img class="${i?'':'on'}" alt="" src="${src(u)}">`).join('')}</div>${oil.length?`<div class="fl">Coconut oil from <b>₹${Math.min(...oil)}</b></div>`:''}</div></section>
  <div class="strip"><div><span>🥥</span>Fresh coconuts</div><div><span>🫒</span>Pure coconut oil</div><div><span>🌿</span>Premium copra</div><div><span>🚚</span>Courier to your door</div></div>
  <h2 class="sec" id="products">Our products</h2><p class="sub">Premium quality · Honest prices · Trusted KPM</p>
  <div class="chips">${cats.map(c=>`<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid" id="pg"></div>
@@ -263,7 +285,7 @@ function shop(){page='home';const s=S.settings,cats=['All',...new Set(S.products
  <section class="bulk"><h2>Need bulk quantity?</h2><p>Hotels, temples, shops and traders — message us for special rates.</p><a class="btn gold" href="${waLink('Hi KPM, I need bulk quantity. Please share rates.')}" target="_blank" rel="noopener">Ask for bulk rates</a></section>
  ${footerH()}
  `;
- app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;pg()});pg();bar();slides();reveal()}
+ app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;pg()});pg();bar();slides();reveal();bannerInit()}
 $('bo').onclick=()=>{const L=S.products.filter(p=>cart[p.id]);if(!L.length)return;
  if(!CU){loginNeeded();return}
  const D={name:CU?CU.name:'',phone:CU?(CU.phone||''):'',email:CU?CU.email:'',address:''};let pay='';
@@ -340,26 +362,26 @@ function adminForgot(){clearInterval(otm);
 async function pingServer(){const el=$('lps');if(!el)return;if(!API.startsWith('http')){el.className='out';el.textContent='⚠ The Google web app link is missing in index.html (const API).';return}
  const ac=new AbortController(),t3=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'ping=1&t='+Date.now(),{signal:ac.signal}),j=await r.json();if(!$('lps'))return;
-  if(j&&j.v>=9){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
+  if(j&&j.v>=11){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
   else{el.className='out';el.textContent='⚠ Your Google script is an old version. In Apps Script paste the newest Code.gs, then Deploy → Manage deployments → Edit → New version → Deploy.'}}
  catch(e){const el2=$('lps');if(el2){el2.className='out';el2.textContent='⚠ Cannot reach your Google script. Check the link in index.html, set access to “Anyone”, and re-deploy as a new version.'}}finally{clearTimeout(t3)}}
 function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);clearInterval(chpoll);if(achCtl){achCtl.stop();achCtl=null}login()}
 
-const NAV=[['dash','📊','Dashboard',''],['orders','🧾','Orders','orders'],['products','📦','Products','products'],['customers','👥','Customers','customers'],['reviews','⭐','Reviews','reviews'],['chat','💬','Chat','chat'],['settings','⚙️','Settings','settings'],['admins','🛡️','Admin users','super'],['profile','👤','My profile','']];
+const NAV=[['dash','📊','Dashboard',''],['orders','🧾','Orders','orders'],['products','📦','Products','products'],['customers','👥','Customers','customers'],['offers','🎁','Offers','offers'],['reviews','⭐','Reviews','reviews'],['chat','💬','Chat','chat'],['settings','⚙️','Settings','settings'],['admins','🛡️','Admin users','super'],['profile','👤','My profile','']];
 const can=(p,lv)=>{if(!p)return true;if(!PROF)return false;if(p==='super')return PROF.role==='super';if(PROF.role==='super')return true;const v=PROF.perms[p];return v==='full'||(lv!=='full'&&v==='view')};
 const roBadge=s=>can(s,'full')?'':'<span class="bd2 mute">👁 View only</span>';
 const lvTxt=v=>v==='full'?'Full access':v==='view'?'View only':'No access';
 const permBadges=m=>Object.keys(m||{}).length?Object.keys(PL).filter(k=>m[k]).map(k=>badge(PL[k]+': '+(m[k]==='full'?'Full':'View'),m[k]==='full'?'info':'mute')).join(' '):'<span class="mu">No access yet</span>';
 let UNR=0,CHL=null,chpoll=null,achCtl=null,achConv='',acq='';
-function setBadge(n){UNR=n;const e=$('nbc');if(e){e.textContent=n>9?'9+':n;e.hidden=!n}}
-function startChatBadge(){clearInterval(chpoll);if(!can('chat'))return;const f=async()=>{if(!isAdm||!tok||document.hidden||cur==='chat')return;try{const j=await A({action:'chat_list'});CHL=j;setBadge(j.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}};f();chpoll=setInterval(f,30000)}
+function setBadge(n){UNR=n;const e=$('nbc');if(e){e.textContent=n>9?'9+':n;e.hidden=!n}setTabBadge(n)}
+function startChatBadge(){clearInterval(chpoll);if(!can('chat'))return;const f=async()=>{if(!isAdm||!tok||cur==='chat')return;try{const j=await A({action:'chat_list'});CHL=j;detectNew(j);setBadge(j.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}};f();chpoll=setInterval(f,15000)}
 function shell(active,title,body,actions){document.body.classList.add('adm');
- app.innerHTML=`<div class="ad"><aside class="sb"><div class="sbl">${src(S.settings.logo)?`<img alt="" src="${src(S.settings.logo)}">`:''}<div><b>${esc(S.settings.name)}</b><small>${PROF&&PROF.role==='super'?'Super Admin':'Admin Portal'}</small></div></div><nav>${NAV.filter(n=>can(n[3])).map(n=>`<button class="sbi${active===n[0]?' on':''}" data-go="${n[0]}"><i>${n[1]}</i><span>${n[2]}</span>${n[0]==='chat'?`<b class="nb" id="nbc"${UNR?'':' hidden'}>${UNR>9?'9+':UNR}</b>`:''}</button>`).join('')}</nav><div class="sbf"><a class="sbi" href="#"><i>↩</i><span>Website</span></a><button class="sbi" id="adlo"><i>⏻</i><span>Logout</span></button></div></aside><section class="am"><div class="at"><h1>${title}</h1><div class="atr">${actions||''}<button class="chipu" data-go="profile">${avatar(PROF&&PROF.photo,PROF&&PROF.name)}<span class="un">${esc(PROF?PROF.name:'Admin')}</span></button></div></div><main class="ab" id="abody">${body}</main></section></div>`;
- app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>adGo(b.dataset.go));$('adlo').onclick=logout;scrollTo(0,0)}
-async function adGo(p){cur=p;clearInterval(otm);if(achCtl){achCtl.stop();achCtl=null}document.body.classList.add('adm');
+ app.innerHTML=`<div class="ad"><aside class="sb"><div class="sbl">${src(S.settings.logo)?`<img alt="" src="${src(S.settings.logo)}">`:''}<div><b>${esc(S.settings.name)}</b><small>${PROF&&PROF.role==='super'?'Super Admin':'Admin Portal'}</small></div></div><nav>${NAV.filter(n=>can(n[3])).map(n=>`<button class="sbi${active===n[0]?' on':''}" data-go="${n[0]}"><i>${n[1]}</i><span>${n[2]}</span>${n[0]==='chat'?`<b class="nb" id="nbc"${UNR?'':' hidden'}>${UNR>9?'9+':UNR}</b>`:''}</button>`).join('')}</nav><div class="sbf"><a class="sbi" href="#"><i>↩</i><span>Website</span></a><button class="sbi" id="adlo"><i>⏻</i><span>Logout</span></button></div></aside><section class="am"><div class="at"><h1>${title}</h1><div class="atr">${actions||''}<button class="g bell" id="abell" aria-label="Notification settings" title="Notifications">🔔</button><button class="chipu" data-go="profile">${avatar(PROF&&PROF.photo,PROF&&PROF.name)}<span class="un">${esc(PROF?PROF.name:'Admin')}</span></button></div></div><main class="ab" id="abody">${body}</main></section></div>`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>adGo(b.dataset.go));$('adlo').onclick=logout;$('abell').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};bellIcons();scrollTo(0,0)}
+async function adGo(p){if(p==='chat')askNotif();cur=p;clearInterval(otm);if(achCtl){achCtl.stop();achCtl=null}document.body.classList.add('adm');
  if(!PROF){try{await loadProfile();startChatBadge()}catch(e){if(!quiet(e))return}}
  const nv=NAV.find(n=>n[0]===p);if(nv&&!can(nv[3])){p='dash';cur='dash'}
- ({dash:dashView,orders:ordersView,products:productsView,customers:customersView,reviews:reviewsView,chat:chatPage,settings:settingsView,admins:adminsView,profile:profileView}[p]||dashView)()}
+ ({dash:dashView,orders:ordersView,products:productsView,customers:customersView,reviews:reviewsView,offers:offersView,chat:chatPage,settings:settingsView,admins:adminsView,profile:profileView}[p]||dashView)()}
 
 /* ----- dashboard ----- */
 const kpi=(ic,l,v,sub,cl)=>`<div class="kp"><div class="ki ${cl}">${ic}</div><div><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${sub}</div></div></div>`;
@@ -388,7 +410,7 @@ async function ordersView(){shell('orders','Orders',skel(),roBadge('orders')+'<b
  $('orf').onclick=e=>act(e.currentTarget,async()=>{await loadOrders();drawOrders()},'Orders refreshed');
  otm=setInterval(async()=>{if(!isAdm||cur!=='orders'||!$('ot')){clearInterval(otm);return}if(document.activeElement&&/SELECT|INPUT/.test(document.activeElement.tagName))return;try{await loadOrders();drawOrders()}catch(e){}},60000)}
 function drawOrders(){const cnt=s=>s==='All'?OR.length:OR.filter(o=>o.status===s).length;
- setBody(`<div class="tb"><input type="search" id="osr" placeholder="Search order, name, phone, email…"><div class="fch">${['All',...OST].map(s=>`<button class="fc${ofl===s?' on':''}" data-f="${s}">${s} <span>${cnt(s)}</span></button>`).join('')}</div></div><div class="pn tw" id="ot"></div>`);
+ setBody(`<div class="tb"><input type="search" id="osr" placeholder="Search order, name, phone, email…"><div class="fch">${['All',...OST].map(s=>`<button class="flt${ofl===s?' on':''}" data-f="${s}">${s} <span>${cnt(s)}</span></button>`).join('')}</div></div><div class="pn tw" id="ot"></div>`);
  $('osr').value=oq;$('osr').oninput=()=>{oq=$('osr').value;fillOrders()};
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ofl=b.dataset.f;drawOrders()});
  $('ot').onchange=onOrdChange;$('ot').onclick=e=>{const b=e.target.closest('[data-inv]');if(b){dlInv(b,{action:'invoice',token:tok,id:b.dataset.inv});return}const k=e.target.closest('[data-trk]');if(k)trackModal(k.dataset.trk)};
@@ -466,13 +488,43 @@ async function cusModal(email){$('cb').innerHTML='<p class="mu">Loading…</p>';
  $('ced').onclick=e=>{if(confirm('Delete '+c.name+' ('+email+')? Their account, saved UPI IDs and cards will be removed. Past orders stay in the Orders sheet.'))act(e.currentTarget,async()=>{const j=await A({action:'customer_delete',email});CUS=j.customers;fillCus();$('co').style.display='none'},'Customer deleted')};
  if(!can('customers','full')){['ces','cer','ced'].forEach(i=>{const x=$(i);if(x)x.remove()});$('cen').disabled=true;$('cep').disabled=true}}
 
+/* ----- offers & banners (admin) ----- */
+let OFS=[];
+const ofState=o=>{const td=new Date().toISOString().slice(0,10);if(!o.active)return['Off','mute'];if(o.start&&o.start>td)return['Scheduled','info'];if(o.end&&o.end<td)return['Expired','bad'];return['Live','ok']};
+async function offersView(){shell('offers','Offers & banners',skel(),roBadge('offers')+(can('offers','full')?'<button id="addo">＋ Add offer</button>':''));
+ try{OFS=(await A({action:'offers'})).offers}catch(e){if(quiet(e))setBody(errH(e));return}
+ if($('addo'))$('addo').onclick=()=>offerForm();drawOffers()}
+function drawOffers(){const rw=can('offers','full');
+ setBody(`<p class="mu" style="margin-top:0">Offers appear as a banner at the top of your website's home page. Visitors can close it, and it rotates when you have more than one live offer.</p>${OFS.length?`<div class="ofg">${OFS.map(o=>{const st=ofState(o);return `<div class="pn ofcard"><div class="ofb" style="margin:0;box-shadow:none"><div class="oft">${offerSlide(o,0)}</div></div><div class="ofm"><div>${badge(st[0],st[1])} <span class="mu">${o.start||o.end?esc((o.start||'…')+' → '+(o.end||'…')):'No dates (always on)'}</span></div>${rw?`<div class="acts" style="margin:0"><button class="g" data-oe="${esc(o.id)}">Edit</button><button class="g" data-ot="${esc(o.id)}">${o.active?'Turn off':'Turn on'}</button><button class="d" data-od="${esc(o.id)}">Remove</button></div>`:''}</div></div>`}).join('')}</div>`:'<div class="empty">No offers yet. Tap “Add offer” to create your first banner.</div>'}`);
+ $('abody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=id=>OFS.find(o=>o.id===id);
+  if(b.dataset.oe)offerForm(f(b.dataset.oe));
+  else if(b.dataset.ot){const o=f(b.dataset.ot);act(b,async()=>{OFS=(await A(Object.assign({},o,{action:'offer_save',active:!o.active}))).offers;drawOffers()},o.active?'Offer turned off':'Offer turned on')}
+  else if(b.dataset.od){const o=f(b.dataset.od);if(confirm('Remove the offer "'+o.title+'" from the website?'))act(b,async()=>{OFS=(await A({action:'offer_delete',id:o.id})).offers;drawOffers()},'Offer removed')}}}
+function offerForm(o){const n=!o;o=o||{title:'',text:'',cta:'Shop now',link:'#products',style:'green',image:'',active:true,start:'',end:''};let img=o.image||'',style=o.style;
+ $('cb').innerHTML=`<h2 style="margin-top:0">${n?'Add offer':'Edit offer'}</h2><div id="ofp" class="ofb" style="margin:0 0 12px"><div class="oft"></div></div>
+ <label for="otl">Offer title</label><input id="otl" value="${esc(o.title)}" maxlength="80" placeholder="e.g. Diwali Special – 10% off coconut oil"><label for="otx">Message (optional)</label><input id="otx" value="${esc(o.text)}" maxlength="200" placeholder="e.g. Valid on all 1 L bottles">
+ <div class="row"><div><label for="oct">Button text</label><input id="oct" value="${esc(o.cta)}" maxlength="30"></div><div><label for="olk">Button link</label><input id="olk" value="${esc(o.link)}" maxlength="300" placeholder="#products or https://…"></div></div>
+ <label>Colour</label><div class="osw">${[['green','Green'],['gold','Gold'],['red','Red'],['blue','Blue'],['purple','Purple']].map(x=>`<button type="button" data-s="${x[0]}" class="of-${x[0]}${style===x[0]?' on':''}" aria-label="${x[1]}" title="${x[1]}"></button>`).join('')}</div>
+ <label for="oim">Picture (optional)</label><div style="display:flex;gap:10px;align-items:center"><input id="oim" type="file" accept="image/*"><button type="button" class="g" id="oim0"${img?'':' hidden'}>Remove picture</button></div>
+ <div class="row"><div><label for="ost">Start date (optional)</label><input id="ost" type="date" value="${esc(o.start)}"></div><div><label for="oen">End date (optional)</label><input id="oen" type="date" value="${esc(o.end)}"></div></div>
+ <label class="pk"><input type="checkbox" id="oac" style="width:auto"${o.active?' checked':''}> Show this offer on the website</label>
+ <div class="acts"><button id="osv" style="width:100%">Save offer</button><button class="g" id="oxx" style="width:100%">Cancel</button></div><p class="out" id="ofm"></p>`;
+ const prev=()=>{$('ofp').querySelector('.oft').innerHTML=offerSlide({title:$('otl').value||'Your offer title',text:$('otx').value,cta:$('oct').value,link:$('olk').value||'#',style,image:img},0).replace('class="ofs','class="ofs on').replace('ofs on on','ofs on')};prev();
+ ['otl','otx','oct','olk'].forEach(i=>$(i).oninput=prev);
+ $('cb').querySelectorAll('.osw button').forEach(b=>b.onclick=()=>{style=b.dataset.s;$('cb').querySelectorAll('.osw button').forEach(x=>x.classList.toggle('on',x===b));prev()});
+ $('oim').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('ofm').textContent='';try{img=await shrink(await readF(f),600,45000);$('oim0').hidden=false;prev()}catch(x){$('ofm').textContent=x.message}};
+ $('oim0').onclick=()=>{img='';$('oim').value='';$('oim0').hidden=true;prev()};
+ $('oxx').onclick=()=>$('co').style.display='none';
+ $('osv').onclick=e=>act(e.currentTarget,async()=>{try{OFS=(await A({action:'offer_save',id:o.id,title:$('otl').value,text:$('otx').value,cta:$('oct').value,link:$('olk').value,style,image:img,start:$('ost').value,end:$('oen').value,active:$('oac').checked})).offers}catch(x){if(quiet(x))$('ofm').textContent=emsg(x);throw x}$('co').style.display='none';drawOffers()},n?'Offer added':'Offer saved');
+ $('co').style.display='flex'}
+
 /* ----- reviews monitor ----- */
 let RV=[],rfs='All',rfr='All',rvq='';
 async function reviewsView(){shell('reviews','Product reviews',skel(),roBadge('reviews'));
  try{RV=(await A({action:'reviews'})).reviews}catch(e){if(quiet(e))setBody(errH(e));return}
  drawReviews()}
 function drawReviews(){const vis=RV.filter(r=>r.status!=='Hidden'),avg=vis.length?(vis.reduce((a,r)=>a+r.rating,0)/vis.length).toFixed(1):'–';
- setBody(`<div class="kg">${kpi('⭐','Average rating',avg,vis.length+' visible reviews','g2')}${kpi('📝','Total reviews',RV.length,RV.filter(r=>r.rating<=2).length+' low (1–2 ★)','g3')}${kpi('🙈','Hidden',RV.filter(r=>r.status==='Hidden').length,'not counted in ratings','g4')}</div><div class="tb" style="margin-top:16px"><input type="search" id="rvs" placeholder="Search product, customer, text…"><select id="rvr" style="max-width:120px"><option value="All">All ratings</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><div class="fch">${['All','Visible','Hidden'].map(s=>`<button class="fc${rfs===s?' on':''}" data-f="${s}">${s}</button>`).join('')}</div></div><div class="pn tw" id="rvt"></div>`);
+ setBody(`<div class="kg">${kpi('⭐','Average rating',avg,vis.length+' visible reviews','g2')}${kpi('📝','Total reviews',RV.length,RV.filter(r=>r.rating<=2).length+' low (1–2 ★)','g3')}${kpi('🙈','Hidden',RV.filter(r=>r.status==='Hidden').length,'not counted in ratings','g4')}</div><div class="tb" style="margin-top:16px"><input type="search" id="rvs" placeholder="Search product, customer, text…"><select id="rvr" style="max-width:120px"><option value="All">All ratings</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select><div class="fch">${['All','Visible','Hidden'].map(s=>`<button class="flt${rfs===s?' on':''}" data-f="${s}">${s}</button>`).join('')}</div></div><div class="pn tw" id="rvt"></div>`);
  $('rvs').value=rvq;$('rvr').value=rfr;$('rvs').oninput=()=>{rvq=$('rvs').value;fillReviews()};$('rvr').onchange=()=>{rfr=$('rvr').value;fillReviews()};
  app.querySelectorAll('#abody [data-f]').forEach(b=>b.onclick=()=>{rfs=b.dataset.f;drawReviews()});
  $('rvt').onclick=onRevClick;fillReviews()}
@@ -489,20 +541,21 @@ async function chatPage(){shell('chat','Chat',skel(),roBadge('chat'));
  $('acq').value=acq;$('acq').oninput=()=>{acq=$('acq').value;drawConvs()};
  $('acli').onclick=e=>{const b=e.target.closest('[data-c]');if(b)openConv(b.dataset.c)};
  drawConvs();setBadge(CHL.convs.reduce((a,c)=>a+c.unread,0));
- otm=setInterval(async()=>{if(cur!=='chat'||!$('acli')){clearInterval(otm);return}if(document.hidden)return;try{CHL=await A({action:'chat_list'});if(achConv){const c=CHL.convs.find(x=>x.conv===achConv);if(c&&document.querySelector('#acr .ach-h'))c.unread=0}drawConvs();setBadge(CHL.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}},10000);
+ otm=setInterval(async()=>{if(cur!=='chat'||!$('acli')){clearInterval(otm);return}if(document.hidden)return;try{CHL=await A({action:'chat_list'});detectNew(CHL);if(achConv){const c=CHL.convs.find(x=>x.conv===achConv);if(c&&document.querySelector('#acr .ach-h'))c.unread=0}drawConvs();setBadge(CHL.convs.reduce((a,c)=>a+c.unread,0))}catch(e){}},10000);
  if(achConv&&CHL.convs.some(c=>c.conv===achConv))openConv(achConv)}
 function drawConvs(){const q=acq.trim().toLowerCase(),list=CHL.convs.filter(c=>!q||c.name.toLowerCase().includes(q));
  $('acli').innerHTML=list.map(c=>`<button class="aci${c.conv===achConv?' on':''}" data-c="${esc(c.conv)}">${avatar('',c.name)}<div class="aco"><b>${esc(c.name)}</b><span>${c.lastSender==='a'?'You: ':''}${esc(c.lastText)}</span><small>${c.assignedName?'👤 '+esc(c.assignedName):'Unassigned'} · ${esc(dayL(c.lastAt)==='Today'?hm(c.lastAt):dayL(c.lastAt))}</small></div>${c.unread?`<b class="nb">${c.unread}</b>`:''}</button>`).join('')||'<div class="empty">No conversations.</div>'}
 function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
  const c=CHL.convs.find(x=>x.conv===conv)||{name:'Customer',assigned:''};c.unread=0;drawConvs();setBadge(CHL.convs.reduce((a,x)=>a+x.unread,0));
  $('ach').classList.add('show');
- $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" aria-label="Change chat theme" title="Chat theme">🎨</button></div><div id="acm" class="acm"></div>`;
- applyTheme($('ach'),getTheme('kpm_cth_a'));themePicker($('acr').querySelector('.cht'),$('ach'),'kpm_cth_a');
+ $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" id="chs2" aria-label="Chat settings" title="Chat settings">⚙️</button></div><div id="acm" class="acm"></div>`;
+ applyTheme($('ach'),getTheme('kpm_cth_a'));$('chs2').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};
  if(!can('chat','full'))$('asg').disabled=true;
  $('acr').querySelector('.ach-back').onclick=()=>{achConv='';if(achCtl){achCtl.stop();achCtl=null}$('ach').classList.remove('show');drawConvs()};
  $('asg').onchange=async e=>{const s=e.currentTarget;s.disabled=true;try{await A({action:'chat_assign',conv,adminId:s.value});const x=CHL.convs.find(y=>y.conv===conv);if(x){x.assigned=s.value;const ag=CHL.agents.find(a=>a.id===s.value);x.assignedName=ag?ag.name:''}drawConvs();toast(s.value?'Chat assigned':'Chat unassigned')}catch(x){if(quiet(x))toast(emsg(x),true)}s.disabled=false};
  achCtl=chatUI($('acm'),{empty:'No messages yet.',readonly:!can('chat','full'),av:m=>avatar('',m.name),
-  get:after=>A({action:'chat_get',conv,after,open:1}),
+  get:(after,open)=>A({action:'chat_get',conv,after,open:open?1:0}),
+  onNew:l=>{ping();if(document.hidden){const m=l[l.length-1];desk('New message from '+m.name,m.text||'📎 Image',()=>{});bumpTab(l.length)}},
   send:async(t,a)=>{const j=await A({action:'chat_send',conv,text:t,att:a});const s=$('asg');if(s&&j.assigned)s.value=j.assigned;return j.message},
   edit:async(id,t)=>{await A({action:'chat_edit',id,text:t})},
   del:async id=>{await A({action:'chat_delete',id})},
@@ -511,7 +564,7 @@ function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
  achCtl.start()}
 
 /* ----- admin users & access (super admin) ----- */
-let ADM=[];const PL={orders:'Orders & invoices',products:'Products',customers:'Customers',reviews:'Reviews',chat:'Chat',settings:'Settings'};
+let ADM=[];const PL={orders:'Orders & invoices',products:'Products',customers:'Customers',reviews:'Reviews',chat:'Chat',offers:'Offers & banners',settings:'Settings'};
 async function adminsView(){shell('admins','Admin users',skel(),'<button id="adda">＋ Add admin</button>');
  try{ADM=(await A({action:'admins'})).admins}catch(e){if(quiet(e))setBody(errH(e));return}
  $('adda').onclick=()=>adminForm();drawAdmins()}
@@ -521,7 +574,7 @@ function drawAdmins(){
   if(b.dataset.ae)adminForm(f(b.dataset.ae));
   else if(b.dataset.ap)pwModal(f(b.dataset.ap));
   else if(b.dataset.ad){const a=f(b.dataset.ad);if(confirm('Delete admin '+a.name+'? They will no longer be able to sign in.'))act(b,async()=>{ADM=(await A({action:'admin_delete',id:a.id})).admins;drawAdmins()},'Admin deleted')}}}
-const TPL={'Support agent':{chat:'full',orders:'view',customers:'view',reviews:'view'},'Order manager':{orders:'full',customers:'view',products:'view'},'Product manager':{products:'full',reviews:'full',orders:'view'},'Read-only':{orders:'view',products:'view',customers:'view',reviews:'view',chat:'view',settings:'view'}};
+const TPL={'Support agent':{chat:'full',orders:'view',customers:'view',reviews:'view'},'Order manager':{orders:'full',customers:'view',products:'view'},'Product manager':{products:'full',reviews:'full',offers:'full',orders:'view'},'Read-only':{orders:'view',products:'view',customers:'view',reviews:'view',chat:'view',settings:'view'}};
 function adminForm(a){const n=!a,isRoot=!!a&&a.id==='root',self=!!a&&!!PROF&&a.id===PROF.id;a=a||{name:'',email:'',phone:'',role:'admin',perms:{},active:true};
  $('cb').innerHTML=`<h2 style="margin-top:0">${n?'Add admin user':'Edit admin user'}</h2><label for="an">Full name</label><input id="an" value="${esc(a.name)}" maxlength="80"><div class="row"><div><label for="ae2">Email (used to sign in)</label><input id="ae2" type="email" value="${esc(a.email)}"${n?'':' readonly'}></div><div><label for="ap2">Phone</label><input id="ap2" type="tel" value="${esc(a.phone)}" maxlength="20"></div></div>${n?'<label for="apw">Initial password (at least 8 characters)</label><input id="apw" type="password" autocomplete="new-password"><p class="mu" style="font-size:12px;margin:4px 0 0">Share it with them securely. They can change it later from My profile, or use Forgot password.</p>':''}
  <label for="arl">Role</label><select id="arl"${isRoot?' disabled':''}><option value="admin"${a.role==='admin'?' selected':''}>Admin (custom access)</option><option value="super"${a.role==='super'?' selected':''}>Super admin (full access to everything)</option></select>
@@ -689,7 +742,7 @@ function lightbox(u){$('cb').innerHTML=`<img alt="Attachment" src="${esc(u)}" st
 const ICO_CLIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
 const ICO_SEND='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2.5 20.5l19-8.5-19-8.5v6.6l13 1.9-13 1.9z"/></svg>';
 function chatUI(mount,cfg){
- const st={msgs:[],after:0,att:'',edit:'',timer:null,busy:false};
+ const st={msgs:[],after:0,att:'',edit:'',timer:null,busy:false,fresh:[],loaded:false};
  mount.innerHTML=`<div class="chb2"><div class="ch-msgs" role="log" aria-live="polite"></div><div class="ch-att" hidden></div><p class="ch-err" hidden></p><div class="ch-ep" hidden></div><div class="ch-comp"><button type="button" class="ch-emo" aria-label="Add emoji" title="Add emoji">😊</button><button type="button" class="ch-clip" aria-label="Attach an image" title="Attach an image">${ICO_CLIP}</button><input type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" placeholder="Type a message…" aria-label="Message"></textarea><button type="button" class="ch-send" aria-label="Send">${ICO_SEND}</button></div></div>`;
  const q=s=>mount.querySelector(s),box=q('.ch-msgs'),ta=q('textarea'),fi=q('input[type=file]'),attb=q('.ch-att'),err=q('.ch-err'),sb=q('.ch-send'),clip=q('.ch-clip');
  const showErr=m=>{err.textContent=m||'';err.hidden=!m};
@@ -706,8 +759,8 @@ function chatUI(mount,cfg){
   box.innerHTML=h||`<div class="ch-empty">${logoSrc?`<img alt="" src="${logoSrc}">`:''}<p>${esc(cfg.empty||'No messages yet.')}</p></div>`;
   box.querySelectorAll('img[data-att]').forEach(im=>{const k=im.dataset.att;if(fileCache[k]){im.src=fileCache[k];return}cfg.file(k).then(d=>{fileCache[k]=d;im.src=d}).catch(()=>{im.alt='Image unavailable'})});
   if(stick)box.scrollTop=box.scrollHeight}
- function merge(list){let ch=false;list.forEach(m=>{const i=st.msgs.findIndex(x=>x.id===m.id);if(i<0){st.msgs.push(m);ch=true}else if(st.msgs[i].upd!==m.upd||st.msgs[i].deleted!==m.deleted){st.msgs[i]=m;ch=true}st.after=Math.max(st.after,m.upd||0)});st.msgs.sort((a,b)=>a.at-b.at);return ch}
- async function poll(first){if(document.hidden&&!first)return;if(st.edit&&!first)return;try{const r=await cfg.get(st.after);if(cfg.onData)cfg.onData(r);const wasNear=near(),ch=merge(r.messages||[]);if(ch||first)draw(first||wasNear)}catch(e){if(first&&quiet(e))box.innerHTML=`<div class="empty out">${esc(emsg(e))}</div>`}}
+ function merge(list){let ch=false;list.forEach(m=>{const i=st.msgs.findIndex(x=>x.id===m.id);if(i<0){st.msgs.push(m);ch=true;if(!m.mine&&!m.deleted)st.fresh.push(m)}else if(st.msgs[i].upd!==m.upd||st.msgs[i].deleted!==m.deleted){st.msgs[i]=m;ch=true}st.after=Math.max(st.after,m.upd||0)});st.msgs.sort((a,b)=>a.at-b.at);return ch}
+ async function poll(first){if(st.edit&&!first)return;try{const r=await cfg.get(st.after,!document.hidden);if(cfg.onData)cfg.onData(r);const wasNear=near(),ch=merge(r.messages||[]);if(st.loaded&&st.fresh.length&&cfg.onNew)cfg.onNew(st.fresh.slice());st.fresh=[];st.loaded=true;if(ch||first)draw(first||wasNear)}catch(e){if(first&&quiet(e))box.innerHTML=`<div class="empty out">${esc(emsg(e))}</div>`}}
  function setAtt(d){st.att=d||'';attb.hidden=!d;attb.innerHTML=d?`<img alt="" src="${esc(d)}"><span>Image attached</span><button type="button" aria-label="Remove attachment">✕</button>`:'';if(d)attb.querySelector('button').onclick=()=>setAtt('')}
  const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'};
  async function send(){const text=ta.value.trim();if((!text&&!st.att)||st.busy)return;st.busy=true;sb.disabled=true;showErr('');
@@ -730,38 +783,90 @@ function chatUI(mount,cfg){
   else if(bt.dataset.a==='del'){box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);if(!confirm('Delete this message?'))return;try{await cfg.del(id);m.deleted=true;m.text='';m.att='';m.upd=Date.now();draw(false)}catch(x){if(quiet(x))showErr(emsg(x))}}};
  const outside=e=>{if(!e.target.closest('.ch-menu,.ch-dots,.ch-pop'))box.querySelectorAll('.ch-pop').forEach(x=>x.hidden=true);if(!e.target.closest('.ch-ep,.ch-emo'))ep.hidden=true};
  document.addEventListener('click',outside);
- return{start(){poll(true);st.timer=setInterval(()=>poll(false),6000)},stop(){clearInterval(st.timer);document.removeEventListener('click',outside)},focus(){ta.focus()}}}
+ const vis=()=>{if(!document.hidden)poll(false)};document.addEventListener('visibilitychange',vis);
+ return{start(){poll(true);st.timer=setInterval(()=>poll(false),6000)},stop(){clearInterval(st.timer);document.removeEventListener('click',outside);document.removeEventListener('visibilitychange',vis)},focus(){ta.focus()}}}
+
+/* ---------- offer banner (home page) ---------- */
+let OFR=[],ofTm=null;
+const bannerDismissed=()=>{try{return sessionStorage.getItem('kpm_ofb')==='1'}catch(e){return false}};
+function offerSlide(o,i){const ext=/^https:/.test(o.link||'');return `<div class="ofs of-${esc(o.style)}${i?'':' on'}" role="group" aria-roledescription="slide" aria-label="Offer ${i+1}">${src(o.image)?`<img class="ofi" alt="" src="${src(o.image)}">`:''}<div class="oftx"><b>${esc(o.title)}</b>${o.text?`<span>${esc(o.text)}</span>`:''}</div>${o.cta&&o.link?`<a class="ofc" href="${esc(o.link)}"${ext?' target="_blank" rel="noopener"':''}>${esc(o.cta)}</a>`:''}</div>`}
+function bannerH(){if(!OFR.length||bannerDismissed())return'';return `<section class="ofb" id="ofb" aria-roledescription="carousel" aria-label="Special offers"><div class="oft">${OFR.map(offerSlide).join('')}</div>${OFR.length>1?`<div class="ofd">${OFR.map((_,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="Show offer ${i+1}"></button>`).join('')}</div>`:''}<button type="button" class="ofx" aria-label="Close offers">✕</button></section>`}
+function bannerInit(){clearInterval(ofTm);const b=$('ofb');if(!b)return;const sl=[...b.querySelectorAll('.ofs')],dots=[...b.querySelectorAll('.ofd button')];let i=0;
+ const show=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===i));dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+ dots.forEach(d=>d.onclick=()=>show(+d.dataset.i));
+ b.querySelector('.ofx').onclick=()=>{try{sessionStorage.setItem('kpm_ofb','1')}catch(e){}b.remove();clearInterval(ofTm)};
+ if(sl.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>{ofTm=setInterval(()=>{if(!$('ofb')){clearInterval(ofTm);return}show(i+1)},5000)};go();b.onmouseenter=()=>clearInterval(ofTm);b.onmouseleave=()=>{clearInterval(ofTm);go()}}}
+
+/* ---------- chat notifications (pop-up, sound, tab title, browser pop-ups) ---------- */
+const NT={on:true,sound:true,desk:true,asked:false},BASE_TITLE=document.title;
+try{Object.assign(NT,JSON.parse(localStorage.getItem('kpm_nt')||'{}'))}catch(e){}
+const saveNT=()=>{try{localStorage.setItem('kpm_nt',JSON.stringify(NT))}catch(e){}};
+let actx=null,tabN=0;
+document.addEventListener('click',()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}},{once:true});
+function ping(){if(!NT.on||!NT.sound)return;try{if(!actx)return;const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1175,t+.12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.5)}catch(e){}}
+function setTabBadge(n){document.title=(NT.on&&n>0?'('+(n>9?'9+':n)+') ':'')+BASE_TITLE}
+function bumpTab(n){tabN+=n;setTabBadge(tabN)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tabN=0;if(!UNR_C)setTabBadge(0)}});
+let UNR_C=0;
+function desk(title,body,onClick){if(!NT.on||!NT.desk||!('Notification' in window)||Notification.permission!=='granted'||!document.hidden)return;
+ try{const n=new Notification(title,{body,icon:src(S.settings.logo)||undefined,tag:'kpm-chat'});n.onclick=()=>{window.focus();if(onClick)onClick();n.close()}}catch(e){}}
+function showPop(title,body,onClick){let p=$('npop');if(!p){p=document.createElement('div');p.id='npop';p.className='npop';p.setAttribute('role','status');document.body.appendChild(p)}
+ p.innerHTML=`${src(S.settings.logo)?`<img alt="" src="${src(S.settings.logo)}">`:''}<div class="npb"><b>${esc(title)}</b><span>${esc(body)}</span></div><button type="button" aria-label="Dismiss">✕</button>`;
+ p.classList.add('show');p.onclick=e=>{p.classList.remove('show');if(!e.target.closest('button')&&onClick)onClick()};clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('show'),7000)}
+function notify(title,body,onClick){if(!NT.on)return;ping();showPop(title,body,onClick);desk(title,body,onClick)}
+function chatSettings(btn,getTarget,key){const old=document.querySelector('.thp');if(old){old.remove();return}
+ const r=btn.getBoundingClientRect(),p=document.createElement('div'),sup='Notification' in window,cur=getTheme(key),perm=sup?Notification.permission:'denied';
+ p.className='thp';p.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-430))+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';p.style.width='270px';p.setAttribute('role','dialog');p.setAttribute('aria-label','Chat settings');
+ p.innerHTML=`<b>Chat settings</b><div class="thh">Theme</div><div class="sw">${THEMES.map(x=>`<button type="button" data-t="${x[0]}" class="${x[0]===cur?'on':''}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div><div class="thh">Notifications</div>
+ <label class="tg"><span>🔔 Enable notifications</span><input type="checkbox" id="nmaster" style="width:auto"${NT.on?' checked':''}></label>
+ <label class="tg sub"><span>🔊 Sound</span><input type="checkbox" id="nsd" style="width:auto"${NT.sound?' checked':''}${NT.on?'':' disabled'}></label>
+ <label class="tg sub"><span>🖥️ Browser pop-ups</span><input type="checkbox" id="ndk" style="width:auto"${NT.desk&&perm==='granted'?' checked':''}${NT.on&&sup&&perm!=='denied'?'':' disabled'}></label>
+ <p class="mu" id="nnote" style="font-size:11px;margin:6px 0 0">${perm==='denied'?'Browser pop-ups are blocked in your browser settings.':sup?'Pop-ups appear when this tab is in the background, and work while the website is open.':'Your browser does not support pop-ups.'}</p>`;
+ document.body.appendChild(p);
+ const q=s=>p.querySelector(s),sync=()=>{q('#nsd').disabled=!NT.on;q('#ndk').disabled=!NT.on||!sup||Notification.permission==='denied';saveNT();bellIcons()};
+ p.onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;try{localStorage.setItem(key,b.dataset.t)}catch(z){}applyTheme(getTarget(),b.dataset.t);p.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b))};
+ q('#nmaster').onchange=async e=>{NT.on=e.target.checked;if(NT.on){NT.sound=q('#nsd').checked;if(NT.desk)await askNotif(true);q('#ndk').checked=!!(NT.desk&&sup&&Notification.permission==='granted')}else setTabBadge(0);sync()};
+ q('#nsd').onchange=e=>{NT.sound=e.target.checked;sync();if(NT.sound)ping()};
+ q('#ndk').onchange=async e=>{if(e.target.checked){NT.desk=true;const ok=await askNotif(true);if(!ok){NT.desk=false;e.target.checked=false;q('#nnote').textContent=Notification.permission==='denied'?'Browser pop-ups are blocked in your browser settings.':'Pop-ups were not allowed.'}}else NT.desk=false;sync()};
+ const off=ev=>{if(!p.contains(ev.target)&&ev.target!==btn){p.remove();document.removeEventListener('click',off)}};setTimeout(()=>document.addEventListener('click',off),0)}
+/* asks the browser for pop-up permission (only works from a click, so it is called when the chat is opened) */
+function askNotif(force){if(!NT.on||!NT.desk||!('Notification' in window))return Promise.resolve(false);const pm=Notification.permission;if(pm==='granted')return Promise.resolve(true);if(pm==='denied')return Promise.resolve(false);if(NT.asked&&!force)return Promise.resolve(false);NT.asked=true;saveNT();return Notification.requestPermission().then(r=>{if(r!=='granted'){NT.desk=false;saveNT()}return r==='granted'}).catch(()=>false)}
+function bellIcons(){document.querySelectorAll('.bell').forEach(b=>b.textContent=NT.on?'🔔':'🔕')}
+let SNAP=null;
+function detectNew(j){const now={};j.convs.forEach(c=>now[c.conv]=c.lastAt);
+ if(SNAP){const fresh=j.convs.filter(c=>c.lastSender==='c'&&c.lastAt>(SNAP[c.conv]||0)&&!(cur==='chat'&&achConv===c.conv&&!document.hidden));
+  if(fresh.length){const c=fresh[0],many=fresh.length>1;notify('💬 '+(many?fresh.length+' new messages':'New message from '+c.name),many?'Latest: '+c.name+' — '+c.lastText:c.lastText,()=>{achConv=c.conv;adGo('chat')})}}
+ SNAP=now}
 
 /* ---------- customer chat window (right-hand side) ---------- */
 const THEMES=[['green','KPM Green','linear-gradient(135deg,#14532d,#1f6b3b)'],['ocean','Ocean Blue','linear-gradient(135deg,#0b5fa5,#1e88e5)'],['sunset','Sunset','linear-gradient(135deg,#d9660b,#f08a24)'],['purple','Royal Purple','linear-gradient(135deg,#5b34a6,#7e57c2)'],['rose','Rose','linear-gradient(135deg,#c2185b,#e0447f)'],['dark','Dark','linear-gradient(135deg,#0e1512,#2a8f52)']];
 function getTheme(key){try{const v=localStorage.getItem(key);return THEMES.some(x=>x[0]===v)?v:'green'}catch(e){return'green'}}
 function applyTheme(el,name){if(!el)return;THEMES.forEach(x=>el.classList.remove('cth-'+x[0]));el.classList.add('cth-'+name)}
-function themePicker(btn,target,key){btn.onclick=e=>{e.stopPropagation();const old=document.querySelector('.thp');if(old){old.remove();return}
-  const cur=getTheme(key),r=btn.getBoundingClientRect(),p=document.createElement('div');p.className='thp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Chat theme');
-  p.style.top=Math.min(r.bottom+8,innerHeight-230)+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';
-  p.innerHTML=`<b>Chat theme</b><div class="sw">${THEMES.map(x=>`<button type="button" data-t="${x[0]}" class="${x[0]===cur?'on':''}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join('')}</div>`;
-  p.onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;try{localStorage.setItem(key,b.dataset.t)}catch(z){}applyTheme(target,b.dataset.t);p.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  document.body.appendChild(p);const off=ev=>{if(!p.contains(ev.target)&&ev.target!==btn){p.remove();document.removeEventListener('click',off)}};setTimeout(()=>document.addEventListener('click',off),0)}}
 let chCtl=null;
 function chatInit(){if($('chb'))return;const b=document.createElement('button');b.id='chb';b.className='chb';b.setAttribute('aria-label','Chat with KPM support');b.innerHTML='💬<span class="bdg" hidden></span>';document.body.appendChild(b);
  const d=document.createElement('aside');d.id='chd';d.className='chd';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
- b.onclick=()=>d.classList.contains('open')?closeChat():openChat();setInterval(chatBadge,30000);setTimeout(chatBadge,1500)}
+ b.onclick=()=>{askNotif();d.classList.contains('open')?closeChat():openChat()};setInterval(chatBadge,15000);setTimeout(chatBadge,1500)}
 function closeChat(){const d=$('chd');if(chCtl){chCtl.stop();chCtl=null}d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('aria-hidden','false');const bd=$('chb').querySelector('.bdg');bd.hidden=true;
- d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" style="margin-left:auto" aria-label="Change chat theme" title="Chat theme">🎨</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
- d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));themePicker(d.querySelector('.cht'),d,'kpm_cth');
+ d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" id="chs" style="margin-left:auto" aria-label="Chat settings" title="Chat settings">⚙️</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
+ d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));d.querySelector('#chs').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>d,'kpm_cth')};UNR_C=0;setTabBadge(0);
  if(!CU){$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
  if(chCtl)chCtl.stop();
  chCtl=chatUI($('chm'),{empty:'👋 Hi! Ask us anything about your order or our products.',
-  get:after=>C({action:'c_chat_get',after,open:1}),
+  get:(after,open)=>C({action:'c_chat_get',after,open:open?1:0}),
+  onNew:l=>{ping();if(document.hidden){const m=l[l.length-1];desk(m.name||'KPM Support',m.text||'📎 Image',openChat);bumpTab(l.length)}},
   send:async(t,a)=>(await C({action:'c_chat_send',text:t,att:a})).message,
   edit:async(id,t)=>{await C({action:'c_chat_edit',id,text:t})},
   del:async id=>{await C({action:'c_chat_delete',id})},
   file:async a=>(await C({action:'c_chat_file',att:a})).data,
   onData:r=>{const e=$('chag');if(e&&r.agent)e.textContent=r.agent==='KPM Support'?'We usually reply within a few hours':'You are chatting with '+r.agent}});
  chCtl.start()}
-async function chatBadge(){const d=$('chd');if(!CU||!ctok||document.hidden||isAdm||(d&&d.classList.contains('open')))return;
- try{const j=await post({action:'c_chat_unread',token:ctok});if(j.auth){setCT('');CU=null;renderNav();return}const bd=$('chb').querySelector('.bdg');if(j.ok&&j.unread>0){bd.textContent=j.unread>9?'9+':j.unread;bd.hidden=false}else bd.hidden=true}catch(e){}}
+let nAt=0,nInit=false;
+async function chatBadge(){const d=$('chd');if(!CU||!ctok||isAdm||(d&&d.classList.contains('open')))return;
+ try{const j=await post({action:'c_chat_unread',token:ctok});if(j.auth){setCT('');CU=null;renderNav();return}if(!j.ok)return;
+  const bd=$('chb').querySelector('.bdg'),n=j.unread||0;UNR_C=n;if(n>0){bd.textContent=n>9?'9+':n;bd.hidden=false}else bd.hidden=true;setTabBadge(n);
+  if(j.last&&(nInit?j.last.at>nAt:true)){nAt=Math.max(nAt,j.last.at);notify('💬 '+(j.last.name||'KPM Support'),j.last.text+(n>1?'  (+'+(n-1)+' more)':''),openChat)}
+  nInit=true}catch(e){}}
 
 /* ---------- reviews (customer) ---------- */
 let MYORD=[],MYREV=[];
@@ -809,7 +914,7 @@ function route(){const h=location.hash,q=location.search;
 addEventListener('hashchange',route);
 $('brand').textContent=S.settings.name;$('lg').src=src(S.settings.logo);renderNav();
 route();restore();chatInit();
-if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;RT=j.ratings||RT;
+if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;RT=j.ratings||RT;OFR=j.offers||OFR;
  if(j.seeded){S.products=j.products.map(p=>Object.assign({desc:'',img:''},p))}
  else{j.products.forEach(n=>{const p=S.products.find(x=>x.id===n.id);if(p)Object.assign(p,n);else S.products.push(Object.assign({desc:'',img:''},n))})}
  if(page==='home')shop()}).catch(()=>{});
