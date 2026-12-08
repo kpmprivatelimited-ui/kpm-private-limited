@@ -246,6 +246,18 @@ body.adm #chb,body.adm #chd{display:none}
 .thh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:12px 0 6px}.tg{display:flex;justify-content:space-between;align-items:center;padding:6px 0;color:#222}.tg.sub{padding-left:14px}
 @media(max-width:560px){.ofs{flex-wrap:wrap;padding:14px 44px 24px 14px;gap:10px}.ofi{width:64px;height:52px}.oftx b{font-size:16px}.ofg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ofs{transition:none}}
+.callov{position:fixed;inset:0;z-index:500;background:rgba(6,22,13,.74);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.callov.show{opacity:1}
+.callc{width:min(340px,100%);background:linear-gradient(160deg,#0f3d22,#1f6b3b 70%,#14532d);color:#fff;border-radius:26px;padding:28px 22px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.callav{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#14532d;position:relative}
+.callav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.callav.ring::before,.callav.ring::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:callp 1.8s ease-out infinite}.callav.ring::after{animation-delay:.9s}
+@keyframes callp{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.callc h3{margin:6px 0 2px;font-size:22px;font-family:Poppins,system-ui,sans-serif}.cst{margin:0 0 20px;opacity:.85;font-size:14px;min-height:20px}
+.callb{display:flex;justify-content:center;gap:26px}.cbtn{display:flex;flex-direction:column;align-items:center;gap:6px}.cbtn small{font-size:12px;opacity:.85}
+.cbtn button{width:64px;height:64px;border-radius:50%;padding:0;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cbtn .red{background:#d93025;color:#fff}.cbtn .grn{background:#1faa59;color:#fff}.cbtn .gry{background:rgba(255,255,255,.2);color:#fff}
+@media(prefers-reduced-motion:reduce){.callov{transition:none}.callav.ring::before,.callav.ring::after{animation:none;opacity:.5}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -362,7 +374,7 @@ function adminForgot(){clearInterval(otm);
 async function pingServer(){const el=$('lps');if(!el)return;if(!API.startsWith('http')){el.className='out';el.textContent='⚠ The Google web app link is missing in index.html (const API).';return}
  const ac=new AbortController(),t3=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'ping=1&t='+Date.now(),{signal:ac.signal}),j=await r.json();if(!$('lps'))return;
-  if(j&&j.v>=12){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
+  if(j&&j.v>=13){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
   else{el.className='out';el.textContent='⚠ Your Google script is an old version. In Apps Script paste the newest Code.gs, then Deploy → Manage deployments → Edit → New version → Deploy.'}}
  catch(e){const el2=$('lps');if(el2){el2.className='out';el2.textContent='⚠ Cannot reach your Google script. Check the link in index.html, set access to “Anyone”, and re-deploy as a new version.'}}finally{clearTimeout(t3)}}
 function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);clearInterval(chpoll);if(achCtl){achCtl.stop();achCtl=null}login()}
@@ -548,8 +560,8 @@ function drawConvs(){const q=acq.trim().toLowerCase(),list=CHL.convs.filter(c=>!
 function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
  const c=CHL.convs.find(x=>x.conv===conv)||{name:'Customer',assigned:''};c.unread=0;drawConvs();setBadge(CHL.convs.reduce((a,x)=>a+x.unread,0));
  $('ach').classList.add('show');
- $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" id="chs2" aria-label="Chat settings" title="Chat settings">⚙️</button></div><div id="acm" class="acm"></div>`;
- applyTheme($('ach'),getTheme('kpm_cth_a'));$('chs2').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};
+ $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" id="chcall2" aria-label="Start a voice call" title="Voice call">📞</button><button class="cht" id="chs2" aria-label="Chat settings" title="Chat settings">⚙️</button></div><div id="acm" class="acm"></div>`;
+ applyTheme($('ach'),getTheme('kpm_cth_a'));$('chs2').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};$('chcall2').onclick=()=>callStart(conv,c.name);if(!can('chat','full'))$('chcall2').hidden=true;
  if(!can('chat','full'))$('asg').disabled=true;
  $('acr').querySelector('.ach-back').onclick=()=>{achConv='';if(achCtl){achCtl.stop();achCtl=null}$('ach').classList.remove('show');drawConvs()};
  $('asg').onchange=async e=>{const s=e.currentTarget;s.disabled=true;try{await A({action:'chat_assign',conv,adminId:s.value});const x=CHL.convs.find(y=>y.conv===conv);if(x){x.assigned=s.value;const ag=CHL.agents.find(a=>a.id===s.value);x.assignedName=ag?ag.name:''}drawConvs();toast(s.value?'Chat assigned':'Chat unassigned')}catch(x){if(quiet(x))toast(emsg(x),true)}s.disabled=false};
@@ -838,6 +850,64 @@ function detectNew(j){const now={};j.convs.forEach(c=>now[c.conv]=c.lastAt);
   if(fresh.length){const c=fresh[0],many=fresh.length>1;notify('💬 '+(many?fresh.length+' new messages':'New message from '+c.name),many?'Latest: '+c.name+' — '+c.lastText:c.lastText,()=>{achConv=c.conv;adGo('chat')})}}
  SNAP=now}
 
+/* ---------- voice calls (WebRTC: the audio goes straight between the two browsers; your Google script only passes the connection details) ---------- */
+let CALL=null,callMon=null,callTick=null,ringT=null,callIdle=null,ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
+const callApi=(act,body)=>isAdm?A(Object.assign({action:'call_'+act},body)):C(Object.assign({action:'c_call_'+act},body));
+const iceDone=pc=>new Promise(res=>{if(pc.iceGatheringState==='complete')return res();const t=setTimeout(res,3500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}})});
+async function mic(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.RTCPeerConnection)throw new Error('Calling is not supported on this browser, or the website is not using a secure (https) connection.');
+ try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){throw new Error('Please allow microphone access to make or answer a call.')}}
+function newPC(){const pc=new RTCPeerConnection({iceServers:ICE});
+ pc.ontrack=e=>{let a=$('callau');if(!a){a=document.createElement('audio');a.id='callau';a.autoplay=true;a.setAttribute('playsinline','');document.body.appendChild(a)}a.srcObject=e.streams[0];if(a.play)a.play().catch(()=>{})};
+ pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;if(pc.connectionState==='connected')callConnected();else if(pc.connectionState==='failed')callEnd('We could not connect the call. Your network may block calls. Please try again, or message us in the chat.',true)};return pc}
+const fmtT=s=>Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+function ringOn(){ringOff();if(!NT.on||!NT.sound)return;const beep=()=>{if(!actx)return;try{const t=actx.currentTime;[0,.25].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=i?520:440;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+.22);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}};beep();ringT=setInterval(beep,2000)}
+function ringOff(){clearInterval(ringT);ringT=null}
+function callUI(mode,name,text){let o=$('callov');if(!o){o=document.createElement('div');o.id='callov';o.className='callov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Voice call');document.body.appendChild(o)}
+ const av=src(S.settings.logo)&&!isAdm?`<img alt="" src="${src(S.settings.logo)}">`:`<span>${esc(initials(name))}</span>`;
+ const btn=(id,cls,ic,lb)=>`<div class="cbtn"><button type="button" id="${id}" class="${cls}" aria-label="${lb}">${ic}</button><small>${lb}</small></div>`;
+ o.innerHTML=`<div class="callc"><div class="callav${mode==='connected'?'':' ring'}">${av}</div><h3>${esc(name)}</h3><p class="cst" id="cst" aria-live="polite">${esc(text)}</p><div class="callb">${mode==='incoming'?btn('cdec','red','✖','Decline')+btn('cacc','grn','📞','Accept'):mode==='ended'?'':(mode==='connected'?btn('cmute','gry','🎤','Mute'):'')+btn('cend','red','📵','End')}</div></div>`;
+ requestAnimationFrame(()=>o.classList.add('show'))}
+function bindCallBtns(){const c=CALL;if(!c)return;
+ const e=$('cend');if(e)e.onclick=()=>callEnd('Call ended',true);
+ const d=$('cdec');if(d)d.onclick=()=>callEnd('',true);
+ const a=$('cacc');if(a)a.onclick=callAccept;
+ const m=$('cmute');if(m)m.onclick=()=>{const t=c.stream&&c.stream.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;m.textContent=t.enabled?'🎤':'🔇';m.parentElement.querySelector('small').textContent=t.enabled?'Mute':'Unmute'}}
+function callCleanup(){clearInterval(callMon);clearInterval(callTick);ringOff();const c=CALL;CALL=null;
+ if(c){try{if(c.pc)c.pc.close()}catch(e){}try{if(c.stream)c.stream.getTracks().forEach(t=>t.stop())}catch(e){}}
+ const a=$('callau');if(a){a.srcObject=null;a.remove()}}
+function callClose(msg,name){callCleanup();const o=$('callov');if(!o)return;
+ if(msg){callUI('ended',name||'Call',msg);setTimeout(()=>{const x=$('callov');if(x&&!CALL){x.classList.remove('show');setTimeout(()=>{if(!CALL)x.remove()},300)}},2400)}
+ else{o.classList.remove('show');setTimeout(()=>{if(!CALL)o.remove()},300)}}
+function callEnd(msg,serverToo){const c=CALL;if(!c)return;if(serverToo&&c.id)callApi('end',{id:c.id,conv:c.conv}).catch(()=>{});callClose(msg,c.name)}
+function callConnected(){const c=CALL;if(!c||c.up)return;c.up=true;ringOff();c.t0=Date.now();callUI('connected',c.name,'Connected · 0:00');bindCallBtns();
+ callTick=setInterval(()=>{const e=$('cst');if(e&&CALL===c)e.textContent='Connected · '+fmtT(Math.round((Date.now()-c.t0)/1000))},1000)}
+function callWatch(){clearInterval(callMon);let busy=false;
+ callMon=setInterval(async()=>{const c=CALL;if(!c||!c.id||busy)return;busy=true;
+  try{const j=await callApi('poll',{id:c.id,conv:c.conv}),s=j.call.status;
+   if(c.role==='caller'&&s==='accepted'&&j.call.answer&&!c.gotAns){c.gotAns=true;await c.pc.setRemoteDescription({type:'answer',sdp:j.call.answer})}
+   else if(s==='declined')callEnd('Call declined',false);
+   else if(s==='missed')callEnd(c.role==='caller'?'No answer. You can leave a message in the chat.':'Missed call',false);
+   else if(s==='cancelled')callEnd(c.role==='callee'?'Missed call':'Call cancelled',false);
+   else if(s==='ended')callEnd('Call ended',false)}catch(e){}
+  busy=false},1500)}
+async function callStart(conv,name){if(CALL)return;const c=CALL={role:'caller',conv:conv||'',name:name||S.settings.name};callUI('calling',c.name,'Starting…');bindCallBtns();
+ try{const j0=await callApi('poll',{});if(j0.ice&&j0.ice.length)ICE=j0.ice;
+  if(CALL!==c)return;if(isAdm?(j0.incoming||[]).length:j0.incoming)throw new Error('You have an incoming call. Please answer it first.');
+  c.stream=await mic();if(CALL!==c){c.stream.getTracks().forEach(t=>t.stop());return}
+  c.pc=newPC();c.stream.getTracks().forEach(t=>c.pc.addTrack(t,c.stream));const off=await c.pc.createOffer();await c.pc.setLocalDescription(off);await iceDone(c.pc);
+  if(CALL!==c)return;const j=await callApi('start',{conv:c.conv,offer:c.pc.localDescription.sdp});c.id=j.id;callUI('calling',c.name,'Calling…');bindCallBtns();callWatch()}
+ catch(e){if(CALL===c)callEnd(quiet(e)?emsg(e):'Could not start the call',false)}}
+function callIncoming(inc){if(CALL)return;CALL={role:'callee',id:inc.id,conv:inc.conv||'',name:inc.name||'Incoming call',offer:inc.offer};
+ callUI('incoming',CALL.name,'Incoming voice call…');bindCallBtns();ringOn();callWatch();desk('📞 Incoming call',CALL.name+' is calling you',()=>{})}
+async function callAccept(){const c=CALL;if(!c||c.role!=='callee')return;ringOff();callUI('connecting',c.name,'Connecting…');bindCallBtns();
+ try{c.stream=await mic();c.pc=newPC();c.stream.getTracks().forEach(t=>c.pc.addTrack(t,c.stream));await c.pc.setRemoteDescription({type:'offer',sdp:c.offer});const ans=await c.pc.createAnswer();await c.pc.setLocalDescription(ans);await iceDone(c.pc);
+  if(CALL!==c)return;await callApi('answer',{id:c.id,conv:c.conv,answer:c.pc.localDescription.sdp});bindCallBtns();callWatch()}
+ catch(e){if(CALL===c)callEnd(quiet(e)?emsg(e):'Could not connect the call',true)}}
+function callIdleStart(){clearInterval(callIdle);
+ callIdle=setInterval(async()=>{if(CALL)return;let body;if(isAdm){if(!tok||!can('chat','full'))return;body={action:'call_poll',token:tok}}else{if(!CU||!ctok)return;body={action:'c_call_poll',token:ctok}}
+  try{const j=await post(body);if(!j.ok)return;if(j.ice&&j.ice.length)ICE=j.ice;const inc=isAdm?(j.incoming||[])[0]:j.incoming;if(inc&&!CALL)callIncoming(inc)}catch(e){}},5000)}
+addEventListener('pagehide',()=>{if(CALL&&CALL.id){try{fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({action:isAdm?'call_end':'c_call_end',token:isAdm?tok:ctok,id:CALL.id,conv:CALL.conv})})}catch(e){}}});
+
 /* ---------- customer chat window (right-hand side) ---------- */
 const THEMES=[['green','KPM Green','linear-gradient(135deg,#14532d,#1f6b3b)'],['ocean','Ocean Blue','linear-gradient(135deg,#0b5fa5,#1e88e5)'],['sunset','Sunset','linear-gradient(135deg,#d9660b,#f08a24)'],['purple','Royal Purple','linear-gradient(135deg,#5b34a6,#7e57c2)'],['rose','Rose','linear-gradient(135deg,#c2185b,#e0447f)'],['dark','Dark','linear-gradient(135deg,#0e1512,#2a8f52)']];
 function getTheme(key){try{const v=localStorage.getItem(key);return THEMES.some(x=>x[0]===v)?v:'green'}catch(e){return'green'}}
@@ -845,12 +915,12 @@ function applyTheme(el,name){if(!el)return;THEMES.forEach(x=>el.classList.remove
 let chCtl=null;
 function chatInit(){if($('chb'))return;const b=document.createElement('button');b.id='chb';b.className='chb';b.setAttribute('aria-label','Chat with KPM support');b.innerHTML='💬<span class="bdg" hidden></span>';document.body.appendChild(b);
  const d=document.createElement('aside');d.id='chd';d.className='chd';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
- b.onclick=()=>{askNotif();d.classList.contains('open')?closeChat():openChat()};setInterval(chatBadge,15000);setTimeout(chatBadge,1500)}
+ b.onclick=()=>{askNotif();d.classList.contains('open')?closeChat():openChat()};setInterval(chatBadge,15000);setTimeout(chatBadge,1500);callIdleStart()}
 function closeChat(){const d=$('chd');if(chCtl){chCtl.stop();chCtl=null}d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('aria-hidden','false');const bd=$('chb').querySelector('.bdg');bd.hidden=true;
- d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" id="chs" style="margin-left:auto" aria-label="Chat settings" title="Chat settings">⚙️</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
- d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));d.querySelector('#chs').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>d,'kpm_cth')};UNR_C=0;setTabBadge(0);
- if(!CU){$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
+ d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" id="chcall" style="margin-left:auto" aria-label="Start a voice call" title="Voice call">📞</button><button class="cht" id="chs" aria-label="Chat settings" title="Chat settings">⚙️</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
+ d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));d.querySelector('#chs').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>d,'kpm_cth')};d.querySelector('#chcall').onclick=()=>{if(!CU)return;callStart('',S.settings.name)};UNR_C=0;setTabBadge(0);
+ if(!CU){const cc=d.querySelector('#chcall');if(cc)cc.hidden=true;$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
  if(chCtl)chCtl.stop();
  chCtl=chatUI($('chm'),{empty:'👋 Hi! Ask us anything about your order or our products.',
   get:(after,open)=>C({action:'c_chat_get',after,open:open?1:0}),
