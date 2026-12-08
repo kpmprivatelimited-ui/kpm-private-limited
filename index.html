@@ -246,7 +246,6 @@ body.adm #chb,body.adm #chd{display:none}
 .thh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:12px 0 6px}.tg{display:flex;justify-content:space-between;align-items:center;padding:6px 0;color:#222}.tg.sub{padding-left:14px}
 @media(max-width:560px){.ofs{flex-wrap:wrap;padding:14px 44px 24px 14px;gap:10px}.ofi{width:64px;height:52px}.oftx b{font-size:16px}.ofg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ofs{transition:none}}
-.voice-call-box button{background:#14532d;color:#fff}.voice-call-box .vc-end{background:#b42318}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#"><img id="lg" alt=""><span id="brand">KPM</span></a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><div class="nl"><a class="lk" href="#">Home</a><a class="lk" href="#products">Products</a><a class="lk" href="#about">About Us</a><a class="lk" href="#faq">FAQs</a><button class="lk" data-ct>Contact</button></div><div class="na" id="na"></div></nav></div></header>
 <div class="w" id="app"></div><div id="bar"><span id="bt"></span><button id="bo">View order</button></div><div id="co"><div id="cb"></div></div>
@@ -330,8 +329,8 @@ function setTok(t){tok=t;try{t?sessionStorage.setItem('kpmt',t):sessionStorage.r
 async function post(b){if(!API.startsWith('http'))throw new Error('The Google web app link is not added to the website yet.');const ac=new AbortController(),tm2=setTimeout(()=>ac.abort(),45000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(b),signal:ac.signal});return await r.json()}catch(e){if(e&&e.name==='AbortError')throw new Error('The Google script is taking too long to answer. Please try again in a moment.');throw e}finally{clearTimeout(tm2)}}
 const readF=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
 function shrink(u,start=480,limit=45000){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>{let m=start;for(;;){const k=Math.min(1,m/Math.max(i.width,i.height)),w=Math.max(1,Math.round(i.width*k)),h=Math.max(1,Math.round(i.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);for(let q=.8;q>=.4;q-=.1){const o=c.toDataURL('image/jpeg',q);if(o.length<=limit){res(o);return}}m=Math.round(m*.8);if(m<90){rej(new Error('Photo is too large. Try another one.'));return}}};i.onerror=()=>rej(new Error('Photo could not be read.'));i.src=u})}
-const OST=['New','Packed','Shipped','Delivered','Cancelled'],PST=['Awaiting payment','Paid','Pay on delivery','Refunded'];
-const stK={New:'info',Packed:'warn',Shipped:'info',Delivered:'ok',Cancelled:'bad'};
+const OST=['New','Confirmed','Dispatched','Delivered','Cancelled'],PST=['Awaiting payment','Paid','Pay on delivery','Refunded'];
+const stK={New:'info',Confirmed:'warn',Dispatched:'info',Delivered:'ok',Cancelled:'bad'};
 const inr=n=>'₹'+(Math.round(Number(n)*100)/100).toLocaleString('en-IN');
 const dshort=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
 const initials=n=>(String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase())||'?';
@@ -363,7 +362,7 @@ function adminForgot(){clearInterval(otm);
 async function pingServer(){const el=$('lps');if(!el)return;if(!API.startsWith('http')){el.className='out';el.textContent='⚠ The Google web app link is missing in index.html (const API).';return}
  const ac=new AbortController(),t3=setTimeout(()=>ac.abort(),25000);
  try{const r=await fetch(API+(API.includes('?')?'&':'?')+'ping=1&t='+Date.now(),{signal:ac.signal}),j=await r.json();if(!$('lps'))return;
-  if(j&&j.v>=11){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
+  if(j&&j.v>=12){el.className='mu';el.textContent='✓ Connected to your Google script (version '+j.v+')'}
   else{el.className='out';el.textContent='⚠ Your Google script is an old version. In Apps Script paste the newest Code.gs, then Deploy → Manage deployments → Edit → New version → Deploy.'}}
  catch(e){const el2=$('lps');if(el2){el2.className='out';el2.textContent='⚠ Cannot reach your Google script. Check the link in index.html, set access to “Anyone”, and re-deploy as a new version.'}}finally{clearTimeout(t3)}}
 function logout(){post({action:'logout',token:tok}).catch(()=>{});setTok('');PROF=null;clearInterval(otm);clearInterval(chpoll);if(achCtl){achCtl.stop();achCtl=null}login()}
@@ -549,8 +548,8 @@ function drawConvs(){const q=acq.trim().toLowerCase(),list=CHL.convs.filter(c=>!
 function openConv(conv){achConv=conv;if(achCtl){achCtl.stop();achCtl=null}
  const c=CHL.convs.find(x=>x.conv===conv)||{name:'Customer',assigned:''};c.unread=0;drawConvs();setBadge(CHL.convs.reduce((a,x)=>a+x.unread,0));
  $('ach').classList.add('show');
- $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" id="acall" aria-label="Voice call" title="Start voice call">📞</button><button class="cht" id="chs2" aria-label="Chat settings" title="Chat settings">⚙️</button></div><div id="acm" class="acm"></div>`;
- applyTheme($('ach'),getTheme('kpm_cth_a'));$('acall').onclick=()=>startVoiceCall('a',conv);$('chs2').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};
+ $('acr').innerHTML=`<div class="ach-h"><button class="g ach-back" aria-label="Back to conversations">←</button>${avatar('',c.name)}<div class="ach-t"><b>${esc(c.name)}</b><small>Customer</small></div><label class="asg"><span>Assigned to</span><select id="asg"><option value="">Unassigned</option>${CHL.agents.map(a=>`<option value="${esc(a.id)}"${a.id===c.assigned?' selected':''}>${esc(a.name)}${a.id===CHL.me?' (me)':''}</option>`).join('')}</select></label><button class="cht" id="chs2" aria-label="Chat settings" title="Chat settings">⚙️</button></div><div id="acm" class="acm"></div>`;
+ applyTheme($('ach'),getTheme('kpm_cth_a'));$('chs2').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>$('ach'),'kpm_cth_a')};
  if(!can('chat','full'))$('asg').disabled=true;
  $('acr').querySelector('.ach-back').onclick=()=>{achConv='';if(achCtl){achCtl.stop();achCtl=null}$('ach').classList.remove('show');drawConvs()};
  $('asg').onchange=async e=>{const s=e.currentTarget;s.disabled=true;try{await A({action:'chat_assign',conv,adminId:s.value});const x=CHL.convs.find(y=>y.conv===conv);if(x){x.assigned=s.value;const ag=CHL.agents.find(a=>a.id===s.value);x.assignedName=ag?ag.name:''}drawConvs();toast(s.value?'Chat assigned':'Chat unassigned')}catch(x){if(quiet(x))toast(emsg(x),true)}s.disabled=false};
@@ -656,8 +655,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ct]')){e.preven
 $('mb').onclick=()=>{const o=$('nv').classList.toggle('open');$('mb').setAttribute('aria-expanded',o)};
 $('nv').addEventListener('click',e=>{if(e.target.closest('a,button'))$('nv').classList.remove('open')});
 function renderNav(){$('na').innerHTML=CU?`<a class="lk" href="#account">👤 ${esc((CU.name||'Account').split(' ')[0])}</a><button class="g" id="lo2">Log out</button>`:`<a class="lk" href="#login">Log in</a><a class="btn" href="#signup">Sign up</a>`;if(CU)$('lo2').onclick=cLogout}
-async function cLogout(){stopCustomerCallWatch();post({action:'c_logout',token:ctok}).catch(()=>{});setCT('');CU=null;renderNav();go('')}
-async function restore(){if(!ctok||!API.startsWith('http'))return;try{const j=await post({action:'c_me',token:ctok});if(j.ok)CU=j.user;else if(j.auth)setCT('')}catch(e){}renderNav();startCustomerCallWatch()}
+async function cLogout(){post({action:'c_logout',token:ctok}).catch(()=>{});setCT('');CU=null;renderNav();go('')}
+async function restore(){if(!ctok||!API.startsWith('http'))return;try{const j=await post({action:'c_me',token:ctok});if(j.ok)CU=j.user;else if(j.auth)setCT('')}catch(e){}renderNav()}
 function setPage(n,html){page=n;clearInterval(tm);clearInterval(otm);$('co').style.display='none';app.innerHTML=html+footerH();bar();scrollTo(0,0)}
 const logoH=()=>src(S.settings.logo)?`<div style="text-align:center;margin-top:18px"><img alt="" src="${src(S.settings.logo)}" style="width:76px;height:76px;border-radius:50%;box-shadow:var(--sh)"></div>`:'';
 const thumbs=o=>((o.data&&o.data.items)||[]).map(i=>{const p=S.products.find(x=>x.id===i.id);return p&&src(p.img)?`<img alt="${esc(i.name)}" title="${esc(i.name)}" src="${src(p.img)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:''}).join('');
@@ -665,11 +664,11 @@ async function dlInv(b,payload){const t=b.textContent;b.disabled=true;b.textCont
 const aCard=(title,sub,body)=>`${logoH()}<h2 class="sec" style="margin-top:10px">${title}</h2><p class="sub">${sub}</p><div class="card" style="max-width:400px;margin:0 auto">${body}</div>`;
 function loginPage(msg,good){setPage('login',aCard('Welcome back','Log in to your KPM account',`<form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="email" required><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="acts"><button style="width:100%" id="lb">Log in</button></div><p class="${good?'mu':'out'}" id="lm">${esc(msg||'')}</p><p class="mu" style="text-align:center"><a href="#forgot">Forgot password?</a> · <a href="#signup">Create account</a></p></form>`));
  $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');busy(b,true,'Logging in…');try{const j=await post({action:'c_login',email:$('le').value,password:$('lp').value});
-  if(j.ok){setCT(j.token);CU=j.user;renderNav();startCustomerCallWatch();coconut(CU.name,afterLogin)}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
+  if(j.ok){setCT(j.token);CU=j.user;renderNav();coconut(CU.name,afterLogin)}else if(j.needVerify){verifyPage(j.email,j.error,true)}else throw new Error(j.error||'Login failed')}catch(x){busy(b,false,'Log in');$('lm').className='out';$('lm').textContent=emsg(x)}}}
 function signupPage(){setPage('signup',aCard('Create your account','Sign up to order faster and track your orders',`<form id="sf"><label for="sn2">Full name</label><input id="sn2" autocomplete="name" required maxlength="80"><label for="se2">Email</label><input id="se2" type="email" autocomplete="email" required><label for="sp2">Phone (optional)</label><input id="sp2" type="tel" autocomplete="tel" maxlength="20"><label for="spw">Password (at least 8 characters)</label><input id="spw" type="password" autocomplete="new-password" required minlength="8"><label for="spw2">Confirm password</label><input id="spw2" type="password" autocomplete="new-password" required><div class="acts"><button style="width:100%" id="sb">Sign up</button></div><p class="out" id="sm2"></p><p class="mu" style="text-align:center">Already have an account? <a href="#login">Log in</a></p></form>`));
  $('sf').onsubmit=async e=>{e.preventDefault();if($('spw').value!==$('spw2').value){$('sm2').textContent='Passwords do not match.';return}const b=$('sb');busy(b,true,'Creating account…');try{const em=$('se2').value.trim(),j=await post({action:'c_signup',name:$('sn2').value,email:em,phone:$('sp2').value,password:$('spw').value});if(!j.ok)throw new Error(j.error||'Could not sign up');verifyPage(j.email,'We sent a 6-digit code to '+j.email,true)}catch(x){busy(b,false,'Sign up');$('sm2').textContent=emsg(x)}}}
 function verifyPage(email,msg,good){pendEmail=email;setPage('verify',aCard('Verify your email',`Enter the 6-digit code sent to <b>${esc(email)}</b>`,`<form id="vf"><label for="vc">Verification code</label><input id="vc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required style="font-size:22px;letter-spacing:6px;text-align:center"><div class="acts"><button style="width:100%" id="vb">Verify</button><button type="button" class="g" style="width:100%" id="vr">Resend code</button></div><p class="${good?'mu':'out'}" id="vm">${esc(msg||'')}</p><p class="fine">The code is valid for 15 minutes. Please check your spam folder too.</p></form>`));
- $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();startCustomerCallWatch();coconut(CU.name,afterLogin)}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
+ $('vf').onsubmit=async e=>{e.preventDefault();const b=$('vb');busy(b,true,'Verifying…');try{const j=await post({action:'c_verify',email,code:$('vc').value.trim()});if(!j.ok)throw new Error(j.error||'Could not verify');setCT(j.token);CU=j.user;pendEmail='';renderNav();coconut(CU.name,afterLogin)}catch(x){busy(b,false,'Verify');$('vm').className='out';$('vm').textContent=emsg(x)}};
  $('vr').onclick=async()=>{const b=$('vr');busy(b,true);try{const j=await post({action:'c_resend',email});if(!j.ok)throw new Error(j.error||'Could not resend');$('vm').className='mu';$('vm').textContent='A new code was sent to '+email}catch(x){$('vm').className='out';$('vm').textContent=emsg(x)}busy(b,false)}}
 function forgotPage(){setPage('forgot',aCard('Forgot password?','Enter your email and we will send you a reset link',`<form id="ff2"><label for="fe">Email</label><input id="fe" type="email" autocomplete="email" required><div class="acts"><button style="width:100%" id="fb">Send reset link</button></div><p class="out" id="fm2"></p><p class="mu" style="text-align:center"><a href="#login">Back to log in</a></p></form>`));
  $('ff2').onsubmit=async e=>{e.preventDefault();const b=$('fb');busy(b,true,'Sending…');try{const j=await post({action:'c_forgot',email:$('fe').value.trim()});if(!j.ok)throw new Error(j.error||'Could not send');$('fm2').className='mu';$('fm2').textContent='If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.';busy(b,false,'Send again')}catch(x){busy(b,false,'Send reset link');$('fm2').className='out';$('fm2').textContent=emsg(x)}}}
@@ -839,61 +838,6 @@ function detectNew(j){const now={};j.convs.forEach(c=>now[c.conv]=c.lastAt);
   if(fresh.length){const c=fresh[0],many=fresh.length>1;notify('💬 '+(many?fresh.length+' new messages':'New message from '+c.name),many?'Latest: '+c.name+' — '+c.lastText:c.lastText,()=>{achConv=c.conv;adGo('chat')})}}
  SNAP=now}
 
-/* ---------- Browser-to-browser voice calls using WebRTC + Apps Script signaling ---------- */
-let activeVoiceCall=null;
-async function startVoiceCall(side, conv, incomingOffer=null, incomingAt=0, initialSignals=[]){
- if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.RTCPeerConnection){alert('Voice calling needs a supported browser and HTTPS.');return}
- if(side==='c' && !CU){alert('Please log in before calling KPM Support.');return}
- if(activeVoiceCall){alert('A call is already active.');return}
- const box=document.createElement('div');box.className='voice-call-box';box.innerHTML='<div class="vc-title">KPM Voice Call</div><div class="vc-state">Connecting…</div><div class="vc-actions"><button type="button" class="vc-mute">Mute</button><button type="button" class="vc-end">End call</button></div><audio autoplay playsinline></audio>';
- Object.assign(box.style,{position:'fixed',zIndex:'99999',right:'20px',bottom:'100px',width:'min(320px,calc(100vw - 40px))',background:'#fff',color:'#17251b',padding:'18px',borderRadius:'16px',boxShadow:'0 8px 40px #0004',font:'14px Arial'});
- box.querySelector('.vc-title').style.cssText='font-weight:700;font-size:17px;margin-bottom:8px';box.querySelector('.vc-state').style.cssText='margin:10px 0 16px';box.querySelector('.vc-actions').style.cssText='display:flex;gap:8px';box.querySelectorAll('button').forEach(b=>b.style.cssText='border:0;border-radius:8px;padding:10px 14px;cursor:pointer');document.body.appendChild(box);
- const state=t=>{if(box.isConnected)box.querySelector('.vc-state').textContent=t};
- let stream,pc,stamp=incomingAt||Date.now()-1000,poller,closed=false,muted=false,pendingIce=[];
- const send=async(type,payload={})=>{if(side==='a')await A({action:'call_signal',conv,kind:'send',type,payload});else await C({action:'c_call_signal',kind:'send',type,payload})};
- const poll=async()=>side==='a'?A({action:'call_signal',conv,kind:'poll',after:stamp}):C({action:'c_call_signal',kind:'poll',after:stamp});
- const finish=async(notify=true)=>{if(closed)return;closed=true;clearInterval(poller);try{if(notify)await send('hangup',{})}catch(e){}try{pc&&pc.close()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}box.remove();activeVoiceCall=null};
- try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-  activeVoiceCall={finish};stream.getTracks().forEach(t=>pc.addTrack(t,stream));
-  pc.ontrack=e=>{box.querySelector('audio').srcObject=e.streams[0];state('Voice connected')};
-  pc.onicecandidate=e=>{if(e.candidate)send('ice',e.candidate.toJSON()).catch(()=>{})};
-  pc.onconnectionstatechange=()=>{if(pc.connectionState==='connected')state('Voice connected');if(['failed','disconnected'].includes(pc.connectionState))state('Connection issue — checking network')};
-  box.querySelector('.vc-end').onclick=()=>finish(true);box.querySelector('.vc-mute').onclick=()=>{muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);box.querySelector('.vc-mute').textContent=muted?'Unmute':'Mute'};
-  if(incomingOffer){await pc.setRemoteDescription(incomingOffer);for(const sig of initialSignals){if(sig.type==='ice'&&sig.payload){try{await pc.addIceCandidate(sig.payload)}catch(e){}}}const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await send('answer',ans);state(side==='c'?'Answering KPM Support…':'Answering customer…')}
-  else{const offer=await pc.createOffer();await pc.setLocalDescription(offer);await send('offer',offer);state(side==='a'?'Calling customer…':'Calling KPM Support…')}
-  poller=setInterval(async()=>{if(closed)return;try{const r=await poll();for(const sig of r.signals||[]){stamp=Math.max(stamp,sig.at||0);
-    if(sig.type==='offer'&&!pc.currentRemoteDescription){if(!confirm((side==='c'?'KPM Support':'Customer')+' is calling. Answer the voice call?')){await send('reject',{});finish(false);return}await pc.setRemoteDescription(sig.payload);for(const ice of pendingIce.splice(0)){try{await pc.addIceCandidate(ice)}catch(e){}}const ans=await pc.createAnswer();await pc.setLocalDescription(ans);await send('answer',ans);state('Answering…')}
-    else if(sig.type==='answer'&&!pc.currentRemoteDescription){await pc.setRemoteDescription(sig.payload);for(const ice of pendingIce.splice(0)){try{await pc.addIceCandidate(ice)}catch(e){}}state('Call answered — connecting…')}
-    else if(sig.type==='ice'&&sig.payload){if(!pc.remoteDescription)pendingIce.push(sig.payload);else{try{await pc.addIceCandidate(sig.payload)}catch(e){}}}
-    else if(sig.type==='hangup'||sig.type==='reject'){state(sig.type==='reject'?'Call declined':'Call ended');setTimeout(()=>finish(false),900);return}
-   }}catch(e){state('Signaling error: '+(e.message||'Please retry'))}},1800);
- }catch(e){await finish(false);alert('Could not start the voice call: '+(e.message||e)+' . Allow microphone access and use the website over HTTPS.');}
-}
-
-/* Customer-side incoming-call listener: must run before customer clicks the call button. */
-let customerCallWatch=null, customerCallWatchBusy=false;
-function stopCustomerCallWatch(){if(customerCallWatch){clearInterval(customerCallWatch);customerCallWatch=null}customerCallWatchBusy=false}
-function startCustomerCallWatch(){
- stopCustomerCallWatch();
- if(!CU||!ctok||isAdm)return;
- let after=Date.now()-1000;
- customerCallWatch=setInterval(async()=>{
-  if(customerCallWatchBusy||!CU||!ctok||activeVoiceCall)return;
-  customerCallWatchBusy=true;
-  try{
-   const r=await C({action:'c_call_signal',kind:'poll',after});
-   for(const sig of (r.signals||[])){after=Math.max(after,Number(sig.at)||after);if(sig.type==='offer'){
-    stopCustomerCallWatch();
-    if(confirm('KPM Support is calling. Answer the voice call?')) await startVoiceCall('c','',sig.payload,Math.max(...(r.signals||[]).map(x=>Number(x.at)||0)),r.signals||[]);
-    else {try{await C({action:'c_call_signal',kind:'send',type:'reject',payload:{}})}catch(e){} startCustomerCallWatch()}
-    break;
-   }}
-  }catch(e){}finally{customerCallWatchBusy=false}
- },1800);
-}
-
 /* ---------- customer chat window (right-hand side) ---------- */
 const THEMES=[['green','KPM Green','linear-gradient(135deg,#14532d,#1f6b3b)'],['ocean','Ocean Blue','linear-gradient(135deg,#0b5fa5,#1e88e5)'],['sunset','Sunset','linear-gradient(135deg,#d9660b,#f08a24)'],['purple','Royal Purple','linear-gradient(135deg,#5b34a6,#7e57c2)'],['rose','Rose','linear-gradient(135deg,#c2185b,#e0447f)'],['dark','Dark','linear-gradient(135deg,#0e1512,#2a8f52)']];
 function getTheme(key){try{const v=localStorage.getItem(key);return THEMES.some(x=>x[0]===v)?v:'green'}catch(e){return'green'}}
@@ -904,8 +848,8 @@ function chatInit(){if($('chb'))return;const b=document.createElement('button');
  b.onclick=()=>{askNotif();d.classList.contains('open')?closeChat():openChat()};setInterval(chatBadge,15000);setTimeout(chatBadge,1500)}
 function closeChat(){const d=$('chd');if(chCtl){chCtl.stop();chCtl=null}d.classList.remove('open');d.setAttribute('aria-hidden','true')}
 function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('aria-hidden','false');const bd=$('chb').querySelector('.bdg');bd.hidden=true;
- d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" id="ccall" style="margin-left:auto" aria-label="Voice call" title="Voice call">📞</button><button class="cht" id="chs" style="margin-left:0" aria-label="Chat settings" title="Chat settings">⚙️</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
- d.querySelector('.chx').onclick=closeChat;d.querySelector('#ccall').onclick=()=>startVoiceCall('c','');applyTheme(d,getTheme('kpm_cth'));d.querySelector('#chs').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>d,'kpm_cth')};UNR_C=0;setTabBadge(0);
+ d.innerHTML=`<div class="chh">${src(S.settings.logo)?`<img src="${src(S.settings.logo)}" alt="">`:''}<div><b>${esc(S.settings.name)}</b><small id="chag">Support chat</small></div><button class="cht" id="chs" style="margin-left:auto" aria-label="Chat settings" title="Chat settings">⚙️</button><button class="chx" style="margin-left:0" aria-label="Close chat">✕</button></div><div id="chm" class="chm"></div>`;
+ d.querySelector('.chx').onclick=closeChat;applyTheme(d,getTheme('kpm_cth'));d.querySelector('#chs').onclick=e=>{e.stopPropagation();chatSettings(e.currentTarget,()=>d,'kpm_cth')};UNR_C=0;setTabBadge(0);
  if(!CU){$('chm').innerHTML=`<div class="empty"><p>Please log in to chat with our team.</p><div class="acts" style="justify-content:center"><a class="btn" href="#login">Log in</a><a class="btn g" href="#signup">Sign up</a></div></div>`;$('chm').querySelectorAll('a').forEach(a=>a.onclick=closeChat);return}
  if(chCtl)chCtl.stop();
  chCtl=chatUI($('chm'),{empty:'👋 Hi! Ask us anything about your order or our products.',
@@ -916,7 +860,7 @@ function openChat(){const d=$('chd');d.classList.add('open');d.setAttribute('ari
   del:async id=>{await C({action:'c_chat_delete',id})},
   file:async a=>(await C({action:'c_chat_file',att:a})).data,
   onData:r=>{const e=$('chag');if(e&&r.agent)e.textContent=r.agent==='KPM Support'?'We usually reply within a few hours':'You are chatting with '+r.agent}});
- chCtl.start();startCustomerCallWatch()}
+ chCtl.start()}
 let nAt=0,nInit=false;
 async function chatBadge(){const d=$('chd');if(!CU||!ctok||isAdm||(d&&d.classList.contains('open')))return;
  try{const j=await post({action:'c_chat_unread',token:ctok});if(j.auth){setCT('');CU=null;renderNav();return}if(!j.ok)return;
@@ -926,8 +870,8 @@ async function chatBadge(){const d=$('chd');if(!CU||!ctok||isAdm||(d&&d.classLis
 
 /* ---------- reviews (customer) ---------- */
 let MYORD=[],MYREV=[];
-const TSTAGES=[['New','Order placed','🛒'],['Packed','Packed','✅'],['Shipped','Shipped','🚚'],['Delivered','Delivered','🏠']];
-const TMSG={New:'We have received your order.',Packed:'Your order is confirmed and is being packed.',Shipped:'Your order is on the way! 🚚',Delivered:'Delivered. Enjoy! You can rate your products below.',Cancelled:'This order was cancelled.'};
+const TSTAGES=[['New','Order placed','🛒'],['Confirmed','Confirmed','✅'],['Dispatched','Dispatched','🚚'],['Delivered','Delivered','🏠']];
+const TMSG={New:'We have received your order.',Confirmed:'Your order is confirmed and is being packed.',Dispatched:'Your order is on the way! 🚚',Delivered:'Delivered. Enjoy! You can rate your products below.',Cancelled:'This order was cancelled.'};
 const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 function tracker(o){const hist=o.history||[],when=s=>{const h=hist.find(x=>x.s===s);return h?fmtD(h.t):''};
  if(o.status==='Cancelled'){const c=hist.find(x=>x.s==='Cancelled');return `<div class="trk" role="list" aria-label="Order tracking"><div class="trs done" role="listitem"><i>✓</i><b>Order placed</b><small>${esc(when('New')||fmtD(o.date))}</small></div><div class="trl done"></div><div class="trs bad" role="listitem"><i>✖</i><b>Cancelled</b><small>${esc(c?fmtD(c.t):'')}</small></div></div><div class="trm">${TMSG.Cancelled}</div>`}
