@@ -718,7 +718,12 @@ function renderOrders(){
   const rd=e.target.closest('[data-rd]');if(rd&&confirm('Delete your review?'))act(rd,async()=>{MYREV=(await C({action:'c_review_delete',id:rd.dataset.rd})).reviews;renderOrders()},'Review deleted')}}
 function acProfile(){const u=CU;
  setAc(`<div class="g2c eq" style="margin-top:0"><div class="pn"><h3>Profile</h3><div class="phr">${avatar(u.photo,u.name,'lg')}<div><div class="acts" style="margin:0"><button class="g" id="ppick">${u.photo?'Change photo':'Add photo'}</button>${u.photo?'<button class="g" id="prem">Remove</button>':''}</div><input type="file" id="pfile" accept="image/*" hidden><p class="mu" style="margin:6px 0 0">Resized automatically.</p></div></div>
- <label for="pn1">Full name</label><input id="pn1" value="${esc(u.name)}" maxlength="80" autocomplete="name"><label for="pp1">Phone number</label><input id="pp1" type="tel" value="${esc(u.phone)}" maxlength="20" autocomplete="tel"><div class="acts"><button id="psv">Save changes</button></div></div>
+ <label for="pn1">Full name</label><input id="pn1" value="${esc(u.name)}" maxlength="80" autocomplete="name"><label for="pp1">Phone number</label><input id="pp1" type="tel" value="${esc(u.phone)}" maxlength="20" autocomplete="tel"><div class="acts"><button id="psv">Save changes</button></div>
+ <div style="border-top:1px solid var(--bd);margin-top:16px;padding-top:12px"><h3>Saved delivery addresses</h3><p class="mu" style="margin-top:0">Save up to 10 addresses and remove any you no longer use.</p>
+ <div id="addrlist">${(u.addresses||[]).map(a=>`<div class="pm2"><div style="min-width:0"><b>${esc(a.label||'Address')}</b><div class="mu" style="white-space:pre-wrap">${esc(a.address)}</div></div><button class="g" data-adrdel="${esc(a.id)}">Remove</button></div>`).join('')||'<p class="mu">No saved addresses yet.</p>'}</div>
+ <label for="adrlabel">Address label</label><input id="adrlabel" maxlength="30" placeholder="Home, Work, etc." value="Home">
+ <label for="adrtext">Delivery address</label><textarea id="adrtext" rows="3" maxlength="400" placeholder="Door number, street, area, city, PIN code"></textarea>
+ <div class="acts"><button id="adradd">＋ Add address</button></div></div></div>
  <div class="pn"><h3>Email address</h3><p class="mu" style="margin-top:0">Current: <b>${esc(u.email)}</b></p>
  <div id="em1"><label for="ne">New email</label><input id="ne" type="email" autocomplete="off"><label for="npw">Your current password</label><input id="npw" type="password" autocomplete="current-password"><div class="acts"><button id="eso">Send OTP to new email</button></div></div>
  <div id="em2" hidden><p class="mu" id="emm"></p><label for="eo">6-digit OTP</label><input id="eo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="acts"><button id="evf">Verify &amp; update email</button><button class="g" id="ecn">Cancel</button></div></div></div></div>`);
@@ -727,6 +732,8 @@ function acProfile(){const u=CU;
  $('pfile').onchange=e=>{const f=e.target.files[0];if(f)act($('ppick'),async()=>{upd((await C({action:'c_photo',photo:await shrink(await readF(f),240,14000)})).user)},'Photo updated')};
  if($('prem'))$('prem').onclick=e=>act(e.currentTarget,async()=>{upd((await C({action:'c_photo',photo:''})).user)},'Photo removed');
  $('psv').onclick=e=>act(e.currentTarget,async()=>{upd((await C({action:'c_profile',name:$('pn1').value,phone:$('pp1').value})).user)},'Profile saved');
+ $('adradd').onclick=e=>act(e.currentTarget,async()=>{upd((await C({action:'c_address_add',label:$('adrlabel').value,address:$('adrtext').value})).user)},'Address added');
+ $('addrlist').querySelectorAll('[data-adrdel]').forEach(b=>b.onclick=e=>{if(confirm('Remove this saved address?'))act(e.currentTarget,async()=>{upd((await C({action:'c_address_delete',id:b.dataset.adrdel})).user)},'Address removed')});
  $('eso').onclick=e=>act(e.currentTarget,async()=>{await C({action:'c_email_start',newEmail:$('ne').value,password:$('npw').value});$('em1').hidden=true;$('em2').hidden=false;$('emm').textContent='We sent a 6-digit OTP to '+$('ne').value.trim()+'. It is valid for 15 minutes.'},'OTP sent');
  $('ecn').onclick=()=>{$('em2').hidden=true;$('em1').hidden=false};
  $('evf').onclick=e=>act(e.currentTarget,async()=>{upd((await C({action:'c_email_verify',code:$('eo').value})).user)},'Email updated')}
