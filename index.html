@@ -1203,7 +1203,7 @@ function route(){const h=location.hash,q=location.search;
 addEventListener('hashchange',route);
 $('brand').textContent=S.settings.name;$('lg').src=src(S.settings.logo);renderNav();
 route();restore();chatInit();
-if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;RT=j.ratings||RT;OFR=j.offers||OFR;SITE=j.siteContent||SITE;applyBrand(j.brand);
+if(API.startsWith('http'))fetch(API).then(r=>r.json()).then(j=>{if(!j.ok)return;if(typeof j.packing==='number')PACK=j.packing;if(j.payment)PAYMENT=Object.assign(PAYMENT,j.payment);RT=j.ratings||RT;OFR=j.offers||OFR;SITE=j.siteContent||SITE;applyBrand(j.brand);
  if(j.seeded){S.products=j.products.map(p=>Object.assign({desc:'',img:''},p))}
  else{j.products.forEach(n=>{const p=S.products.find(x=>x.id===n.id);if(p)Object.assign(p,n);else S.products.push(Object.assign({desc:'',img:''},n))})}
  if(page==='home')shop();else if(page==='product')route()}).catch(()=>{});
